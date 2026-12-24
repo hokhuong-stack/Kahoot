@@ -1,0 +1,3003 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>QuizLive — Multiplayer Quiz</title>
+  <!-- PeerJS (standard, nul opsætning) -->
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <!-- Firebase compat SDK v10.12.2 (valgfri, til 4G/5G stabilitet) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & MØRKT INDIGO/VIOLET TEMA
+       ========================================================================== */
+    :root {
+      --bg-base: #0f1024;
+      --bg-mid: #1a1742;
+      --bg-deep: #090916;
+      --glass: rgba(20, 20, 48, 0.72);
+      --glass-strong: rgba(18, 18, 42, 0.92);
+      --glass-light: rgba(255, 255, 255, 0.06);
+      --border: rgba(165, 172, 230, 0.22);
+      --border-strong: rgba(167, 139, 250, 0.55);
+
+      --text: #f8fafc;
+      --text-muted: #a5b0d6;
+      --accent: #8b5cf6;
+      --accent-bright: #c4b5fd;
+      --accent-glow: rgba(139, 92, 246, 0.45);
+      --emerald: #10b981;
+      --gold: #fbbf24;
+
+      /* Klassiske tilgængelige Kahoot-inspirerede svarknapper */
+      --ans-red: #e52b4f;
+      --ans-red-dark: #a61734;
+      --ans-blue: #1c7ed6;
+      --ans-blue-dark: #145999;
+      --ans-yellow: #e69f00;
+      --ans-yellow-dark: #a87300;
+      --ans-green: #2b9348;
+      --ans-green-dark: #1d6631;
+
+      --radius-xl: 24px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-base);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      touch-action: manipulation;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(139, 92, 246, 0.32) 0%, transparent 44%),
+        radial-gradient(circle at 88% 82%, rgba(229, 43, 79, 0.2) 0%, transparent 46%),
+        radial-gradient(circle at 50% 50%, rgba(28, 126, 214, 0.1) 0%, transparent 60%),
+        linear-gradient(155deg, var(--bg-base) 0%, var(--bg-mid) 52%, var(--bg-deep) 100%);
+      background-attachment: fixed;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+      touch-action: manipulation;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent-bright);
+      outline-offset: 2px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Konfetti canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 150;
+    }
+
+    /* ==========================================================================
+       APP SHELL & TOPBAR
+       ========================================================================== */
+    .app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1140px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: max(12px, env(safe-area-inset-top)) 14px max(22px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #6366f1, #ec4899);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5px;
+      padding: 6px;
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.5);
+      flex-shrink: 0;
+    }
+
+    .brand-logo span { border-radius: 2.5px; }
+    .brand-logo span:nth-child(1) { background: #ff6b81; }
+    .brand-logo span:nth-child(2) { background: #60a5fa; }
+    .brand-logo span:nth-child(3) { background: #fbbf24; }
+    .brand-logo span:nth-child(4) { background: #4ade80; }
+
+    .brand h1 {
+      font-size: clamp(1.1rem, 2.8vw, 1.45rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .net-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--glass-light);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .player-header-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.22);
+      border: 1px solid var(--border-strong);
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .player-header-pill .ph-av { font-size: 1.2rem; line-height: 1; }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+    .dot.ok { background: #22c55e; box-shadow: 0 0 8px rgba(34, 197, 94, 0.85); }
+    .dot.wait { background: #fbbf24; animation: pulse 1s infinite; }
+    .dot.err { background: #ef4444; }
+
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      flex-wrap: wrap;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--glass-light);
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      transition: all 0.15s ease;
+    }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.13); border-color: var(--border-strong); }
+    .icon-btn:active { transform: scale(0.94); }
+    .icon-btn.muted { color: var(--text-muted); opacity: 0.65; }
+
+    /* ==========================================================================
+       GENANVENDELIGE KOMPONENTER
+       ========================================================================== */
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.42);
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+
+    .btn-success {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.36);
+    }
+    .btn-success:hover:not(:disabled) { filter: brightness(1.06); }
+
+    .btn-secondary {
+      background: var(--glass-light);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); border-color: var(--border-strong); }
+
+    .btn-danger {
+      background: rgba(229, 43, 79, 0.2);
+      border: 1px solid rgba(229, 43, 79, 0.5);
+      color: #fda4af;
+    }
+    .btn-danger:hover:not(:disabled) { background: rgba(229, 43, 79, 0.35); }
+
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; border-radius: var(--radius-sm); }
+    .btn-lg { padding: 15px 28px; font-size: 1.06rem; }
+    .btn-full { width: 100%; }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(9, 9, 22, 0.72);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.96rem;
+      user-select: text;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent-bright); }
+    .textarea { min-height: 110px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; }
+
+    .code-input {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      background: rgba(9, 9, 22, 0.72);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    .seg-btn {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.15s;
+    }
+    .seg-btn.active {
+      background: #6d28d9;
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(109, 40, 217, 0.45);
+    }
+
+    .alert-box {
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-align: center;
+    }
+    .alert-err { background: rgba(229, 43, 79, 0.22); border: 1px solid rgba(229, 43, 79, 0.58); color: #fecdd3; }
+    .alert-ok { background: rgba(16, 185, 129, 0.22); border: 1px solid rgba(52, 211, 153, 0.55); color: #a7f3d0; }
+
+    /* ==========================================================================
+       DYRE-AVATAR VÆLGER (16 EMOJIS)
+       ========================================================================== */
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 440px) {
+      .avatar-grid {
+        grid-template-columns: repeat(8, 1fr);
+        gap: 4px;
+      }
+    }
+
+    .avatar-btn {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      background: rgba(9, 9, 22, 0.65);
+      border: 1.5px solid var(--border);
+      font-size: clamp(1.15rem, 4vw, 1.45rem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .avatar-btn:hover {
+      background: rgba(139, 92, 246, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .avatar-btn.selected {
+      background: rgba(139, 92, 246, 0.35);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.45), 0 4px 12px rgba(0, 0, 0, 0.35);
+      transform: scale(1.08);
+    }
+
+    /* ==========================================================================
+       FORSIDE / LOBBY
+       ========================================================================== */
+    .home-view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 8px 0 24px;
+    }
+
+    .hero { text-align: center; max-width: 600px; }
+    .hero h2 {
+      font-size: clamp(1.75rem, 4.8vw, 2.75rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #fff 20%, #c4b5fd 70%, #f472b6 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 6px;
+    }
+    .hero p { color: var(--text-muted); font-size: 0.96rem; line-height: 1.45; }
+
+    .home-grid {
+      width: 100%;
+      max-width: 860px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 740px) { .home-grid { grid-template-columns: 1fr; } }
+
+    .role-card { display: flex; flex-direction: column; gap: 14px; }
+    .role-card h3 { font-size: 1.28rem; font-weight: 800; }
+    .role-card > p { font-size: 0.86rem; color: var(--text-muted); line-height: 1.4; }
+
+    /* ==========================================================================
+       HOST SETUP & LOBBY
+       ========================================================================== */
+    .host-view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .lobby-code-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: linear-gradient(135deg, rgba(109, 40, 217, 0.38), rgba(15, 16, 36, 0.9));
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 18px 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .big-code {
+      font-size: clamp(2.4rem, 7vw, 4rem);
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      line-height: 1;
+      color: #fff;
+      text-shadow: 0 0 28px rgba(167, 139, 250, 0.75);
+    }
+
+    .host-lobby-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 840px) { .host-lobby-grid { grid-template-columns: 1fr; } }
+
+    .cat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .cat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(9, 9, 22, 0.65);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.14s;
+    }
+    .cat-chip.selected {
+      background: rgba(139, 92, 246, 0.32);
+      border-color: var(--accent-bright);
+      color: #fff;
+    }
+    .cat-chip .cnt {
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .settings-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(9, 9, 22, 0.55);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .switch {
+      position: relative;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #334155;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    .switch input:checked + .slider { background: #10b981; }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+
+    /* Host "Deltag selv" smooth expand */
+    .host-play-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, margin-top 0.24s ease;
+    }
+    .host-play-panel.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 10px;
+    }
+    .host-play-inner {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 0 2px;
+    }
+    .host-play-box {
+      background: rgba(139, 92, 246, 0.12);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .hint-line {
+      font-size: 0.76rem;
+      color: var(--accent-bright);
+      line-height: 1.35;
+      font-style: italic;
+    }
+
+    .player-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+      min-height: 54px;
+    }
+
+    .player-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-strong);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .player-tag.is-host {
+      background: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+    .player-tag.offline { opacity: 0.45; }
+    .pt-av { font-size: 1.25rem; line-height: 1; }
+
+    .host-tag {
+      font-size: 0.64rem;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #1f1300;
+      letter-spacing: 0.04em;
+    }
+
+    .kick-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(229, 43, 79, 0.25);
+      color: #fda4af;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .kick-btn:hover { background: var(--ans-red); color: #fff; }
+
+    /* ==========================================================================
+       SPØRGSMÅL & SVARKNAPPER (HOST + SPILLER)
+       ========================================================================== */
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 800;
+    }
+
+    .timer-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      margin: 10px 0 14px;
+    }
+
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #10b981, #fbbf24, #e52b4f);
+      transform-origin: left center;
+      transition: width 0.1s linear;
+    }
+
+    .q-box {
+      text-align: center;
+      padding: clamp(16px, 3.8vw, 32px) 18px;
+      background: rgba(9, 9, 22, 0.58);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      margin-bottom: 14px;
+    }
+
+    .q-cat-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.24);
+      color: var(--accent-bright);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      font-size: clamp(1.2rem, 3.5vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .flag-big {
+      font-size: clamp(4.2rem, 12vw, 7rem);
+      line-height: 1.1;
+      margin-top: 10px;
+      display: block;
+    }
+
+    /* Personlig feedback-banner til hosten på REVEAL */
+    .host-feedback {
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .host-feedback.ok {
+      background: rgba(16, 185, 129, 0.24);
+      border: 1.5px solid #34d399;
+      color: #d1fae5;
+    }
+    .host-feedback.no {
+      background: rgba(229, 43, 79, 0.22);
+      border: 1.5px solid #fb7185;
+      color: #ffe4e6;
+    }
+
+    .answers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      flex: 1;
+    }
+
+    .ans-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: clamp(16px, 3vw, 24px) 18px;
+      border-radius: var(--radius-lg);
+      color: #fff;
+      font-size: clamp(0.98rem, 2.3vw, 1.4rem);
+      font-weight: 800;
+      text-align: left;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.28), 0 10px 20px rgba(0, 0, 0, 0.25);
+      transition: transform 0.1s, opacity 0.2s, filter 0.2s, box-shadow 0.2s;
+      min-height: 82px;
+    }
+    .ans-btn.clickable { cursor: pointer; }
+    .ans-btn.clickable:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28); }
+    .ans-btn:disabled { cursor: default; }
+
+    .ans-btn.c0 { background: var(--ans-red); border-bottom: 4px solid var(--ans-red-dark); }
+    .ans-btn.c1 { background: var(--ans-blue); border-bottom: 4px solid var(--ans-blue-dark); }
+    .ans-btn.c2 { background: var(--ans-yellow); border-bottom: 4px solid var(--ans-yellow-dark); }
+    .ans-btn.c3 { background: var(--ans-green); border-bottom: 4px solid var(--ans-green-dark); }
+
+    .ans-btn.dim { opacity: 0.34; filter: grayscale(0.45); }
+    .ans-btn.correct { box-shadow: 0 0 0 4px #fff, 0 0 28px rgba(52, 211, 153, 0.9); transform: scale(1.01); }
+    .ans-btn.chosen-lock {
+      box-shadow: 0 0 0 4px var(--gold), 0 0 22px rgba(251, 191, 36, 0.65);
+    }
+
+    .chosen-pill {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      font-size: 0.66rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 16, 36, 0.85);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+
+    .ans-sym {
+      font-size: clamp(1.5rem, 3.6vw, 2.15rem);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 36px;
+      text-align: center;
+    }
+
+    /* Spiller klassisk tilstand (kun symboler) */
+    .answers-grid.symbols-only .ans-btn {
+      justify-content: center;
+      min-height: 144px;
+    }
+    .answers-grid.symbols-only .ans-sym {
+      font-size: 3.4rem;
+      width: auto;
+    }
+    .answers-grid.symbols-only .ans-label { display: none; }
+
+    /* ==========================================================================
+       RESULTAT-SØJLEDIAGRAM, LEADERBOARD & PODIE
+       ========================================================================== */
+    .chart-wrap {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      align-items: end;
+      height: 168px;
+      padding: 14px 12px 8px;
+      background: rgba(9, 9, 22, 0.52);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 14px;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 6px;
+    }
+
+    .bar-count { font-size: 0.92rem; font-weight: 800; }
+
+    .bar {
+      width: 100%;
+      max-width: 84px;
+      min-height: 10px;
+      border-radius: 8px 8px 4px 4px;
+      transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bar.c0 { background: var(--ans-red); }
+    .bar.c1 { background: var(--ans-blue); }
+    .bar.c2 { background: var(--ans-yellow); }
+    .bar.c3 { background: var(--ans-green); }
+    .bar.correct { box-shadow: 0 0 0 3px #fff, 0 0 18px rgba(255, 255, 255, 0.55); }
+    .bar.dim { opacity: 0.36; }
+
+    .lb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .lb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(9, 9, 22, 0.62);
+      border: 1px solid var(--border);
+      font-weight: 700;
+    }
+    .lb-row.top1 { border-color: var(--gold); background: rgba(251, 191, 36, 0.14); }
+    .lb-row.top2 { border-color: #cbd5e1; }
+    .lb-row.top3 { border-color: #d97706; }
+
+    .lb-left { display: flex; align-items: center; gap: 10px; font-size: 1.02rem; min-width: 0; }
+    .lb-rank { width: 26px; text-align: center; font-weight: 900; color: var(--accent-bright); flex-shrink: 0; }
+    .lb-av { font-size: 1.45rem; line-height: 1; flex-shrink: 0; }
+    .lb-right { display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+    .delta-pill {
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.24);
+      color: #6ee7b7;
+    }
+
+    .podium {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 14px;
+      margin: 22px 0 18px;
+      min-height: 250px;
+    }
+
+    .pod-step {
+      flex: 1;
+      max-width: 175px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 5px;
+    }
+
+    .pod-av {
+      font-size: clamp(2.6rem, 7vw, 3.8rem);
+      line-height: 1;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+      animation: podBounce 1.4s ease-in-out infinite;
+    }
+    .pod-2 .pod-av { animation-delay: 0.2s; }
+    .pod-3 .pod-av { animation-delay: 0.4s; }
+
+    @keyframes podBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .pod-name { font-weight: 800; font-size: 1rem; word-break: break-word; }
+    .pod-score { font-size: 0.84rem; color: var(--text-muted); font-weight: 700; }
+
+    .pod-block {
+      width: 100%;
+      border-radius: 14px 14px 4px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 900;
+      color: rgba(0, 0, 0, 0.55);
+    }
+    .pod-1 .pod-block { height: 152px; background: linear-gradient(180deg, #fde047, #f59e0b); box-shadow: 0 0 32px rgba(251, 191, 36, 0.48); }
+    .pod-2 .pod-block { height: 114px; background: linear-gradient(180deg, #e2e8f0, #94a3b8); }
+    .pod-3 .pod-block { height: 86px; background: linear-gradient(180deg, #fdba74, #c2410c); }
+
+    /* ==========================================================================
+       SPILLER-SKÆRM (MOBIL)
+       ========================================================================== */
+    .player-view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .player-center-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      padding: 28px 20px;
+    }
+
+    .big-player-av {
+      font-size: 4.5rem;
+      line-height: 1;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+    }
+
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid rgba(255, 255, 255, 0.14);
+      border-top-color: var(--accent-bright);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .res-icon {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6rem;
+      font-weight: 900;
+    }
+    .res-icon.ok { background: #10b981; box-shadow: 0 0 30px rgba(16, 185, 129, 0.65); }
+    .res-icon.no { background: var(--ans-red); box-shadow: 0 0 30px rgba(229, 43, 79, 0.65); }
+
+    /* ==========================================================================
+       MODALER & TOAST
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 6, 16, 0.78);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: #13142e;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-header h3 { font-size: 1.2rem; font-weight: 800; }
+
+    .guide-list {
+      padding-left: 18px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .custom-q-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1e1b4b;
+      border: 1px solid var(--accent-bright);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 200;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 560px) {
+      .answers-grid:not(.symbols-only) { grid-template-columns: 1fr; }
+      .settings-row { grid-template-columns: 1fr; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="app">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div>
+          <h1>QuizLive</h1>
+          <div class="net-badge"><span id="netDot" class="dot"></span><span id="netLabel">PeerJS · Klar</span></div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div id="playerHeaderPill" class="player-header-pill hidden">
+          <span id="phAvatar" class="ph-av">🦊</span>
+          <span id="phName">Spiller</span>
+        </div>
+        <button id="leaveBtn" class="btn btn-secondary btn-sm hidden" type="button">Forlad</button>
+        <button id="editorOpenBtn" class="btn btn-secondary btn-sm" type="button">Egne spørgsmål / Importér</button>
+        <button id="settingsBtn" class="icon-btn" type="button" title="Netværksindstillinger (Firebase)" aria-label="Netværksindstillinger">⚙️</button>
+        <button id="muteBtn" class="icon-btn" type="button" title="Lyd til/fra" aria-label="Lyd til/fra"></button>
+      </div>
+    </header>
+
+    <!-- FORSIDE -->
+    <section id="homeView" class="home-view">
+      <div class="hero">
+        <h2>Klar til quizkamp?</h2>
+        <p>Start et quizrum på TV, iPad eller computer — og lad venner og familie dyste fra deres egne mobiler.</p>
+      </div>
+
+      <div id="homeError" class="alert-box alert-err hidden" style="max-width:860px;width:100%;"></div>
+
+      <div class="home-grid">
+        <!-- Host -->
+        <div class="card role-card">
+          <h3>Vær vært (Host)</h3>
+          <p>Vis spørgsmålene på skærmen, styr kategorier og tid, og følg den live pointtavle. Du kan også vælge at deltage selv!</p>
+          <div id="hostModeWrap" class="field hidden">
+            <label>Netværk</label>
+            <div class="segmented" id="hostModeSeg">
+              <button type="button" class="seg-btn active" data-mode="peer">PeerJS (Wi-Fi)</button>
+              <button type="button" class="seg-btn" data-mode="firebase">Firebase (4G/5G)</button>
+            </div>
+          </div>
+          <button id="createRoomBtn" class="btn btn-primary btn-lg btn-full" type="button">Opret quizrum</button>
+        </div>
+
+        <!-- Spiller -->
+        <div class="card role-card">
+          <h3>Deltag som spiller</h3>
+          <p>Indtast rumkoden, vælg dit navn og dit yndlingsdyr for at hoppe direkte ind i spillet.</p>
+          <div id="joinModeWrap" class="field hidden">
+            <label>Netværk</label>
+            <div class="segmented" id="joinModeSeg">
+              <button type="button" class="seg-btn active" data-mode="peer">PeerJS (Wi-Fi)</button>
+              <button type="button" class="seg-btn" data-mode="firebase">Firebase (4G/5G)</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="joinCode">Rumkode</label>
+            <input id="joinCode" class="input code-input" type="text" maxlength="4" placeholder="K7M2" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="joinName">Dit navn</label>
+            <input id="joinName" class="input" type="text" maxlength="16" placeholder="Fx Sofie eller Minh" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label>Vælg dyr-ikon</label>
+            <div id="joinAvatarGrid" class="avatar-grid" role="group" aria-label="Vælg dyr-ikon"></div>
+          </div>
+          <button id="joinRoomBtn" class="btn btn-success btn-lg btn-full" type="button">Deltag i quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOST VIEW -->
+    <main id="hostView" class="host-view hidden">
+      <!-- Host Lobby -->
+      <div id="hostLobby" class="hidden" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="lobby-code-banner">
+          <div>
+            <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent-bright);">Deltag med rumkode</div>
+            <div id="hostBigCode" class="big-code">----</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button id="copyCodeBtn" class="btn btn-secondary" type="button">Kopiér kode</button>
+            <button id="copyLinkBtn" class="btn btn-primary" type="button">Kopiér link</button>
+          </div>
+        </div>
+
+        <div class="host-lobby-grid">
+          <!-- Indstillinger -->
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <h3 style="font-size:1.1rem;font-weight:800;">Vælg kategorier</h3>
+              <div style="display:flex;gap:6px;">
+                <button id="catAllBtn" class="btn btn-secondary btn-sm" type="button">Vælg alle</button>
+                <button id="catClearBtn" class="btn btn-secondary btn-sm" type="button">Ryd</button>
+              </div>
+            </div>
+            <div id="catChips" class="cat-chips"></div>
+
+            <div class="settings-row">
+              <div class="field">
+                <label for="optCount">Antal spørgsmål</label>
+                <select id="optCount" class="select">
+                  <option value="5">5 spørgsmål</option>
+                  <option value="10" selected>10 spørgsmål</option>
+                  <option value="15">15 spørgsmål</option>
+                  <option value="20">20 spørgsmål</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="optTime">Tid pr. spørgsmål</label>
+                <select id="optTime" class="select">
+                  <option value="10">10 sekunder</option>
+                  <option value="15">15 sekunder</option>
+                  <option value="20" selected>20 sekunder</option>
+                  <option value="30">30 sekunder</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="toggle-row">
+              <span>Vis spørgsmål og svar på spillernes mobiler</span>
+              <span class="switch">
+                <input id="optShowMobile" type="checkbox" checked />
+                <span class="slider"></span>
+              </span>
+            </label>
+
+            <!-- NY FUNKTION: Deltag selv -->
+            <label class="toggle-row" style="border-color: var(--border-strong);">
+              <span>Deltag selv i quizzen</span>
+              <span class="switch">
+                <input id="optHostPlays" type="checkbox" />
+                <span class="slider"></span>
+              </span>
+            </label>
+
+            <div id="hostPlayPanel" class="host-play-panel">
+              <div class="host-play-inner">
+                <div class="host-play-box">
+                  <div class="field">
+                    <label for="hostPlayName">Dit navn</label>
+                    <input id="hostPlayName" class="input" type="text" maxlength="16" placeholder="Dit navn" autocomplete="off" />
+                  </div>
+                  <div class="field">
+                    <label>Vælg dyr-ikon</label>
+                    <div id="hostAvatarGrid" class="avatar-grid" role="group" aria-label="Vælg værtens dyr-ikon"></div>
+                  </div>
+                  <p class="hint-line">Tip: Bedst hvis du ikke deler din skærm på TV, så andre ikke ser dit svar.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Spillere -->
+          <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <h3 style="font-size:1.1rem;font-weight:800;">Tilsluttede spillere</h3>
+              <span id="hostPlayerCount" class="net-badge">0 spillere</span>
+            </div>
+            <div id="hostPlayerList" class="player-tags">
+              <span style="color:var(--text-muted);font-size:0.86rem;">Venter på spillere...</span>
+            </div>
+            <button id="startQuizBtn" class="btn btn-success btn-lg btn-full" type="button" disabled>Start quiz</button>
+            <p id="startHint" style="font-size:0.76rem;color:var(--text-muted);text-align:center;">Slå "Deltag selv" til for at spille solo, eller vent på mindst 1 spiller.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Host Question & Reveal -->
+      <div id="hostQuestion" class="card hidden" style="flex:1;display:flex;flex-direction:column;">
+        <div class="q-header">
+          <span id="hqProgress" class="net-badge">Spørgsmål 1 / 10</span>
+          <span id="hqTimer" style="font-size:1.6rem;color:var(--gold);font-variant-numeric:tabular-nums;">20</span>
+          <span id="hqAnswered" class="net-badge">0 / 0 har svaret</span>
+        </div>
+
+        <div class="timer-track"><div id="hqTimerBar" class="timer-fill"></div></div>
+
+        <div class="q-box">
+          <span id="hqCat" class="q-cat-pill">Kategori</span>
+          <div id="hqText" class="q-text">Spørgsmål her?</div>
+          <span id="hqFlag" class="flag-big hidden"></span>
+        </div>
+
+        <!-- Personlig feedback til deltagende vært -->
+        <div id="hostFeedback" class="host-feedback hidden"></div>
+
+        <!-- Søjlediagram på REVEAL -->
+        <div id="hqChart" class="chart-wrap hidden">
+          <div class="bar-col"><span class="bar-count" id="bc0">0</span><div class="bar c0" id="bar0"></div><span>▲</span></div>
+          <div class="bar-col"><span class="bar-count" id="bc1">0</span><div class="bar c1" id="bar1"></div><span>◆</span></div>
+          <div class="bar-col"><span class="bar-count" id="bc2">0</span><div class="bar c2" id="bar2"></div><span>●</span></div>
+          <div class="bar-col"><span class="bar-count" id="bc3">0</span><div class="bar c3" id="bar3"></div><span>■</span></div>
+        </div>
+
+        <div id="hqAnswers" class="answers-grid"></div>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;">
+          <button id="revealQBtn" class="btn btn-secondary" type="button">Vis svar</button>
+          <button id="toLeaderboardBtn" class="btn btn-primary btn-lg hidden" type="button">Næste: Pointtavle</button>
+        </div>
+      </div>
+
+      <!-- Host Leaderboard -->
+      <div id="hostLeaderboard" class="card hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <h2 style="font-size:1.5rem;font-weight:900;">Pointtavle</h2>
+          <button id="nextQBtn" class="btn btn-primary btn-lg" type="button">Næste spørgsmål</button>
+        </div>
+        <div id="lbList" class="lb-list"></div>
+      </div>
+
+      <!-- Host Podium -->
+      <div id="hostPodium" class="card hidden" style="text-align:center;">
+        <h2 style="font-size:clamp(1.7rem,4vw,2.5rem);font-weight:900;color:var(--gold);">Vinderpodie!</h2>
+        <div id="podiumWrap" class="podium"></div>
+        <div id="podiumFullList" class="lb-list" style="text-align:left;"></div>
+        <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:18px;">
+          <button id="playAgainBtn" class="btn btn-success btn-lg" type="button">Spil igen</button>
+          <button id="backLobbyBtn" class="btn btn-secondary btn-lg" type="button">Nyt spil (Lobby)</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- PLAYER VIEW -->
+    <main id="playerView" class="player-view hidden">
+      <!-- Waiting -->
+      <div id="pWaiting" class="card player-center-card hidden">
+        <div id="pWaitAv" class="big-player-av">🦊</div>
+        <div class="spinner"></div>
+        <h2 id="pWelcomeName" style="font-size:1.6rem;font-weight:900;">Velkommen!</h2>
+        <p style="color:var(--text-muted);">Du er inde i rum <strong id="pRoomCode" style="color:var(--accent-bright);"></strong>.<br/>Venter på at værten starter...</p>
+      </div>
+
+      <!-- Question -->
+      <div id="pQuestion" class="card hidden" style="flex:1;display:flex;flex-direction:column;">
+        <div class="q-header" style="font-size:0.86rem;">
+          <span id="pqProgress" class="net-badge">1 / 10</span>
+          <span id="pqTimer" style="font-size:1.3rem;color:var(--gold);font-variant-numeric:tabular-nums;">20</span>
+        </div>
+        <div class="timer-track" style="height:8px;"><div id="pqTimerBar" class="timer-fill"></div></div>
+
+        <div id="pqBox" class="q-box" style="padding:14px;">
+          <div id="pqText" class="q-text" style="font-size:1.1rem;"></div>
+          <span id="pqFlag" class="flag-big hidden" style="font-size:3.6rem;"></span>
+        </div>
+
+        <div id="pqAnswers" class="answers-grid"></div>
+      </div>
+
+      <!-- Answered / Waiting -->
+      <div id="pAnswered" class="card player-center-card hidden">
+        <div class="spinner"></div>
+        <h2 style="font-size:1.45rem;font-weight:900;">Svar sendt!</h2>
+        <p style="color:var(--text-muted);">Venter på de andre spillere...</p>
+      </div>
+
+      <!-- Reveal / Result -->
+      <div id="pResult" class="card player-center-card hidden">
+        <div id="prIcon" class="res-icon ok">✓</div>
+        <h2 id="prTitle" style="font-size:1.7rem;font-weight:900;">Rigtigt! +850</h2>
+        <p id="prMeta" style="color:var(--text-muted);font-size:0.98rem;"></p>
+      </div>
+
+      <!-- Leaderboard / Podium -->
+      <div id="pStanding" class="card player-center-card hidden">
+        <div id="psAvatar" class="big-player-av">🦊</div>
+        <h2 id="psTitle" style="font-size:1.75rem;font-weight:900;">2. plads</h2>
+        <p id="psScore" style="font-size:1.15rem;color:var(--accent-bright);font-weight:800;">0 point</p>
+        <p id="psSub" style="color:var(--text-muted);font-size:0.9rem;">Venter på næste spørgsmål...</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL: NETVÆRKSINDSTILLINGER (FIREBASE) -->
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Netværksindstillinger (Firebase)</h3>
+        <button class="icon-btn" type="button" data-close="settingsModal">✕</button>
+      </div>
+      <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.45;">
+        Som standard kører spillet på <strong>PeerJS</strong> (gratis, nul opsætning, bedst på samme Wi-Fi/hotspot).
+        Tilføj din egen gratis <strong>Firebase Realtime Database</strong> for fuld stabilitet på 4G/5G:
+      </p>
+      <ol class="guide-list">
+        <li>Gå til <strong>console.firebase.google.com</strong> og opret et gratis projekt.</li>
+        <li>Åbn <strong>Build → Realtime Database</strong> og klik <strong>Create Database</strong> (start i <em>test mode</em>).</li>
+        <li>Gå til <strong>Project settings → General → Your apps → Web (&lt;/&gt;)</strong> og kopiér <code>firebaseConfig</code>-objektet.</li>
+        <li>Indsæt JSON herunder (eller i <code>const FIREBASE_CONFIG</code> øverst i <code>index.html</code>).</li>
+      </ol>
+      <div class="field">
+        <label for="fbConfigInput">Firebase-konfiguration (JSON)</label>
+        <textarea id="fbConfigInput" class="textarea" placeholder='{"apiKey":"...","authDomain":"...","databaseURL":"https://...firebaseio.com","projectId":"..."}'></textarea>
+      </div>
+      <div id="fbMsg" class="alert-box hidden"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+        <button id="fbClearBtn" class="btn btn-danger btn-sm" type="button">Ryd gemt</button>
+        <button id="fbSaveBtn" class="btn btn-primary" type="button">Gem & aktivér</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EGNE SPØRGSMÅL / IMPORT / EKSPORT -->
+  <div id="editorModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Egne spørgsmål & Import/Eksport</h3>
+        <button class="icon-btn" type="button" data-close="editorModal">✕</button>
+      </div>
+
+      <div class="segmented" id="editorTabs">
+        <button type="button" class="seg-btn active" data-tab="add">Tilføj / Liste</button>
+        <button type="button" class="seg-btn" data-tab="io">Importér / Eksportér</button>
+      </div>
+
+      <div id="edMsg" class="alert-box hidden"></div>
+
+      <!-- Tab: Tilføj -->
+      <div id="edTabAdd" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="field">
+          <label for="edCat">Kategori</label>
+          <input id="edCat" class="input" type="text" placeholder="Fx Familiequiz eller Egne" value="Egne spørgsmål" />
+        </div>
+        <div class="field">
+          <label for="edQ">Spørgsmål</label>
+          <input id="edQ" class="input" type="text" placeholder="Skriv dit spørgsmål..." />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <input id="edA0" class="input" type="text" placeholder="▲ Svar 1" />
+          <input id="edA1" class="input" type="text" placeholder="◆ Svar 2" />
+          <input id="edA2" class="input" type="text" placeholder="● Svar 3" />
+          <input id="edA3" class="input" type="text" placeholder="■ Svar 4" />
+        </div>
+        <div class="field">
+          <label for="edCorrect">Rigtigt svar</label>
+          <select id="edCorrect" class="select">
+            <option value="0">▲ Svar 1</option>
+            <option value="1">◆ Svar 2</option>
+            <option value="2">● Svar 3</option>
+            <option value="3">■ Svar 4</option>
+          </select>
+        </div>
+        <button id="edAddBtn" class="btn btn-success" type="button">Tilføj spørgsmål</button>
+
+        <div style="border-top:1px solid var(--border);padding-top:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:0.88rem;">Gemte egne spørgsmål (<span id="edCount">0</span>)</strong>
+            <button id="edClearAllBtn" class="btn btn-danger btn-sm" type="button">Slet alle egne</button>
+          </div>
+          <div id="edList" style="display:flex;flex-direction:column;gap:6px;max-height:200px;overflow-y:auto;"></div>
+        </div>
+      </div>
+
+      <!-- Tab: Import / Eksport -->
+      <div id="edTabIO" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+        <p style="font-size:0.82rem;color:var(--text-muted);line-height:1.45;">
+          Indsæt et JSON-array eller upload en <code>.json</code>-fil. Lægger du en fil ved navn <code>sporgsmal.json</code> ved siden af <code>index.html</code> på GitHub Pages, indlæses den også automatisk.
+        </p>
+        <pre style="font-size:0.74rem;background:rgba(9,9,22,0.75);padding:10px;border-radius:8px;overflow-x:auto;color:#c4b5fd;">[
+  { "cat": "Familie", "q": "Hvad hedder hunden?", "a": ["Bella", "Max", "Luna", "Milo"], "c": 0 }
+]</pre>
+        <div class="field">
+          <label for="edJsonInput">JSON-tekst</label>
+          <textarea id="edJsonInput" class="textarea" placeholder="Indsæt JSON her..."></textarea>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button id="edImportBtn" class="btn btn-primary" type="button">Importér JSON</button>
+          <label class="btn btn-secondary" style="cursor:pointer;">
+            Upload .json-fil
+            <input id="edFileInput" type="file" accept=".json,application/json" style="display:none;" />
+          </label>
+        </div>
+        <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;flex-wrap:wrap;gap:8px;">
+          <button id="edExportCustomBtn" class="btn btn-secondary btn-sm" type="button">Eksportér egne (.json)</button>
+          <button id="edExportAllBtn" class="btn btn-secondary btn-sm" type="button">Eksportér alle håndlavede (.json)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ========================================================================
+         VALGFRI PERMANENT FIREBASE-KONFIGURATION
+         Indsæt dit eget firebaseConfig-objekt herunder, hvis du vil aktivere
+         Firebase (4G/5G) permanent for alle brugere på GitHub Pages.
+         ======================================================================== */
+      const FIREBASE_CONFIG = null;
+
+      /* ========================================================================
+         KONSTANTER & LOKAL LAGRING
+         ======================================================================== */
+      const PEER_PREFIX = 'quizlive-dk-';
+      const HOST_ID = 'HOST_PLAYER';
+      const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const SYMBOLS = ['▲', '◆', '●', '■'];
+      const AVATARS = ['🦊', '🐼', '🐸', '🦁', '🐙', '🦄', '🐧', '🦖', '🐨', '🐵', '🐶', '🐱', '🐷', '🦉', '🦈', '🦋'];
+
+      const LS_NAME = 'ql_name_v2';
+      const LS_AVATAR = 'ql_avatar_v2';
+      const LS_HOST_NAME = 'ql_host_name_v2';
+      const LS_HOST_AVATAR = 'ql_host_avatar_v2';
+      const LS_SOUND = 'ql_sound_v2';
+      const LS_FB = 'ql_fb_config_v2';
+      const LS_CUSTOM_Q = 'ql_custom_q_v2';
+
+      const PEER_OPTS = {
+        debug: 1,
+        config: {
+          iceServers: [
+            { urls: 'stun:stun.l.google.com:19302' },
+            { urls: 'stun:stun1.l.google.com:19302' }
+          ]
+        }
+      };
+
+      /* ========================================================================
+         60 HÅNDLAVEDE DANSKE SPØRGSMÅL (5 x 12)
+         ======================================================================== */
+      const BUILTIN_QUESTIONS = [
+        // Almen viden (12)
+        { cat: 'Almen viden', q: 'Hvilket grundstof har det kemiske symbol O?', a: ['Ilt (Oxygen)', 'Guld', 'Sølv', 'Jern'], c: 0 },
+        { cat: 'Almen viden', q: 'Hvor mange ben har en edderkop?', a: ['8', '6', '10', '12'], c: 0 },
+        { cat: 'Almen viden', q: 'Hvilken planet er tættest på Solen?', a: ['Merkur', 'Venus', 'Mars', 'Jupiter'], c: 0 },
+        { cat: 'Almen viden', q: 'Hvem malede Mona Lisa?', a: ['Leonardo da Vinci', 'Vincent van Gogh', 'Pablo Picasso', 'Claude Monet'], c: 0 },
+        { cat: 'Almen viden', q: 'Hvor mange tænder har et fuldt udvokset menneske normalt?', a: ['32', '28', '30', '36'], c: 0 },
+        { cat: 'Almen viden', q: 'Hvad er verdens største pattedyr?', a: ['Blåhvalen', 'Afrikansk elefant', 'Giraffen', 'Kaskelothvalen'], c: 0 },
+        { cat: 'Almen viden', q: 'Hvilket år landede det første menneske på Månen?', a: ['1969', '1965', '1972', '1959'], c: 0 },
+        { cat: 'Almen viden', q: 'Hvad hedder Danmarks nuværende konge?', a: ['Kong Frederik 10.', 'Kong Christian 10.', 'Kong Frederik 9.', 'Kong Christian 11.'], c: 0 },
+        { cat: 'Almen viden', q: 'Hvilken farve får man, når man blander blå og gul?', a: ['Grøn', 'Lilla', 'Orange', 'Brun'], c: 0 },
+        { cat: 'Almen viden', q: 'Hvor mange sekunder er der på en time?', a: ['3.600', '600', '1.800', '7.200'], c: 0 },
+        { cat: 'Almen viden', q: 'Hvilket organ pumper blodet rundt i kroppen?', a: ['Hjertet', 'Lungerne', 'Leveren', 'Nyrerne'], c: 0 },
+        { cat: 'Almen viden', q: 'Hvilken gas udgør den største del af Jordens atmosfære?', a: ['Kvælstof (Nitrogen)', 'Ilt', 'CO2', 'Brint'], c: 0 },
+
+        // Film & Musik (12)
+        { cat: 'Film & Musik', q: 'Hvem står bag hittene "Hey Jude" og "Let It Be"?', a: ['The Beatles', 'The Rolling Stones', 'Queen', 'ABBA'], c: 0 },
+        { cat: 'Film & Musik', q: 'Hvad hedder rektoren på Hogwarts i Harry Potter?', a: ['Albus Dumbledore', 'Severus Snape', 'Gandalf', 'Rubeus Hagrid'], c: 0 },
+        { cat: 'Film & Musik', q: 'Hvilken dansk film vandt en Oscar i 2021 for bedste internationale film?', a: ['Druk', 'Jagten', 'Babettes gæstebud', 'Pelle Erobreren'], c: 0 },
+        { cat: 'Film & Musik', q: 'Hvem spillede rollen som Jack i filmen "Titanic"?', a: ['Leonardo DiCaprio', 'Brad Pitt', 'Matt Damon', 'Johnny Depp'], c: 0 },
+        { cat: 'Film & Musik', q: 'Hvilket land kommer popgruppen ABBA fra?', a: ['Sverige', 'Norge', 'Danmark', 'Finland'], c: 0 },
+        { cat: 'Film & Musik', q: 'Hvad hedder løveungen i Disneys "Løvernes Konge"?', a: ['Simba', 'Mufasa', 'Scar', 'Timon'], c: 0 },
+        { cat: 'Film & Musik', q: 'Hvilket dansk band står bag sangen "Kvinde min"?', a: ['Gasolin\'', 'Shu-bi-dua', 'TV-2', 'D-A-D'], c: 0 },
+        { cat: 'Film & Musik', q: 'Hvem har instrueret "Jurassic Park" og "E.T."?', a: ['Steven Spielberg', 'Christopher Nolan', 'James Cameron', 'Ridley Scott'], c: 0 },
+        { cat: 'Film & Musik', q: 'Hvor mange strenge har en almindelig akustisk guitar?', a: ['6', '4', '5', '8'], c: 0 },
+        { cat: 'Film & Musik', q: 'Hvad hedder den kendte bandeleder i "Olsen-banden"?', a: ['Egon Olsen', 'Benny Frandsen', 'Kjeld Jensen', 'Børge'], c: 0 },
+        { cat: 'Film & Musik', q: 'Hvilken sangerinde kaldes ofte "Queen of Pop"?', a: ['Madonna', 'Beyoncé', 'Taylor Swift', 'Lady Gaga'], c: 0 },
+        { cat: 'Film & Musik', q: 'I hvilken filmserie finder man figuren Darth Vader?', a: ['Star Wars', 'Star Trek', 'Ringenes Herre', 'Matrix'], c: 0 },
+
+        // Geografi (12)
+        { cat: 'Geografi', q: 'Hvad er verdens største ocean?', a: ['Stillehavet', 'Atlanterhavet', 'Det Indiske Ocean', 'Ishavet'], c: 0 },
+        { cat: 'Geografi', q: 'Hvilket land har verdens største areal?', a: ['Rusland', 'Canada', 'Kina', 'USA'], c: 0 },
+        { cat: 'Geografi', q: 'Hvad hedder Danmarks længste å?', a: ['Gudenåen', 'Skjern Å', 'Odense Å', 'Susåen'], c: 0 },
+        { cat: 'Geografi', q: 'På hvilket kontinent ligger ørkenen Sahara?', a: ['Afrika', 'Asien', 'Australien', 'Sydamerika'], c: 0 },
+        { cat: 'Geografi', q: 'Hvad hedder verdens højeste bjerg over havets overflade?', a: ['Mount Everest', 'K2', 'Kilimanjaro', 'Mont Blanc'], c: 0 },
+        { cat: 'Geografi', q: 'Hvilken dansk ø er størst (uden Grønland)?', a: ['Sjælland', 'Vendsyssel-Thy', 'Fyn', 'Lolland'], c: 0 },
+        { cat: 'Geografi', q: 'Hvilken flod løber gennem London?', a: ['Themsen', 'Seinen', 'Donau', 'Rhinen'], c: 0 },
+        { cat: 'Geografi', q: 'Hvilket land er kendt som "Den opgående sols land"?', a: ['Japan', 'Sydkorea', 'Vietnam', 'Thailand'], c: 0 },
+        { cat: 'Geografi', q: 'Hvilket hav ligger mellem Danmark og Sverige ved Helsingør?', a: ['Øresund', 'Storebælt', 'Skagerrak', 'Vesterhavet'], c: 0 },
+        { cat: 'Geografi', q: 'I hvilket land ligger Ho Chi Minh-byen (tidligere Saigon)?', a: ['Vietnam', 'Cambodja', 'Laos', 'Malaysia'], c: 0 },
+        { cat: 'Geografi', q: 'Hvilket land har flest naturlige søer i verden?', a: ['Canada', 'Finland', 'Rusland', 'Sverige'], c: 0 },
+        { cat: 'Geografi', q: 'Hvad er Danmarks næststørste by?', a: ['Aarhus', 'Odense', 'Aalborg', 'Esbjerg'], c: 0 },
+
+        // Sport (12)
+        { cat: 'Sport', q: 'Hvor mange spillere er der på banen for ét fodboldhold ad gangen?', a: ['11', '9', '10', '12'], c: 0 },
+        { cat: 'Sport', q: 'Hvilket år vandt Danmark EM i herrefodbold?', a: ['1992', '1986', '1996', '1984'], c: 0 },
+        { cat: 'Sport', q: 'Hvilken dansk cykelrytter vandt Tour de France i 2022 og 2023?', a: ['Jonas Vingegaard', 'Bjarne Riis', 'Mads Pedersen', 'Jakob Fuglsang'], c: 0 },
+        { cat: 'Sport', q: 'Hvor mange ringe er der i det olympiske symbol?', a: ['5', '4', '6', '7'], c: 0 },
+        { cat: 'Sport', q: 'Hvilken sportsgren er Viktor Axelsen dobbelt OL-guldvinder i?', a: ['Badminton', 'Tennis', 'Bordtennis', 'Squash'], c: 0 },
+        { cat: 'Sport', q: 'Hvor langt er et maratonløb ca.?', a: ['42,2 km', '21,1 km', '35,0 km', '50,0 km'], c: 0 },
+        { cat: 'Sport', q: 'I hvilken sport bruger man udtrykkene "birdie" og "eagle"?', a: ['Golf', 'Bowling', 'Dart', 'Tennis'], c: 0 },
+        { cat: 'Sport', q: 'Hvor mange minutter varer én halvleg i en almindelig håndboldkamp?', a: ['30', '20', '25', '45'], c: 0 },
+        { cat: 'Sport', q: 'Hvilket land vandt VM i herrefodbold i 2022?', a: ['Argentina', 'Frankrig', 'Brasilien', 'Kroatien'], c: 0 },
+        { cat: 'Sport', q: 'Hvad hedder den største turnering i tennis på græs?', a: ['Wimbledon', 'French Open', 'US Open', 'Australian Open'], c: 0 },
+        { cat: 'Sport', q: 'Hvor mange point giver et straffekast i basketball?', a: ['1', '2', '3', '4'], c: 0 },
+        { cat: 'Sport', q: 'Hvem er kendt som "The Greatest" i boksning?', a: ['Muhammad Ali', 'Mike Tyson', 'Floyd Mayweather', 'Mikkel Kessler'], c: 0 },
+
+        // Jul & Traditioner (12)
+        { cat: 'Jul & Traditioner', q: 'Hvad gemmer man traditionelt i risalamanden juleaften?', a: ['En hel smuttet mandel', 'En mønt', 'En hasselnød', 'En rosin'], c: 0 },
+        { cat: 'Jul & Traditioner', q: 'Hvilken dato fejres juleaften i Danmark?', a: ['24. december', '25. december', '23. december', '26. december'], c: 0 },
+        { cat: 'Jul & Traditioner', q: 'Hvad hedder det vietnamesiske nytår?', a: ['Tết (Tết Nguyên Đán)', 'Songkran', 'Diwali', 'Hanukkah'], c: 0 },
+        { cat: 'Jul & Traditioner', q: 'Hvad hedder julemandens rensdyr med den røde tud?', a: ['Rudolf', 'Dancer', 'Comet', 'Blitzen'], c: 0 },
+        { cat: 'Jul & Traditioner', q: 'Hvor mange lys er der i en traditionel dansk adventskrans?', a: ['4', '3', '5', '7'], c: 0 },
+        { cat: 'Jul & Traditioner', q: 'Hvilken dato er sankthansaften i Danmark?', a: ['23. juni', '21. juni', '24. juni', '30. juni'], c: 0 },
+        { cat: 'Jul & Traditioner', q: 'Hvad synger man i Danmark, når man går Luciaoptog den 13. december?', a: ['Nu bæres lyset frem', 'Glade jul', 'Højt fra træets grønne top', 'På loftet sidder nissen'], c: 0 },
+        { cat: 'Jul & Traditioner', q: 'Hvilken farve har de traditionelle lykkekuverter (Lì xì) til Tết?', a: ['Rød', 'Blå', 'Hvid', 'Grøn'], c: 0 },
+        { cat: 'Jul & Traditioner', q: 'Hvad spiser man typisk til mortensaften i Danmark?', a: ['And', 'Flæskesteg', 'Lammekølle', 'Torsk'], c: 0 },
+        { cat: 'Jul & Traditioner', q: 'Hvilken kendt dansk julekalender handler om Pyrus?', a: ['Alletiders Jul', 'Nissebanden', 'The Julekalender', 'Tidsrejsen'], c: 0 },
+        { cat: 'Jul & Traditioner', q: 'Hvad hedder den krydrede julekage med mandel eller pistacie i midten?', a: ['Brunkage', 'Klejner', 'Æbleskive', 'Pebernød'], c: 0 },
+        { cat: 'Jul & Traditioner', q: 'Hvem skrev "Peters Jul"?', a: ['Johan Krohn', 'H.C. Andersen', 'B.S. Ingemann', 'Halfdan Rasmussen'], c: 0 }
+      ];
+
+      /* ========================================================================
+         AUTO-GENEREREDE KATEGORIER (60 LANDE + HOVEDREGNING)
+         ======================================================================== */
+      const COUNTRIES = [
+        ['Danmark','København','🇩🇰'],['Sverige','Stockholm','🇸🇪'],['Norge','Oslo','🇳🇴'],['Finland','Helsinki','🇫🇮'],
+        ['Island','Reykjavik','🇮🇸'],['Tyskland','Berlin','🇩🇪'],['Frankrig','Paris','🇫🇷'],['Spanien','Madrid','🇪🇸'],
+        ['Italien','Rom','🇮🇹'],['Portugal','Lissabon','🇵🇹'],['Holland','Amsterdam','🇳🇱'],['Belgien','Bruxelles','🇧🇪'],
+        ['Schweiz','Bern','🇨🇭'],['Østrig','Wien','🇦🇹'],['Polen','Warszawa','🇵🇱'],['Tjekkiet','Prag','🇨🇿'],
+        ['Ungarn','Budapest','🇭🇺'],['Grækenland','Athen','🇬🇷'],['Storbritannien','London','🇬🇧'],['Irland','Dublin','🇮🇪'],
+        ['Tyrkiet','Ankara','🇹🇷'],['Rusland','Moskva','🇷🇺'],['Ukraine','Kyiv','🇺🇦'],['Kroatien','Zagreb','🇭🇷'],
+        ['Rumænien','Bukarest','🇷🇴'],['Bulgarien','Sofia','🇧🇬'],['Vietnam','Hanoi','🇻🇳'],['Japan','Tokyo','🇯🇵'],
+        ['Kina','Beijing','🇨🇳'],['Sydkorea','Seoul','🇰🇷'],['Thailand','Bangkok','🇹🇭'],['Indonesien','Jakarta','🇮🇩'],
+        ['Malaysia','Kuala Lumpur','🇲🇾'],['Filippinerne','Manila','🇵🇭'],['Indien','New Delhi','🇮🇳'],['Pakistan','Islamabad','🇵🇰'],
+        ['Nepal','Kathmandu','🇳🇵'],['Cambodja','Phnom Penh','🇰🇭'],['Laos','Vientiane','🇱🇦'],['Singapore','Singapore','🇸🇬'],
+        ['USA','Washington D.C.','🇺🇸'],['Canada','Ottawa','🇨🇦'],['Mexico','Mexico City','🇲🇽'],['Brasilien','Brasília','🇧🇷'],
+        ['Argentina','Buenos Aires','🇦🇷'],['Chile','Santiago','🇨🇱'],['Colombia','Bogotá','🇨🇴'],['Peru','Lima','🇵🇪'],
+        ['Cuba','Havana','🇨🇺'],['Australien','Canberra','🇦🇺'],['New Zealand','Wellington','🇳🇿'],['Egypten','Kairo','🇪🇬'],
+        ['Marokko','Rabat','🇲🇦'],['Sydafrika','Pretoria','🇿🇦'],['Kenya','Nairobi','🇰🇪'],['Nigeria','Abuja','🇳🇬'],
+        ['Etiopien','Addis Abeba','🇪🇹'],['Ghana','Accra','🇬🇭'],['Saudi-Arabien','Riyadh','🇸🇦'],['Israel','Jerusalem','🇮🇱']
+      ];
+
+      function pickWrong(pool, exclude, count = 3) {
+        const res = [];
+        const used = new Set([exclude]);
+        let guard = 0;
+        while (res.length < count && guard < 200) {
+          guard++;
+          const item = pool[Math.floor(Math.random() * pool.length)];
+          if (!used.has(item)) { used.add(item); res.push(item); }
+        }
+        return res;
+      }
+
+      function generateCapitals() {
+        const allCaps = COUNTRIES.map(c => c[1]);
+        const allCountries = COUNTRIES.map(c => c[0]);
+        return COUNTRIES.map(([country, cap]) => Math.random() < 0.5
+          ? { cat: 'Hovedstæder', q: `Hvad er hovedstaden i ${country}?`, a: [cap, ...pickWrong(allCaps, cap)], c: 0 }
+          : { cat: 'Hovedstæder', q: `Hvilket land har ${cap} som hovedstad?`, a: [country, ...pickWrong(allCountries, country)], c: 0 }
+        );
+      }
+
+      function generateFlags() {
+        const allCountries = COUNTRIES.map(c => c[0]);
+        return COUNTRIES.map(([country, , flag]) => ({
+          cat: 'Verdens Flag',
+          q: 'Hvilket land tilhører dette flag?',
+          flag,
+          a: [country, ...pickWrong(allCountries, country)],
+          c: 0
+        }));
+      }
+
+      function generateMath(count = 40) {
+        const out = [];
+        for (let i = 0; i < count; i++) {
+          const op = ['+', '-', '×'][Math.floor(Math.random() * 3)];
+          let q = '', ans = 0;
+          if (op === '+') {
+            const a = 12 + Math.floor(Math.random() * 78);
+            const b = 8 + Math.floor(Math.random() * 65);
+            ans = a + b; q = `Hvad er ${a} + ${b}?`;
+          } else if (op === '-') {
+            const a = 30 + Math.floor(Math.random() * 90);
+            const b = 8 + Math.floor(Math.random() * (a - 5));
+            ans = a - b; q = `Hvad er ${a} - ${b}?`;
+          } else {
+            const a = 3 + Math.floor(Math.random() * 11);
+            const b = 3 + Math.floor(Math.random() * 11);
+            ans = a * b; q = `Hvad er ${a} × ${b}?`;
+          }
+          const wrongs = new Set();
+          while (wrongs.size < 3) {
+            const off = [-10, -5, -3, -2, -1, 1, 2, 3, 4, 5, 10][Math.floor(Math.random() * 11)];
+            const cand = ans + off;
+            if (cand !== ans && cand >= 0) wrongs.add(cand);
+          }
+          out.push({ cat: 'Hovedregning', q, a: [String(ans), ...Array.from(wrongs).map(String)], c: 0 });
+        }
+        return out;
+      }
+
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      /* ========================================================================
+         WEB AUDIO API (LYDEFFEKTER)
+         ======================================================================== */
+      let audioCtx = null;
+      let soundEnabled = true;
+
+      function getAudio() {
+        if (!soundEnabled) return null;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          return audioCtx;
+        } catch { return null; }
+      }
+
+      function playTone(f1, f2, dur, type = 'sine', vol = 0.11, delay = 0) {
+        const ctx = getAudio(); if (!ctx) return;
+        const t = ctx.currentTime + delay;
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(f1, t);
+        if (f2 !== f1) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(vol, t + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(g).connect(ctx.destination);
+        o.start(t); o.stop(t + dur + 0.02);
+      }
+
+      const SFX = {
+        join: () => { playTone(440, 587, 0.09, 'sine', 0.09); playTone(587, 880, 0.12, 'sine', 0.08, 0.06); },
+        tick: () => playTone(880, 660, 0.07, 'triangle', 0.1),
+        click: () => playTone(520, 740, 0.06, 'sine', 0.1),
+        correct: () => { playTone(523, 523, 0.12, 'sine', 0.12, 0); playTone(659, 659, 0.12, 'sine', 0.12, 0.07); playTone(1046, 1046, 0.25, 'sine', 0.12, 0.14); },
+        wrong: () => { playTone(210, 175, 0.15, 'sawtooth', 0.09, 0); playTone(165, 120, 0.22, 'sawtooth', 0.09, 0.11); },
+        fanfare: () => [523, 659, 784, 1046, 1318].forEach((f, i) => playTone(f, f, i === 4 ? 0.45 : 0.16, 'triangle', 0.12, i * 0.09))
+      };
+
+      /* ========================================================================
+         KONFETTI-ANIMATION TIL PODIET
+         ======================================================================== */
+      const confettiCanvas = document.getElementById('confettiCanvas');
+      const cCtx = confettiCanvas.getContext('2d');
+      let confettiPieces = [];
+      let confettiRaf = null;
+
+      function launchConfetti() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+        const colors = ['#fbbf24', '#e52b4f', '#1c7ed6', '#2b9348', '#a78bfa', '#f472b6', '#34d399'];
+        confettiPieces = Array.from({ length: 120 }, () => ({
+          x: Math.random() * confettiCanvas.width,
+          y: -20 - Math.random() * confettiCanvas.height * 0.6,
+          w: 7 + Math.random() * 6,
+          h: 10 + Math.random() * 8,
+          vx: (Math.random() - 0.5) * 4,
+          vy: 2.5 + Math.random() * 4,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.2,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+        cancelAnimationFrame(confettiRaf);
+        const start = performance.now();
+        function step(now) {
+          cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          confettiPieces.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vr;
+            cCtx.save();
+            cCtx.translate(p.x, p.y);
+            cCtx.rotate(p.rot);
+            cCtx.fillStyle = p.color;
+            cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            cCtx.restore();
+          });
+          confettiPieces = confettiPieces.filter(p => p.y < confettiCanvas.height + 30);
+          if (confettiPieces.length > 0 && now - start < 7000) {
+            confettiRaf = requestAnimationFrame(step);
+          } else {
+            cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          }
+        }
+        confettiRaf = requestAnimationFrame(step);
+      }
+
+      /* ========================================================================
+         TILSTAND & NETVÆRK
+         ======================================================================== */
+      const $ = id => document.getElementById(id);
+      let customQuestions = [];
+      let externalQuestions = [];
+      let selectedCats = new Set(['Almen viden', 'Film & Musik', 'Geografi', 'Sport', 'Jul & Traditioner']);
+
+      let activeFbConfig = null;
+      let fbApp = null;
+      let fbDb = null;
+
+      let role = null; // 'host' | 'player'
+      let netMode = 'peer'; // 'peer' | 'firebase'
+      let hostSelectMode = 'peer';
+      let joinSelectMode = 'peer';
+      let roomCode = '';
+      let myKey = '';
+      let myName = '';
+      let selectedJoinAvatar = AVATARS[Math.floor(Math.random() * AVATARS.length)];
+      let selectedHostAvatar = AVATARS[Math.floor(Math.random() * AVATARS.length)];
+
+      // PeerJS
+      let peer = null;
+      let hostConn = null;
+      let clientConns = new Map();
+
+      // Firebase listeners
+      let fbUnsubs = [];
+
+      // Host autoritativ state
+      let hostDeck = [];
+      let hostQTimer = null;
+      let hostLastTickSec = -1;
+      let hostState = {
+        phase: 'LOBBY', // LOBBY | QUESTION | REVEAL | LEADERBOARD | PODIUM
+        code: '',
+        mode: 'peer',
+        showOnMobile: true,
+        hostPlays: false,
+        qIndex: 0,
+        totalQ: 0,
+        timeLimit: 20,
+        qStartTime: 0,
+        question: null,
+        correctIndex: null,
+        counts: [0, 0, 0, 0],
+        players: {}, // key -> { key, name, avatar, isHost, score, streak, delta, lastCorrect, answered, choice, online, peerId }
+        answeredCount: 0,
+        onlineCount: 0
+      };
+
+      // Player lokal state
+      let playerState = null;
+      let playerLastPhase = null;
+      let playerTimerInterval = null;
+      let playerLocalAnswered = false;
+      let toastTimer = null;
+
+      /* ========================================================================
+         HJÆLPEFUNKTIONER
+         ======================================================================== */
+      const normName = s => String(s || '').trim().toLowerCase().replace(/[.#$/[\]]/g, '');
+      const escapeHtml = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+
+      function genCode() {
+        let out = '';
+        for (let i = 0; i < 4; i++) out += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)];
+        return out;
+      }
+
+      function showToast(msg) {
+        const t = $('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+      }
+
+      function copyText(text, label) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus(); ta.select();
+        try { document.execCommand('copy'); showToast(label); } catch { showToast(text); }
+        document.body.removeChild(ta);
+      }
+
+      function setNetBadge(status, text) {
+        $('netDot').className = 'dot' + (status ? ` ${status}` : '');
+        $('netLabel').textContent = text;
+      }
+
+      function renderMuteBtn() {
+        const b = $('muteBtn');
+        b.classList.toggle('muted', !soundEnabled);
+        b.textContent = soundEnabled ? '🔊' : '🔇';
+      }
+
+      function showHomeError(msg) {
+        const el = $('homeError');
+        if (!msg) { el.classList.add('hidden'); return; }
+        el.textContent = msg;
+        el.classList.remove('hidden');
+      }
+
+      function buildAvatarGrid(containerId, currentAvatar, onSelect) {
+        const wrap = $(containerId);
+        wrap.innerHTML = '';
+        AVATARS.forEach(emoji => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'avatar-btn' + (emoji === currentAvatar ? ' selected' : '');
+          btn.textContent = emoji;
+          btn.setAttribute('aria-label', emoji);
+          btn.addEventListener('click', () => {
+            wrap.querySelectorAll('.avatar-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            onSelect(emoji);
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      /* ========================================================================
+         FIREBASE INITIALISERING
+         ======================================================================== */
+      function initFirebaseIfConfigured() {
+        let cfg = FIREBASE_CONFIG;
+        if (!cfg) {
+          try {
+            const saved = localStorage.getItem(LS_FB);
+            if (saved) cfg = JSON.parse(saved);
+          } catch {}
+        }
+        activeFbConfig = (cfg && cfg.databaseURL) ? cfg : null;
+        $('hostModeWrap').classList.toggle('hidden', !activeFbConfig);
+        $('joinModeWrap').classList.toggle('hidden', !activeFbConfig);
+
+        if (activeFbConfig && typeof firebase !== 'undefined') {
+          try {
+            if (!firebase.apps.length) fbApp = firebase.initializeApp(activeFbConfig);
+            else fbApp = firebase.app();
+            fbDb = firebase.database(fbApp);
+          } catch (e) {
+            console.warn('Firebase init fejl:', e);
+            fbDb = null;
+          }
+        }
+      }
+
+      function cleanupNetwork() {
+        clearInterval(hostQTimer);
+        clearInterval(playerTimerInterval);
+        if (hostConn) { try { hostConn.close(); } catch {} hostConn = null; }
+        for (const c of clientConns.values()) { try { c.close(); } catch {} }
+        clientConns.clear();
+        if (peer) { try { peer.destroy(); } catch {} peer = null; }
+        fbUnsubs.forEach(fn => { try { fn(); } catch {} });
+        fbUnsubs = [];
+      }
+
+      /* ========================================================================
+         HOST: OPRET RUM & DELTAG SELV
+         ======================================================================== */
+      function syncHostParticipant() {
+        if (role !== 'host') return;
+        const plays = $('optHostPlays').checked;
+        hostState.hostPlays = plays;
+        if (plays) {
+          const name = ($('hostPlayName').value.trim().slice(0, 16)) || 'Vært';
+          const existing = hostState.players[HOST_ID];
+          if (existing) {
+            existing.name = name;
+            existing.avatar = selectedHostAvatar;
+            existing.online = true;
+          } else {
+            hostState.players[HOST_ID] = {
+              key: HOST_ID,
+              name,
+              avatar: selectedHostAvatar,
+              isHost: true,
+              score: 0, streak: 0, delta: 0,
+              lastCorrect: false, answered: false, choice: null,
+              online: true, peerId: null
+            };
+          }
+        } else {
+          delete hostState.players[HOST_ID];
+        }
+        updateOnlineCount();
+        publishHostState();
+        renderHost();
+      }
+
+      function createRoom(attempt = 0) {
+        showHomeError('');
+        netMode = activeFbConfig ? hostSelectMode : 'peer';
+        roomCode = genCode();
+        cleanupNetwork();
+
+        hostState = {
+          phase: 'LOBBY',
+          code: roomCode,
+          mode: netMode,
+          showOnMobile: $('optShowMobile').checked,
+          hostPlays: $('optHostPlays').checked,
+          qIndex: 0,
+          totalQ: 0,
+          timeLimit: 20,
+          qStartTime: 0,
+          question: null,
+          correctIndex: null,
+          counts: [0, 0, 0, 0],
+          players: {},
+          answeredCount: 0,
+          onlineCount: 0
+        };
+
+        if (netMode === 'firebase') {
+          if (!fbDb) { showHomeError('Firebase er ikke klar. Tjek indstillingerne.'); return; }
+          setNetBadge('wait', 'Firebase · Opretter...');
+          const roomRef = fbDb.ref(`quizlive_rooms/${roomCode}`);
+          roomRef.remove().then(() => {
+            role = 'host';
+            enterHostView();
+            syncHostParticipant();
+            setNetBadge('ok', `Firebase · Vært (${roomCode})`);
+
+            const joinRef = roomRef.child('joins');
+            const onJoin = snap => {
+              const val = snap.val();
+              if (val && val.name) handlePlayerJoin(snap.key, val.name, val.avatar, null);
+            };
+            joinRef.on('child_added', onJoin);
+            joinRef.on('child_changed', onJoin);
+            fbUnsubs.push(() => { joinRef.off('child_added', onJoin); joinRef.off('child_changed', onJoin); });
+
+            const presRef = roomRef.child('presence');
+            const onPres = snap => {
+              const p = hostState.players[snap.key];
+              if (p && !p.isHost) {
+                p.online = Boolean(snap.val());
+                updateOnlineCount();
+                publishHostState();
+                renderHost();
+              }
+            };
+            presRef.on('child_changed', onPres);
+            fbUnsubs.push(() => presRef.off('child_changed', onPres));
+          }).catch(err => {
+            showHomeError('Firebase-fejl: ' + err.message);
+            setNetBadge('err', 'Fejl');
+          });
+        } else {
+          if (typeof Peer === 'undefined') { showHomeError('PeerJS kunne ikke indlæses.'); return; }
+          setNetBadge('wait', 'PeerJS · Opretter...');
+          peer = new Peer(PEER_PREFIX + roomCode, PEER_OPTS);
+          peer.on('open', () => {
+            role = 'host';
+            enterHostView();
+            syncHostParticipant();
+            setNetBadge('ok', `PeerJS · Vært (${roomCode})`);
+          });
+          peer.on('connection', conn => {
+            conn.on('open', () => clientConns.set(conn.peer, conn));
+            conn.on('data', msg => handlePeerHostMsg(conn, msg));
+            const onDisc = () => {
+              clientConns.delete(conn.peer);
+              Object.values(hostState.players).forEach(p => {
+                if (p.peerId === conn.peer && !p.isHost) p.online = false;
+              });
+              updateOnlineCount();
+              publishHostState();
+              renderHost();
+            };
+            conn.on('close', onDisc);
+            conn.on('error', onDisc);
+          });
+          peer.on('error', err => {
+            if (err.type === 'unavailable-id' && attempt < 5) { createRoom(attempt + 1); return; }
+            showHomeError('Kunne ikke oprette rum (' + err.type + ').');
+            setNetBadge('err', 'Fejl');
+          });
+        }
+      }
+
+      function handlePeerHostMsg(conn, msg) {
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'JOIN') {
+          const key = normName(msg.name);
+          if (!key || key === HOST_ID.toLowerCase()) { conn.send({ type: 'ERR', msg: 'Ugyldigt navn.' }); return; }
+          const existing = hostState.players[key];
+          if (existing && existing.online && existing.peerId !== conn.peer && clientConns.has(existing.peerId)) {
+            conn.send({ type: 'ERR', msg: 'Navnet er allerede i brug i dette rum.' });
+            return;
+          }
+          handlePlayerJoin(key, msg.name.trim().slice(0, 16), msg.avatar, conn);
+        } else if (msg.type === 'ANSWER') {
+          const p = Object.values(hostState.players).find(x => x.peerId === conn.peer);
+          if (p) handlePlayerAnswer(p.key, msg.choice, msg.qIndex);
+        }
+      }
+
+      function handlePlayerJoin(key, name, avatar, conn) {
+        const safeAv = AVATARS.includes(avatar) ? avatar : AVATARS[Math.floor(Math.random() * AVATARS.length)];
+        const existing = hostState.players[key];
+        if (existing) {
+          existing.online = true;
+          existing.name = name;
+          if (conn) existing.peerId = conn.peer;
+        } else {
+          hostState.players[key] = {
+            key, name,
+            avatar: safeAv,
+            isHost: false,
+            score: 0, streak: 0, delta: 0,
+            lastCorrect: false, answered: false, choice: null,
+            online: true, peerId: conn ? conn.peer : null
+          };
+          SFX.join();
+        }
+        updateOnlineCount();
+        if (conn && conn.open) conn.send({ type: 'JOINED', key, avatar: hostState.players[key].avatar });
+        publishHostState();
+        renderHost();
+      }
+
+      function handlePlayerAnswer(key, choice, qIndex) {
+        if (hostState.phase !== 'QUESTION' || qIndex !== hostState.qIndex) return;
+        const p = hostState.players[key];
+        if (!p || p.answered) return;
+        p.answered = true;
+        p.choice = Number(choice);
+
+        const elapsed = (Date.now() - hostState.qStartTime) / 1000;
+        const remRatio = Math.max(0, 1 - elapsed / hostState.timeLimit);
+        const curQ = hostDeck[hostState.qIndex];
+
+        if (p.choice === curQ.c) {
+          p.streak += 1;
+          const timeBonus = Math.round(500 * remRatio);
+          // +50 pr. rigtigt fra og med 2. rigtige i træk
+          const streakBonus = p.streak >= 2 ? (p.streak - 1) * 50 : 0;
+          p.delta = 500 + timeBonus + streakBonus;
+          p.score += p.delta;
+          p.lastCorrect = true;
+        } else {
+          p.streak = 0;
+          p.delta = 0;
+          p.lastCorrect = false;
+        }
+
+        hostState.answeredCount = Object.values(hostState.players).filter(x => x.answered).length;
+        publishHostState();
+        renderHost();
+
+        if (hostState.onlineCount > 0 && hostState.answeredCount >= hostState.onlineCount) {
+          setTimeout(() => {
+            if (hostState.phase === 'QUESTION' && hostState.qIndex === qIndex) showReveal();
+          }, 350);
+        }
+      }
+
+      function updateOnlineCount() {
+        hostState.onlineCount = Object.values(hostState.players).filter(p => p.online).length;
+      }
+
+      function publishHostState() {
+        if (role !== 'host') return;
+        const payload = {
+          ...hostState,
+          correctIndex: hostState.phase === 'REVEAL' ? hostState.correctIndex : null
+        };
+        if (netMode === 'firebase' && fbDb) {
+          fbDb.ref(`quizlive_rooms/${roomCode}/state`).set(payload).catch(() => {});
+        } else if (netMode === 'peer') {
+          for (const c of clientConns.values()) {
+            if (c.open) try { c.send({ type: 'STATE', state: payload }); } catch {}
+          }
+        }
+      }
+
+      /* ========================================================================
+         HOST: SPILFLOW
+         ======================================================================== */
+      function getCategoryMap() {
+        const map = new Map();
+        [...BUILTIN_QUESTIONS, ...externalQuestions, ...customQuestions].forEach(q => {
+          if (!map.has(q.cat)) map.set(q.cat, []);
+          map.get(q.cat).push(q);
+        });
+        map.set('Hovedstæder', { auto: 'capitals', count: COUNTRIES.length });
+        map.set('Verdens Flag', { auto: 'flags', count: COUNTRIES.length });
+        map.set('Hovedregning', { auto: 'math', count: 40 });
+        return map;
+      }
+
+      function renderCategoryChips() {
+        const wrap = $('catChips');
+        wrap.innerHTML = '';
+        const map = getCategoryMap();
+        for (const [cat, val] of map.entries()) {
+          const cnt = Array.isArray(val) ? val.length : val.count;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cat-chip' + (selectedCats.has(cat) ? ' selected' : '');
+          btn.innerHTML = `<span>${escapeHtml(cat)}</span><span class="cnt">${cnt}</span>`;
+          btn.addEventListener('click', () => {
+            if (selectedCats.has(cat)) selectedCats.delete(cat);
+            else selectedCats.add(cat);
+            renderCategoryChips();
+          });
+          wrap.appendChild(btn);
+        }
+      }
+
+      function startQuiz(resetScores = true) {
+        if (selectedCats.size === 0) { showToast('Vælg mindst én kategori!'); return; }
+        syncHostParticipant();
+        const playerList = Object.values(hostState.players);
+        if (playerList.length === 0) {
+          showToast('Vent på mindst 1 spiller eller slå "Deltag selv" til.');
+          return;
+        }
+
+        const map = getCategoryMap();
+        let pool = [];
+        for (const cat of selectedCats) {
+          const val = map.get(cat);
+          if (!val) continue;
+          if (Array.isArray(val)) pool.push(...val);
+          else if (val.auto === 'capitals') pool.push(...generateCapitals());
+          else if (val.auto === 'flags') pool.push(...generateFlags());
+          else if (val.auto === 'math') pool.push(...generateMath(40));
+        }
+        pool = shuffle(pool);
+        const limit = Math.min(pool.length, Number($('optCount').value));
+        if (limit === 0) { showToast('Ingen spørgsmål i de valgte kategorier.'); return; }
+
+        hostDeck = pool.slice(0, limit).map(q => {
+          const idxs = shuffle([0, 1, 2, 3]);
+          return {
+            cat: q.cat,
+            q: q.q,
+            flag: q.flag || null,
+            a: idxs.map(i => q.a[i]),
+            c: idxs.indexOf(q.c)
+          };
+        });
+
+        hostState.totalQ = hostDeck.length;
+        hostState.qIndex = 0;
+        hostState.timeLimit = Number($('optTime').value);
+        hostState.showOnMobile = $('optShowMobile').checked;
+
+        if (resetScores) {
+          Object.values(hostState.players).forEach(p => { p.score = 0; p.streak = 0; p.delta = 0; });
+        }
+        startQuestion(0);
+      }
+
+      function startQuestion(idx) {
+        hostState.qIndex = idx;
+        hostState.phase = 'QUESTION';
+        const q = hostDeck[idx];
+        hostState.question = { cat: q.cat, q: q.q, a: q.a, flag: q.flag };
+        hostState.correctIndex = q.c;
+        hostState.counts = [0, 0, 0, 0];
+        hostState.answeredCount = 0;
+        hostState.qStartTime = Date.now();
+        hostLastTickSec = -1;
+
+        Object.values(hostState.players).forEach(p => {
+          p.answered = false; p.choice = null; p.delta = 0; p.lastCorrect = false;
+        });
+
+        if (netMode === 'firebase' && fbDb) {
+          const ansRef = fbDb.ref(`quizlive_rooms/${roomCode}/answers/${idx}`);
+          ansRef.remove().catch(() => {});
+          const onAns = snap => {
+            const v = snap.val();
+            if (v && v.choice !== undefined) handlePlayerAnswer(snap.key, v.choice, idx);
+          };
+          ansRef.on('child_added', onAns);
+          fbUnsubs.push(() => ansRef.off('child_added', onAns));
+        }
+
+        clearInterval(hostQTimer);
+        hostQTimer = setInterval(() => {
+          if (hostState.phase !== 'QUESTION') { clearInterval(hostQTimer); return; }
+          const elapsed = (Date.now() - hostState.qStartTime) / 1000;
+          const rem = Math.max(0, hostState.timeLimit - elapsed);
+          const sec = Math.ceil(rem);
+          $('hqTimer').textContent = sec;
+          $('hqTimerBar').style.width = `${(rem / hostState.timeLimit) * 100}%`;
+          if (sec <= 5 && sec >= 1 && sec !== hostLastTickSec) {
+            hostLastTickSec = sec;
+            SFX.tick();
+          }
+          if (rem <= 0) {
+            clearInterval(hostQTimer);
+            showReveal();
+          }
+        }, 100);
+
+        publishHostState();
+        renderHost();
+      }
+
+      function showReveal() {
+        clearInterval(hostQTimer);
+        hostState.phase = 'REVEAL';
+        const counts = [0, 0, 0, 0];
+        Object.values(hostState.players).forEach(p => {
+          if (p.answered && p.choice >= 0 && p.choice <= 3) counts[p.choice]++;
+          else if (!p.answered) { p.streak = 0; p.delta = 0; p.lastCorrect = false; }
+        });
+        hostState.counts = counts;
+
+        const hostP = hostState.players[HOST_ID];
+        if (hostP && !hostP.lastCorrect) SFX.wrong();
+        else SFX.correct();
+
+        publishHostState();
+        renderHost();
+      }
+
+      function showLeaderboard() {
+        hostState.phase = 'LEADERBOARD';
+        publishHostState();
+        renderHost();
+      }
+
+      function nextStepFromLeaderboard() {
+        if (hostState.qIndex + 1 < hostState.totalQ) {
+          startQuestion(hostState.qIndex + 1);
+        } else {
+          hostState.phase = 'PODIUM';
+          SFX.fanfare();
+          launchConfetti();
+          publishHostState();
+          renderHost();
+        }
+      }
+
+      function getSortedPlayers(playersObj) {
+        return Object.values(playersObj || {}).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+      }
+
+      function renderHost() {
+        const ph = hostState.phase;
+        $('hostLobby').classList.toggle('hidden', ph !== 'LOBBY');
+        $('hostQuestion').classList.toggle('hidden', ph !== 'QUESTION' && ph !== 'REVEAL');
+        $('hostLeaderboard').classList.toggle('hidden', ph !== 'LEADERBOARD');
+        $('hostPodium').classList.toggle('hidden', ph !== 'PODIUM');
+
+        if (ph === 'LOBBY') {
+          $('hostBigCode').textContent = hostState.code;
+          const list = Object.values(hostState.players);
+          $('hostPlayerCount').textContent = `${hostState.onlineCount} ${hostState.onlineCount === 1 ? 'spiller' : 'spillere'}`;
+          $('startQuizBtn').disabled = list.length === 0;
+          $('startHint').textContent = hostState.hostPlays
+            ? 'Du deltager selv — du kan starte quizzen når som helst!'
+            : 'Slå "Deltag selv" til for at spille solo, eller vent på mindst 1 spiller.';
+
+          const wrap = $('hostPlayerList');
+          if (list.length === 0) {
+            wrap.innerHTML = '<span style="color:var(--text-muted);font-size:0.86rem;">Venter på spillere...</span>';
+          } else {
+            wrap.innerHTML = list.map(p => `
+              <span class="player-tag ${p.isHost ? 'is-host' : ''} ${p.online ? '' : 'offline'}">
+                <span class="dot ${p.online ? 'ok' : ''}"></span>
+                <span class="pt-av">${p.avatar || '🦊'}</span>
+                <span>${escapeHtml(p.name)}</span>
+                ${p.isHost ? '<span class="host-tag">👑 VÆRT</span>' : `<button type="button" class="kick-btn" data-kick="${p.key}" title="Fjern">×</button>`}
+              </span>
+            `).join('');
+          }
+        } else if (ph === 'QUESTION' || ph === 'REVEAL') {
+          const q = hostState.question;
+          const isRev = ph === 'REVEAL';
+          const hostP = hostState.players[HOST_ID];
+          const hostCanClick = Boolean(hostP && !hostP.answered && !isRev);
+
+          $('hqProgress').textContent = `Spørgsmål ${hostState.qIndex + 1} / ${hostState.totalQ}`;
+          $('hqAnswered').textContent = `${hostState.answeredCount} / ${hostState.onlineCount} har svaret`;
+          $('hqCat').textContent = q.cat;
+          $('hqText').textContent = q.q;
+          const flagEl = $('hqFlag');
+          if (q.flag) { flagEl.textContent = q.flag; flagEl.classList.remove('hidden'); }
+          else flagEl.classList.add('hidden');
+
+          $('revealQBtn').classList.toggle('hidden', isRev);
+          $('toLeaderboardBtn').classList.toggle('hidden', !isRev);
+          $('hqChart').classList.toggle('hidden', !isRev);
+
+          // Personlig feedback-banner til deltagende vært på REVEAL
+          const fb = $('hostFeedback');
+          if (isRev && hostP) {
+            fb.classList.remove('hidden', 'ok', 'no');
+            if (hostP.lastCorrect) {
+              fb.classList.add('ok');
+              fb.innerHTML = `<span>${hostP.avatar}</span><span>Rigtigt! +${hostP.delta} point ${hostP.streak >= 2 ? `🔥 (${hostP.streak} i træk)` : ''}</span>`;
+            } else {
+              fb.classList.add('no');
+              fb.innerHTML = `<span>${hostP.avatar}</span><span>Forkert — bedre held næste gang</span>`;
+            }
+          } else {
+            fb.classList.add('hidden');
+          }
+
+          if (isRev) {
+            $('hqTimer').textContent = '0';
+            $('hqTimerBar').style.width = '0%';
+            const maxC = Math.max(1, ...hostState.counts);
+            hostState.counts.forEach((c, i) => {
+              $(`bc${i}`).textContent = c;
+              const bar = $(`bar${i}`);
+              bar.style.height = `${Math.max(8, (c / maxC) * 100)}%`;
+              bar.classList.toggle('correct', i === hostState.correctIndex);
+              bar.classList.toggle('dim', i !== hostState.correctIndex);
+            });
+          }
+
+          $('hqAnswers').innerHTML = q.a.map((txt, i) => {
+            let cls = `ans-btn c${i}`;
+            let pill = '';
+            if (isRev) {
+              cls += (i === hostState.correctIndex) ? ' correct' : ' dim';
+              if (hostP && hostP.choice === i) pill = '<span class="chosen-pill">Dit svar</span>';
+            } else {
+              // KRITISK: Vis ALDRIG rigtigt svar under QUESTION!
+              if (hostCanClick) cls += ' clickable';
+              if (hostP && hostP.answered) {
+                if (hostP.choice === i) {
+                  cls += ' chosen-lock';
+                  pill = '<span class="chosen-pill">Svar registreret</span>';
+                } else {
+                  cls += ' dim';
+                }
+              }
+            }
+            return `
+              <button type="button" class="${cls}" data-host-choice="${i}" ${hostCanClick ? '' : 'disabled'}>
+                <span class="ans-sym">${SYMBOLS[i]}</span>
+                <span class="ans-label">${escapeHtml(txt)}</span>
+                ${pill}
+              </button>
+            `;
+          }).join('');
+        } else if (ph === 'LEADERBOARD') {
+          $('nextQBtn').textContent = hostState.qIndex + 1 < hostState.totalQ ? 'Næste spørgsmål' : 'Se vinderpodie';
+          const sorted = getSortedPlayers(hostState.players);
+          $('lbList').innerHTML = sorted.map((p, i) => `
+            <div class="lb-row ${i < 3 ? 'top' + (i + 1) : ''}">
+              <div class="lb-left">
+                <span class="lb-rank">${i + 1}</span>
+                <span class="lb-av">${p.avatar || '🦊'}</span>
+                <span>${escapeHtml(p.name)}</span>
+                ${p.isHost ? '<span class="host-tag">👑 VÆRT</span>' : ''}
+                ${p.streak >= 2 ? `<span title="Streak">🔥${p.streak}</span>` : ''}
+              </div>
+              <div class="lb-right">
+                ${p.delta > 0 ? `<span class="delta-pill">+${p.delta}</span>` : ''}
+                <span>${p.score.toLocaleString('da-DK')}</span>
+              </div>
+            </div>
+          `).join('');
+        } else if (ph === 'PODIUM') {
+          const sorted = getSortedPlayers(hostState.players);
+          const order = [1, 0, 2]; // 2., 1., 3.
+          $('podiumWrap').innerHTML = order.map(idx => {
+            const p = sorted[idx];
+            if (!p) return '';
+            return `
+              <div class="pod-step pod-${idx + 1}">
+                <div class="pod-av">${p.avatar || '🦊'}</div>
+                <div class="pod-name">${escapeHtml(p.name)}</div>
+                <div class="pod-score">${p.score.toLocaleString('da-DK')} pt</div>
+                <div class="pod-block">${idx + 1}</div>
+              </div>
+            `;
+          }).join('');
+          $('podiumFullList').innerHTML = sorted.map((p, i) => `
+            <div class="lb-row">
+              <div class="lb-left">
+                <span class="lb-rank">${i + 1}</span>
+                <span class="lb-av">${p.avatar || '🦊'}</span>
+                <span>${escapeHtml(p.name)}</span>
+                ${p.isHost ? '<span class="host-tag">👑 VÆRT</span>' : ''}
+              </div>
+              <div class="lb-right"><span>${p.score.toLocaleString('da-DK')} pt</span></div>
+            </div>
+          `).join('');
+        }
+      }
+
+      /* ========================================================================
+         SPILLER: DELTAG & NETVÆRK
+         ======================================================================== */
+      function joinRoom() {
+        showHomeError('');
+        const code = $('joinCode').value.trim().toUpperCase();
+        const name = $('joinName').value.trim().slice(0, 16);
+        if (code.length !== 4) { showHomeError('Indtast en 4-tegns rumkode.'); return; }
+        if (!name) { showHomeError('Indtast dit navn.'); return; }
+
+        try {
+          localStorage.setItem(LS_NAME, name);
+          localStorage.setItem(LS_AVATAR, selectedJoinAvatar);
+        } catch {}
+
+        netMode = activeFbConfig ? joinSelectMode : 'peer';
+        roomCode = code;
+        myName = name;
+        myKey = normName(name);
+        cleanupNetwork();
+
+        $('joinRoomBtn').disabled = true;
+        $('joinRoomBtn').textContent = 'Forbinder...';
+        setNetBadge('wait', 'Forbinder...');
+
+        if (netMode === 'firebase') {
+          if (!fbDb) { resetJoinBtn(); showHomeError('Firebase er ikke konfigureret.'); return; }
+          const roomRef = fbDb.ref(`quizlive_rooms/${code}`);
+          roomRef.child('state').once('value').then(snap => {
+            if (!snap.exists()) {
+              resetJoinBtn();
+              showHomeError(`Fandt intet rum med koden "${code}".`);
+              setNetBadge('err', 'Ikke fundet');
+              return;
+            }
+            const presRef = roomRef.child(`presence/${myKey}`);
+            presRef.set(true);
+            presRef.onDisconnect().set(false);
+            roomRef.child(`joins/${myKey}`).set({ name, avatar: selectedJoinAvatar, ts: Date.now() });
+
+            role = 'player';
+            resetJoinBtn();
+            setNetBadge('ok', `Firebase · ${code}`);
+            enterPlayerView();
+
+            const stRef = roomRef.child('state');
+            const onSt = s => {
+              if (s.exists()) {
+                playerState = s.val();
+                renderPlayer();
+              }
+            };
+            stRef.on('value', onSt);
+            fbUnsubs.push(() => stRef.off('value', onSt));
+          }).catch(err => {
+            resetJoinBtn();
+            showHomeError('Firebase-fejl: ' + err.message);
+          });
+        } else {
+          if (typeof Peer === 'undefined') { resetJoinBtn(); showHomeError('PeerJS kunne ikke indlæses.'); return; }
+          peer = new Peer(PEER_OPTS);
+          const timeout = setTimeout(() => {
+            if (role !== 'player') {
+              cleanupNetwork();
+              resetJoinBtn();
+              setNetBadge('err', 'Timeout');
+              showHomeError('Kunne ikke finde rummet. Tjek koden, og at I er på samme Wi-Fi.');
+            }
+          }, 9000);
+
+          peer.on('open', () => {
+            hostConn = peer.connect(PEER_PREFIX + code, { reliable: true });
+            hostConn.on('open', () => hostConn.send({ type: 'JOIN', name, avatar: selectedJoinAvatar }));
+            hostConn.on('data', msg => {
+              if (!msg) return;
+              if (msg.type === 'ERR') {
+                clearTimeout(timeout); cleanupNetwork(); resetJoinBtn();
+                showHomeError(msg.msg);
+              } else if (msg.type === 'JOINED') {
+                clearTimeout(timeout);
+                role = 'player'; myKey = msg.key;
+                if (msg.avatar) selectedJoinAvatar = msg.avatar;
+                resetJoinBtn();
+                setNetBadge('ok', `PeerJS · ${code}`);
+                enterPlayerView();
+              } else if (msg.type === 'STATE') {
+                playerState = msg.state;
+                renderPlayer();
+              }
+            });
+            const onLost = () => {
+              clearTimeout(timeout);
+              if (role === 'player') {
+                leaveToHome('Forbindelsen til værten blev tabt. Genforbind med samme navn for at beholde point og dyr-ikon.');
+              }
+            };
+            hostConn.on('close', onLost);
+            hostConn.on('error', onLost);
+          });
+          peer.on('error', err => {
+            clearTimeout(timeout); resetJoinBtn();
+            setNetBadge('err', 'Fejl');
+            showHomeError(err.type === 'peer-unavailable' ? `Intet rum med koden "${code}".` : 'Netværksfejl: ' + err.type);
+          });
+        }
+      }
+
+      function resetJoinBtn() {
+        $('joinRoomBtn').disabled = false;
+        $('joinRoomBtn').textContent = 'Deltag i quiz';
+      }
+
+      function sendPlayerAnswer(choice) {
+        if (!playerState || playerState.phase !== 'QUESTION' || playerLocalAnswered) return;
+        playerLocalAnswered = true;
+        SFX.click();
+        if (netMode === 'firebase' && fbDb) {
+          fbDb.ref(`quizlive_rooms/${roomCode}/answers/${playerState.qIndex}/${myKey}`).set({ choice, ts: Date.now() });
+        } else if (hostConn && hostConn.open) {
+          hostConn.send({ type: 'ANSWER', choice, qIndex: playerState.qIndex });
+        }
+        renderPlayer();
+      }
+
+      function renderPlayer() {
+        if (!playerState) return;
+        const ph = playerState.phase;
+        const me = playerState.players && playerState.players[myKey];
+        const myAv = (me && me.avatar) || selectedJoinAvatar;
+
+        $('phAvatar').textContent = myAv;
+        $('phName').textContent = (me && me.name) || myName;
+
+        if (ph !== playerLastPhase) {
+          playerLastPhase = ph;
+          clearInterval(playerTimerInterval);
+          if (ph === 'QUESTION') {
+            playerLocalAnswered = Boolean(me && me.answered);
+            let lastSec = -1;
+            playerTimerInterval = setInterval(() => {
+              const elapsed = (Date.now() - playerState.qStartTime) / 1000;
+              const rem = Math.max(0, playerState.timeLimit - elapsed);
+              const sec = Math.ceil(rem);
+              $('pqTimer').textContent = sec;
+              $('pqTimerBar').style.width = `${(rem / playerState.timeLimit) * 100}%`;
+              if (sec <= 5 && sec >= 1 && sec !== lastSec && !playerLocalAnswered) {
+                lastSec = sec; SFX.tick();
+              }
+            }, 100);
+          } else if (ph === 'REVEAL' && me) {
+            if (me.lastCorrect) SFX.correct();
+            else SFX.wrong();
+          } else if (ph === 'PODIUM') {
+            SFX.fanfare();
+            launchConfetti();
+          }
+        }
+
+        $('pWaiting').classList.toggle('hidden', ph !== 'LOBBY');
+        $('pQuestion').classList.toggle('hidden', !(ph === 'QUESTION' && !playerLocalAnswered));
+        $('pAnswered').classList.toggle('hidden', !(ph === 'QUESTION' && playerLocalAnswered));
+        $('pResult').classList.toggle('hidden', ph !== 'REVEAL');
+        $('pStanding').classList.toggle('hidden', ph !== 'LEADERBOARD' && ph !== 'PODIUM');
+
+        if (ph === 'LOBBY') {
+          $('pWaitAv').textContent = myAv;
+          $('pWelcomeName').textContent = (me && me.name) || myName;
+          $('pRoomCode').textContent = roomCode;
+        } else if (ph === 'QUESTION' && !playerLocalAnswered) {
+          const q = playerState.question;
+          $('pqProgress').textContent = `Spørgsmål ${playerState.qIndex + 1} / ${playerState.totalQ}`;
+          const showMob = playerState.showOnMobile;
+          $('pqBox').classList.toggle('hidden', !showMob);
+          if (showMob) {
+            $('pqText').textContent = q.q;
+            const fl = $('pqFlag');
+            if (q.flag) { fl.textContent = q.flag; fl.classList.remove('hidden'); }
+            else fl.classList.add('hidden');
+          }
+          const grid = $('pqAnswers');
+          grid.classList.toggle('symbols-only', !showMob);
+          grid.innerHTML = q.a.map((txt, i) => `
+            <button type="button" class="ans-btn clickable c${i}" data-choice="${i}">
+              <span class="ans-sym">${SYMBOLS[i]}</span>
+              <span class="ans-label">${escapeHtml(txt)}</span>
+            </button>
+          `).join('');
+        } else if (ph === 'REVEAL' && me) {
+          const sorted = getSortedPlayers(playerState.players);
+          const rank = sorted.findIndex(x => x.key === myKey) + 1;
+          $('prIcon').className = 'res-icon ' + (me.lastCorrect ? 'ok' : 'no');
+          $('prIcon').textContent = me.lastCorrect ? '✓' : '✕';
+          $('prTitle').textContent = me.lastCorrect ? `Rigtigt! +${me.delta}` : 'Forkert';
+          $('prMeta').innerHTML = `Samlet: <strong>${me.score.toLocaleString('da-DK')} pt</strong> · ${rank}. plads` +
+            (me.streak >= 2 ? `<br/>🔥 Streak: ${me.streak} i træk!` : '');
+        } else if ((ph === 'LEADERBOARD' || ph === 'PODIUM') && me) {
+          const sorted = getSortedPlayers(playerState.players);
+          const rank = sorted.findIndex(x => x.key === myKey) + 1;
+          $('psAvatar').textContent = myAv;
+          $('psTitle').textContent = `${rank === 1 ? '🥇 ' : rank === 2 ? '🥈 ' : rank === 3 ? '🥉 ' : ''}${rank}. plads`;
+          $('psScore').textContent = `${me.score.toLocaleString('da-DK')} point`;
+          $('psSub').textContent = ph === 'PODIUM' ? 'Tak for spillet! Venter på værten...' : 'Venter på næste spørgsmål...';
+        }
+      }
+
+      /* ========================================================================
+         NAVIGATION
+         ======================================================================== */
+      function enterHostView() {
+        $('homeView').classList.add('hidden');
+        $('playerView').classList.add('hidden');
+        $('playerHeaderPill').classList.add('hidden');
+        $('hostView').classList.remove('hidden');
+        $('leaveBtn').classList.remove('hidden');
+        renderCategoryChips();
+        renderHost();
+      }
+
+      function enterPlayerView() {
+        $('homeView').classList.add('hidden');
+        $('hostView').classList.add('hidden');
+        $('playerView').classList.remove('hidden');
+        $('playerHeaderPill').classList.remove('hidden');
+        $('leaveBtn').classList.remove('hidden');
+        $('phAvatar').textContent = selectedJoinAvatar;
+        $('phName').textContent = myName;
+        $('pWaiting').classList.remove('hidden');
+        $('pWaitAv').textContent = selectedJoinAvatar;
+        $('pWelcomeName').textContent = myName;
+        $('pRoomCode').textContent = roomCode;
+      }
+
+      function leaveToHome(errMsg = '') {
+        if (role === 'player' && netMode === 'firebase' && fbDb && roomCode && myKey) {
+          fbDb.ref(`quizlive_rooms/${roomCode}/presence/${myKey}`).set(false).catch(() => {});
+        }
+        cleanupNetwork();
+        role = null; playerState = null; playerLastPhase = null;
+        $('hostView').classList.add('hidden');
+        $('playerView').classList.add('hidden');
+        $('playerHeaderPill').classList.add('hidden');
+        $('leaveBtn').classList.add('hidden');
+        $('homeView').classList.remove('hidden');
+        setNetBadge('', activeFbConfig ? 'PeerJS / Firebase' : 'PeerJS · Klar');
+        showHomeError(errMsg);
+      }
+
+      /* ========================================================================
+         EDITOR & IMPORT/EKSPORT
+         ======================================================================== */
+      function loadCustomQuestions() {
+        try {
+          const raw = localStorage.getItem(LS_CUSTOM_Q);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) customQuestions = parsed;
+          }
+        } catch {}
+      }
+
+      function saveCustomQuestions() {
+        try { localStorage.setItem(LS_CUSTOM_Q, JSON.stringify(customQuestions)); } catch {}
+        renderEditorList();
+        if (role === 'host') renderCategoryChips();
+      }
+
+      function showEdMsg(text, ok = true) {
+        const el = $('edMsg');
+        el.textContent = text;
+        el.className = 'alert-box ' + (ok ? 'alert-ok' : 'alert-err');
+      }
+
+      function renderEditorList() {
+        $('edCount').textContent = customQuestions.length;
+        const list = $('edList');
+        if (customQuestions.length === 0) {
+          list.innerHTML = '<span style="font-size:0.82rem;color:var(--text-muted);">Ingen egne spørgsmål endnu.</span>';
+          return;
+        }
+        list.innerHTML = customQuestions.map((q, i) => `
+          <div class="custom-q-item">
+            <div>
+              <div style="font-size:0.7rem;color:var(--accent-bright);font-weight:700;">${escapeHtml(q.cat)}</div>
+              <div style="font-weight:700;">${escapeHtml(q.q)}</div>
+              <div style="font-size:0.74rem;color:#6ee7b7;">Rigtigt: ${escapeHtml(q.a[q.c])}</div>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" data-del="${i}">Slet</button>
+          </div>
+        `).join('');
+      }
+
+      function importJsonText(txt) {
+        try {
+          const arr = JSON.parse(txt);
+          if (!Array.isArray(arr)) throw new Error('JSON skal være et array [ ... ].');
+          let added = 0;
+          arr.forEach(item => {
+            if (item && typeof item.q === 'string' && Array.isArray(item.a) && item.a.length === 4 && typeof item.c === 'number' && item.c >= 0 && item.c <= 3) {
+              customQuestions.push({
+                cat: String(item.cat || 'Importeret').trim().slice(0, 32),
+                q: item.q.trim(),
+                a: item.a.map(x => String(x).trim()),
+                c: Math.floor(item.c)
+              });
+              added++;
+            }
+          });
+          if (added === 0) throw new Error('Ingen gyldige spørgsmål fundet i JSON.');
+          saveCustomQuestions();
+          showEdMsg(`Importerede ${added} spørgsmål!`, true);
+        } catch (e) {
+          showEdMsg('Fejl ved import: ' + e.message, false);
+        }
+      }
+
+      function downloadJson(data, filename) {
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      // Hent evt. ./sporgsmal.json stille i baggrunden
+      fetch('./sporgsmal.json')
+        .then(r => r.ok ? r.json() : null)
+        .then(arr => {
+          if (Array.isArray(arr)) {
+            externalQuestions = arr.filter(item => item && typeof item.q === 'string' && Array.isArray(item.a) && item.a.length === 4);
+            if (role === 'host') renderCategoryChips();
+          }
+        })
+        .catch(() => {});
+
+      /* ========================================================================
+         EVENT LISTENERS
+         ======================================================================== */
+      $('createRoomBtn').addEventListener('click', () => { getAudio(); createRoom(0); });
+      $('joinRoomBtn').addEventListener('click', () => { getAudio(); joinRoom(); });
+      $('joinCode').addEventListener('input', e => e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''));
+      $('joinName').addEventListener('keydown', e => { if (e.key === 'Enter') joinRoom(); });
+      $('leaveBtn').addEventListener('click', () => leaveToHome());
+
+      function bindSeg(id, cb) {
+        $(id).addEventListener('click', e => {
+          const b = e.target.closest('.seg-btn');
+          if (!b) return;
+          $(id).querySelectorAll('.seg-btn').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          cb(b.dataset.mode || b.dataset.tab);
+        });
+      }
+      bindSeg('hostModeSeg', m => hostSelectMode = m);
+      bindSeg('joinModeSeg', m => joinSelectMode = m);
+      bindSeg('editorTabs', t => {
+        $('edTabAdd').classList.toggle('hidden', t !== 'add');
+        $('edTabIO').classList.toggle('hidden', t !== 'io');
+      });
+
+      $('copyCodeBtn').addEventListener('click', () => copyText(roomCode, `Kode ${roomCode} kopieret!`));
+      $('copyLinkBtn').addEventListener('click', () => {
+        const url = `${location.origin}${location.pathname}?code=${roomCode}&mode=${netMode}`;
+        copyText(url, 'Dele-link kopieret!');
+      });
+
+      $('catAllBtn').addEventListener('click', () => {
+        for (const k of getCategoryMap().keys()) selectedCats.add(k);
+        renderCategoryChips();
+      });
+      $('catClearBtn').addEventListener('click', () => { selectedCats.clear(); renderCategoryChips(); });
+
+      // Host "Deltag selv" toggle & input
+      $('optHostPlays').addEventListener('change', e => {
+        $('hostPlayPanel').classList.toggle('open', e.target.checked);
+        syncHostParticipant();
+      });
+      $('hostPlayName').addEventListener('input', e => {
+        try { localStorage.setItem(LS_HOST_NAME, e.target.value); } catch {}
+        if ($('optHostPlays').checked) syncHostParticipant();
+      });
+
+      $('hostPlayerList').addEventListener('click', e => {
+        const b = e.target.closest('.kick-btn');
+        if (!b || role !== 'host') return;
+        const key = b.dataset.kick;
+        const p = hostState.players[key];
+        if (p && p.peerId && clientConns.has(p.peerId)) {
+          try { clientConns.get(p.peerId).close(); } catch {}
+        }
+        delete hostState.players[key];
+        updateOnlineCount();
+        publishHostState();
+        renderHost();
+      });
+
+      // Host klikker på svarknap når "Deltag selv" er aktiv
+      $('hqAnswers').addEventListener('click', e => {
+        const b = e.target.closest('[data-host-choice]');
+        if (!b || b.disabled || role !== 'host' || hostState.phase !== 'QUESTION') return;
+        SFX.click();
+        handlePlayerAnswer(HOST_ID, Number(b.dataset.hostChoice), hostState.qIndex);
+      });
+
+      $('startQuizBtn').addEventListener('click', () => { getAudio(); startQuiz(true); });
+      $('revealQBtn').addEventListener('click', showReveal);
+      $('toLeaderboardBtn').addEventListener('click', showLeaderboard);
+      $('nextQBtn').addEventListener('click', nextStepFromLeaderboard);
+      $('playAgainBtn').addEventListener('click', () => startQuiz(true));
+      $('backLobbyBtn').addEventListener('click', () => {
+        hostState.phase = 'LOBBY';
+        syncHostParticipant();
+      });
+
+      $('pqAnswers').addEventListener('click', e => {
+        const b = e.target.closest('.ans-btn');
+        if (b) sendPlayerAnswer(Number(b.dataset.choice));
+      });
+
+      $('muteBtn').addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        try { localStorage.setItem(LS_SOUND, String(soundEnabled)); } catch {}
+        renderMuteBtn();
+        if (soundEnabled) SFX.click();
+      });
+
+      // Modaler
+      $('settingsBtn').addEventListener('click', () => {
+        $('fbMsg').classList.add('hidden');
+        try { $('fbConfigInput').value = localStorage.getItem(LS_FB) || ''; } catch {}
+        $('settingsModal').classList.remove('hidden');
+      });
+      $('editorOpenBtn').addEventListener('click', () => {
+        $('edMsg').classList.add('hidden');
+        renderEditorList();
+        $('editorModal').classList.remove('hidden');
+      });
+      document.querySelectorAll('[data-close]').forEach(b => {
+        b.addEventListener('click', () => $(b.dataset.close).classList.add('hidden'));
+      });
+      document.querySelectorAll('.modal-backdrop').forEach(m => {
+        m.addEventListener('click', e => { if (e.target === m) m.classList.add('hidden'); });
+      });
+
+      $('fbSaveBtn').addEventListener('click', () => {
+        const msg = $('fbMsg');
+        try {
+          const parsed = JSON.parse($('fbConfigInput').value.trim());
+          if (!parsed.databaseURL) throw new Error('Mangler "databaseURL".');
+          localStorage.setItem(LS_FB, JSON.stringify(parsed));
+          initFirebaseIfConfigured();
+          msg.textContent = 'Firebase gemt og aktiveret! Du kan nu vælge Firebase på forsiden.';
+          msg.className = 'alert-box alert-ok';
+          setNetBadge('', 'PeerJS / Firebase');
+        } catch (e) {
+          msg.textContent = 'Ugyldig JSON: ' + e.message;
+          msg.className = 'alert-box alert-err';
+        }
+      });
+
+      $('fbClearBtn').addEventListener('click', () => {
+        try { localStorage.removeItem(LS_FB); } catch {}
+        $('fbConfigInput').value = '';
+        initFirebaseIfConfigured();
+        $('fbMsg').textContent = 'Gemt Firebase-konfiguration fjernet.';
+        $('fbMsg').className = 'alert-box alert-ok';
+        setNetBadge('', 'PeerJS · Klar');
+      });
+
+      $('edAddBtn').addEventListener('click', () => {
+        const cat = $('edCat').value.trim() || 'Egne spørgsmål';
+        const q = $('edQ').value.trim();
+        const a = [$('edA0').value.trim(), $('edA1').value.trim(), $('edA2').value.trim(), $('edA3').value.trim()];
+        const c = Number($('edCorrect').value);
+        if (!q || a.some(x => !x)) { showEdMsg('Udfyld både spørgsmål og alle 4 svarmuligheder.', false); return; }
+        customQuestions.push({ cat, q, a, c });
+        saveCustomQuestions();
+        $('edQ').value = $('edA0').value = $('edA1').value = $('edA2').value = $('edA3').value = '';
+        showEdMsg('Spørgsmål tilføjet!', true);
+      });
+
+      $('edList').addEventListener('click', e => {
+        const b = e.target.closest('[data-del]');
+        if (!b) return;
+        customQuestions.splice(Number(b.dataset.del), 1);
+        saveCustomQuestions();
+      });
+
+      $('edClearAllBtn').addEventListener('click', () => {
+        customQuestions = [];
+        saveCustomQuestions();
+        showEdMsg('Alle egne spørgsmål er slettet.', true);
+      });
+
+      $('edImportBtn').addEventListener('click', () => importJsonText($('edJsonInput').value));
+      $('edFileInput').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => importJsonText(String(reader.result || ''));
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+      $('edExportCustomBtn').addEventListener('click', () => downloadJson(customQuestions, 'egne-sporgsmal.json'));
+      $('edExportAllBtn').addEventListener('click', () => downloadJson([...BUILTIN_QUESTIONS, ...customQuestions], 'alle-sporgsmal.json'));
+
+      /* ========================================================================
+         INITIALISERING
+         ======================================================================== */
+      try {
+        const n = localStorage.getItem(LS_NAME);
+        if (n) $('joinName').value = n;
+        const av = localStorage.getItem(LS_AVATAR);
+        if (av && AVATARS.includes(av)) selectedJoinAvatar = av;
+
+        const hn = localStorage.getItem(LS_HOST_NAME);
+        if (hn) $('hostPlayName').value = hn;
+        const hav = localStorage.getItem(LS_HOST_AVATAR);
+        if (hav && AVATARS.includes(hav)) selectedHostAvatar = hav;
+
+        const s = localStorage.getItem(LS_SOUND);
+        if (s !== null) soundEnabled = s === 'true';
+      } catch {}
+
+      buildAvatarGrid('joinAvatarGrid', selectedJoinAvatar, emoji => {
+        selectedJoinAvatar = emoji;
+        try { localStorage.setItem(LS_AVATAR, emoji); } catch {}
+      });
+
+      buildAvatarGrid('hostAvatarGrid', selectedHostAvatar, emoji => {
+        selectedHostAvatar = emoji;
+        try { localStorage.setItem(LS_HOST_AVATAR, emoji); } catch {}
+        if ($('optHostPlays').checked) syncHostParticipant();
+      });
+
+      loadCustomQuestions();
+      initFirebaseIfConfigured();
+      renderMuteBtn();
+      setNetBadge('', activeFbConfig ? 'PeerJS / Firebase' : 'PeerJS · Klar');
+
+      // Tjek URL-parametre (?code=XXXX&mode=peer|firebase)
+      const params = new URLSearchParams(location.search);
+      const urlCode = params.get('code') || params.get('room');
+      const urlMode = params.get('mode');
+      if (urlCode) $('joinCode').value = urlCode.toUpperCase().slice(0, 4);
+      if ((urlMode === 'firebase' || urlMode === 'fb') && activeFbConfig) {
+        joinSelectMode = 'firebase';
+        $('joinModeSeg').querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === 'firebase'));
+      }
+    })();
+  </script>
+</body>
+</html>
