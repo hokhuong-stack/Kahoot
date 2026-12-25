@@ -507,6 +507,205 @@
       font-size: 0.72rem;
     }
 
+
+    /* ============================================================
+       WINNERS SCENE (ALL CORRECT PLAYERS, DYNAMIC ZOOM)
+    ============================================================ */
+    .winners-card {
+      text-align: center;
+      padding: 18px 14px 16px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.22) 0%, transparent 55%),
+        radial-gradient(circle at 50% 60%, rgba(124, 92, 255, 0.14) 0%, transparent 65%),
+        var(--card);
+    }
+    .winners-card.none {
+      background:
+        radial-gradient(circle at 50% 25%, rgba(239, 68, 68, 0.24) 0%, transparent 60%),
+        var(--card);
+    }
+    .answer-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 16px; border-radius: 999px;
+      font-weight: 800; font-size: 0.96rem;
+      color: #fff; margin: 4px 0 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+      max-width: 100%;
+    }
+    .answer-pill span.txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .winners-grid {
+      display: grid; gap: 10px;
+      justify-items: center; align-items: end;
+      margin: 10px 0 6px;
+    }
+    .winners-grid.size-lg { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
+    .winners-grid.size-md { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .winners-grid.size-sm { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .winners-grid.size-xs { grid-template-columns: repeat(5, 1fr); gap: 5px; }
+
+    .win-item {
+      width: 100%; max-width: 130px;
+      display: flex; flex-direction: column; align-items: center;
+      padding: 10px 6px 8px; border-radius: 14px;
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.22), rgba(6, 78, 59, 0.55));
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.2);
+      animation: spotIn .42s cubic-bezier(.22, 1.3, .36, 1) both;
+    }
+    .win-item.me { outline: 2px solid var(--cyan); outline-offset: 1px; }
+    .win-av { line-height: 1.1; animation: bounceWin .65s ease infinite alternate; }
+    .win-name {
+      max-width: 100%; font-weight: 800; color: #fff;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      margin-top: 4px;
+    }
+    .win-pts {
+      font-weight: 900; color: #6ee7b7; font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+    .size-lg .win-av { font-size: 3rem; }
+    .size-lg .win-name { font-size: 0.9rem; }
+    .size-lg .win-pts { font-size: 0.85rem; }
+
+    .size-md .win-av { font-size: 2.2rem; }
+    .size-md .win-name { font-size: 0.78rem; }
+    .size-md .win-pts { font-size: 0.74rem; }
+
+    .size-sm .win-item { padding: 7px 4px 6px; border-radius: 11px; }
+    .size-sm .win-av { font-size: 1.7rem; }
+    .size-sm .win-name { font-size: 0.68rem; }
+    .size-sm .win-pts { font-size: 0.64rem; }
+
+    .size-xs .win-item { padding: 5px 2px 4px; border-radius: 9px; }
+    .size-xs .win-av { font-size: 1.35rem; }
+    .size-xs .win-name { font-size: 0.6rem; }
+    .size-xs .win-pts { font-size: 0.56rem; }
+
+    .winners-empty {
+      padding: 28px 12px;
+      animation: revealPop .4s ease;
+    }
+    .winners-empty .big-ico { font-size: 3.8rem; margin-bottom: 8px; }
+
+    /* ============================================================
+       LEADERBOARD: TOP 3 PODIUM + CRYING #4 & #5 IN FRONT
+    ============================================================ */
+    .lb-stage {
+      position: relative;
+      padding: 16px 10px 14px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.16) 0%, transparent 50%),
+        radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.12) 0%, transparent 55%),
+        linear-gradient(180deg, rgba(14, 11, 30, 0.96) 0%, rgba(8, 6, 18, 0.98) 100%);
+      border: 1px solid rgba(124, 92, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 12px 30px rgba(0,0,0,0.45);
+      overflow: hidden;
+    }
+    .lb-podium {
+      display: flex; align-items: flex-end; justify-content: center; gap: 8px;
+      padding-top: 8px; min-height: 195px;
+    }
+    .lb-pod-col {
+      flex: 1; max-width: 122px; text-align: center;
+      display: flex; flex-direction: column; align-items: center;
+      animation: spotIn .45s cubic-bezier(.22, 1.3, .36, 1) both;
+    }
+    .lb-pod-col.me .lb-pod-stand { outline: 2px solid var(--cyan); outline-offset: 1px; }
+    .lb-pod-crown { font-size: 1.2rem; line-height: 1; margin-bottom: 2px; }
+    .lb-pod-av { font-size: 2.35rem; line-height: 1.05; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5)); }
+    .lb-pod-col.r1 .lb-pod-av { font-size: 2.75rem; }
+    .lb-pod-name {
+      max-width: 100%; font-weight: 800; font-size: 0.78rem; color: #fff;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      margin: 3px 0 4px; padding: 1px 7px; border-radius: 999px;
+      background: rgba(10, 8, 22, 0.8); border: 1px solid rgba(255,255,255,0.14);
+    }
+    .lb-pod-col.r1 .lb-pod-name { border-color: rgba(251,191,36,0.6); color: #fde68a; }
+    .lb-pod-stand {
+      width: 100%; border-radius: 12px 12px 6px 6px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 8px 4px; color: #fff; font-weight: 900;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+    }
+    .lb-pod-col.r1 .lb-pod-stand {
+      height: 104px;
+      background: linear-gradient(180deg, #f59e0b, #92400e);
+      border: 1px solid rgba(253, 224, 71, 0.7);
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.3);
+    }
+    .lb-pod-col.r2 .lb-pod-stand {
+      height: 78px;
+      background: linear-gradient(180deg, #94a3b8, #475569);
+      border: 1px solid rgba(226, 232, 240, 0.45);
+    }
+    .lb-pod-col.r3 .lb-pod-stand {
+      height: 60px;
+      background: linear-gradient(180deg, #d97706, #78350f);
+      border: 1px solid rgba(251, 146, 60, 0.45);
+    }
+    .lb-pod-rank { font-size: 0.72rem; opacity: 0.9; }
+    .lb-pod-pts { font-size: 1.05rem; font-variant-numeric: tabular-nums; line-height: 1.15; }
+    .lb-pod-delta { font-size: 0.66rem; color: #d1fae5; min-height: 12px; }
+
+    /* Crying #4 & #5 standing slightly in front */
+    .crying-row {
+      display: flex; justify-content: center; gap: 18px;
+      margin-top: 14px; padding-top: 10px;
+      border-top: 1px dashed rgba(255,255,255,0.12);
+    }
+    .crying-card {
+      position: relative;
+      display: flex; flex-direction: column; align-items: center;
+      width: 126px; padding: 8px 8px 7px; border-radius: 14px;
+      background: linear-gradient(180deg, rgba(30, 58, 138, 0.28), rgba(15, 23, 42, 0.78));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      text-align: center;
+    }
+    .crying-card.me { outline: 2px solid var(--cyan); outline-offset: 1px; }
+    .crying-av-wrap {
+      position: relative; display: inline-grid; place-items: center;
+      font-size: 2rem; line-height: 1.1;
+      animation: crySigh 1.9s ease-in-out infinite;
+    }
+    .crying-badge {
+      position: absolute; right: -8px; bottom: -2px;
+      font-size: 0.95rem;
+    }
+    .tear {
+      position: absolute; top: 14px; width: 4px; height: 7px;
+      border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+      background: #38bdf8;
+      box-shadow: 0 0 6px #38bdf8;
+      opacity: 0;
+      animation: tearDrop 1.35s ease-in infinite;
+    }
+    .tear.left { left: 2px; animation-delay: 0s; }
+    .tear.right { right: 2px; animation-delay: 0.65s; }
+    @keyframes tearDrop {
+      0% { transform: translateY(0) scale(0.7); opacity: 0; }
+      20% { opacity: 0.95; }
+      100% { transform: translateY(20px) scale(0.95); opacity: 0; }
+    }
+    @keyframes crySigh {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(2px) rotate(-3deg); }
+      50% { transform: translateY(0) rotate(3deg); }
+      75% { transform: translateY(3px) rotate(-2deg); }
+    }
+    .crying-name {
+      max-width: 100%; font-weight: 800; font-size: 0.78rem; color: #e0f2fe;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      margin-top: 4px;
+    }
+    .crying-meta {
+      font-size: 0.72rem; font-weight: 800; color: #93c5fd;
+      font-variant-numeric: tabular-nums;
+    }
+    .crying-sub {
+      font-size: 0.64rem; color: #7dd3fc; opacity: 0.85; margin-top: 1px;
+    }
+
     /* Question screen (vertical mobile) */
     .q-meta {
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
@@ -850,8 +1049,8 @@
           <label class="label" for="selTempo">Show-tempo</label>
           <select class="select" id="selTempo">
             <option value="fast">⚡ Hurtigt</option>
-            <option value="normal" selected>🎬 Normalt</option>
-            <option value="slow">☕ Roligt</option>
+            <option value="normal">🎬 Normalt</option>
+            <option value="slow" selected>☕ Roligt (familie)</option>
           </select>
         </div>
 
@@ -900,9 +1099,6 @@
 
         <div class="ans-grid" id="ansGrid"></div>
 
-        <!-- Top 9 Reveal Stage appears here during reveal phase -->
-        <div id="revealStageWrap" class="mt-16" style="display:none;"></div>
-
         <div id="revealAutoWrap" class="auto-bar-wrap" style="display:none;">
           <div id="revealAutoBar" class="auto-bar"></div>
         </div>
@@ -914,6 +1110,32 @@
               <button class="btn btn-secondary btn-sm" id="btnHostPause" style="display:none;">⏸ Pause</button>
               <button class="btn btn-primary btn-sm" id="btnHostNext">Vis svar</button>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WINNERS VIEW (ALL WHO ANSWERED CORRECTLY) -->
+    <section class="view" id="viewWinners">
+      <div class="card winners-card" id="winnersCard">
+        <div class="q-meta">
+          <span class="pill" id="winCounter">1 / 10</span>
+          <span class="pill" id="winCountPill">0 rigtige</span>
+        </div>
+        <h2 id="winTitle" style="margin:6px 0 4px;">🎯 Rigtigt svar!</h2>
+        <div id="winAnswerPill" class="answer-pill ans-0">
+          <span id="winAnswerShape">●</span>
+          <span class="txt" id="winAnswerText">Svar</span>
+        </div>
+        <div id="winBanner" class="banner banner-ok" style="display:none;margin-bottom:8px;"></div>
+        <div id="winnersGrid" class="winners-grid size-lg"></div>
+        <div id="winAutoWrap" class="auto-bar-wrap" style="display:none;">
+          <div id="winAutoBar" class="auto-bar"></div>
+        </div>
+        <div id="winHostCtrl" class="mt-16" style="display:none;">
+          <div class="row">
+            <button class="btn btn-secondary" id="btnWinPause" style="display:none;flex:0 0 auto;">⏸ Pause</button>
+            <button class="btn btn-primary" id="btnWinNext">Se stilling →</button>
           </div>
         </div>
       </div>
@@ -1161,7 +1383,14 @@
       tempo_label: 'Show-tempo',
       tempo_fast: '⚡ Hurtigt',
       tempo_normal: '🎬 Normalt',
-      tempo_slow: '☕ Roligt',
+      tempo_slow: '☕ Roligt (familie)',
+      winners_title: '🎯 Disse svarede rigtigt!',
+      winners_none_title: '😬 Av! Ingen ramte rigtigt',
+      winners_none_sub: 'Ingen point i denne runde — op på hesten igen!',
+      winners_all_banner: '🔥 100 % fuldt hus! Alle svarede rigtigt!',
+      winners_count: '{n} rigtige',
+      btn_winners: 'Se rigtige →',
+      crying_sub: 'Så tæt på...',
       btn_pause: '⏸ Pause',
       btn_resume: '▶ Fortsæt',
       btn_skip: 'Spring over →',
@@ -1261,7 +1490,14 @@
       tempo_label: 'Show pace',
       tempo_fast: '⚡ Fast',
       tempo_normal: '🎬 Normal',
-      tempo_slow: '☕ Relaxed',
+      tempo_slow: '☕ Relaxed (family)',
+      winners_title: '🎯 Correct answers!',
+      winners_none_title: '😬 Ouch! Nobody got it right',
+      winners_none_sub: 'No points this round — better luck next time!',
+      winners_all_banner: '🔥 100% full house! Everyone got it right!',
+      winners_count: '{n} correct',
+      btn_winners: 'See winners →',
+      crying_sub: 'So close...',
       btn_pause: '⏸ Pause',
       btn_resume: '▶ Resume',
       btn_skip: 'Skip →',
@@ -1361,7 +1597,14 @@
       tempo_label: 'Tốc độ',
       tempo_fast: '⚡ Nhanh',
       tempo_normal: '🎬 Bình thường',
-      tempo_slow: '☕ Chậm rãi',
+      tempo_slow: '☕ Chậm rãi (gia đình)',
+      winners_title: '🎯 Trả lời chính xác!',
+      winners_none_title: '😬 Ôi! Không ai trả lời đúng',
+      winners_none_sub: 'Không có điểm vòng này — cố lên câu sau nhé!',
+      winners_all_banner: '🔥 100% xuất sắc! Mọi người đều đúng!',
+      winners_count: '{n} đúng',
+      btn_winners: 'Xem người đúng →',
+      crying_sub: 'Suýt nữa thì...',
       btn_pause: '⏸ Tạm dừng',
       btn_resume: '▶ Tiếp tục',
       btn_skip: 'Bỏ qua →',
@@ -1778,6 +2021,7 @@
   function sfxFanfare() { [523,659,784,1046].forEach((f,i) => setTimeout(() => beep(f, 0.22, 'triangle', 0.14), i * 110)); }
   function sfxNewLeader() { [587,740,880,1175].forEach((f,i) => setTimeout(() => beep(f, 0.16, 'triangle', 0.12), i * 85)); }
   function sfxCountdown(n) { beep(n === 1 ? 880 : 520, n === 1 ? 0.18 : 0.1, 'triangle', 0.13); }
+  function sfxSad() { [330, 311, 293, 261].forEach((f, i) => setTimeout(() => beep(f, 0.22, 'triangle', 0.09), i * 160)); }
   function sfxWhoosh() {
     if (!soundOn) return;
     try {
@@ -1868,13 +2112,13 @@
   let isRevealing = false;
 
   const TEMPOS = {
-    fast:   { reveal: 2800, leaderboard: 3000, countdown: 2400 },
-    normal: { reveal: 4000, leaderboard: 4500, countdown: 3000 },
-    slow:   { reveal: 6000, leaderboard: 6500, countdown: 3300 }
+    fast:   { flash: 1000, winners: 4500, leaderboard: 5000, countdown: 2700 },
+    normal: { flash: 1200, winners: 7500, leaderboard: 8500, countdown: 3600 },
+    slow:   { flash: 1500, winners: 12000, leaderboard: 13000, countdown: 4500 }
   };
   function getTempo() {
-    const key = ($('selTempo') && $('selTempo').value) || 'normal';
-    return TEMPOS[key] || TEMPOS.normal;
+    const key = ($('selTempo') && $('selTempo').value) || 'slow';
+    return TEMPOS[key] || TEMPOS.slow;
   }
   function isAutoShow() {
     return !!($('chkAutoShow') && $('chkAutoShow').checked);
@@ -2501,14 +2745,28 @@
       newLeader,
       streakCelebration,
       autoShow: auto,
-      autoDuration: auto ? getTempo().reveal : 0,
+      autoDuration: auto ? getTempo().flash : 0,
       phaseStart: Date.now(),
       paused: false,
       pausedRemMs: 0
     });
   }
 
-  function nextAfterReveal() {
+  function showWinnersScene() {
+    clearAutoTimers();
+    const auto = isAutoShow();
+    pushState({
+      ...gameState,
+      phase: 'winners',
+      autoShow: auto,
+      autoDuration: auto ? getTempo().winners : 0,
+      phaseStart: Date.now(),
+      paused: false,
+      pausedRemMs: 0
+    });
+  }
+
+  function nextAfterWinners() {
     clearAutoTimers();
     if (gameState.qIndex + 1 >= gameState.totalQ) {
       pushState({ ...gameState, phase: 'podium', autoShow: false });
@@ -2528,7 +2786,7 @@
 
   function toggleAutoPause() {
     if (role !== 'host' || !gameState || !gameState.autoShow) return;
-    if (!['reveal', 'leaderboard', 'countdown'].includes(gameState.phase)) return;
+    if (!['reveal', 'winners', 'leaderboard', 'countdown'].includes(gameState.phase)) return;
     if (gameState.paused) {
       const rem = Math.max(300, gameState.pausedRemMs || 1000);
       pushState({
@@ -2655,6 +2913,9 @@
           if (gameState && gameState.phase === 'reveal') {
             renderQuestionScreen();
           }
+          if (gameState && gameState.phase === 'winners') {
+            renderWinners();
+          }
           if (gameState && (gameState.phase === 'leaderboard' || gameState.phase === 'podium')) renderState();
         });
         fbOn(roomRef.child('state'), 'value', s => {
@@ -2711,6 +2972,9 @@
             updatePlayerBar();
             if (gameState && gameState.phase === 'reveal') {
               renderQuestionScreen();
+            }
+            if (gameState && gameState.phase === 'winners') {
+              renderWinners();
             }
             if (gameState && (gameState.phase === 'leaderboard' || gameState.phase === 'podium')) renderState();
           } else if (msg.type === 'state') {
@@ -2774,6 +3038,78 @@
   // =========================================================
   // RENDER GAME STATE
   // =========================================================
+  function renderWinners() {
+    const st = gameState;
+    const rq = resolveQuestion(st.question);
+    const all = sortedPlayers();
+    const winners = all
+      .filter(p => p.lastCorrect === true)
+      .sort((a, b) => (b.lastPoints || 0) - (a.lastPoints || 0) || (b.score || 0) - (a.score || 0));
+
+    $('winCounter').textContent = `${st.qIndex + 1} / ${st.totalQ}`;
+    $('winCountPill').textContent = t('winners_count', { n: winners.length });
+
+    const cIdx = st.correctIndex ?? 0;
+    const pill = $('winAnswerPill');
+    pill.className = `answer-pill ans-${cIdx}`;
+    $('winAnswerShape').textContent = SHAPES[cIdx] || '●';
+    $('winAnswerText').textContent = rq.options[cIdx] || '';
+
+    const card = $('winnersCard');
+    const banner = $('winBanner');
+    const grid = $('winnersGrid');
+    grid.innerHTML = '';
+
+    if (winners.length === 0) {
+      card.classList.add('none');
+      $('winTitle').textContent = t('winners_none_title');
+      banner.style.display = 'none';
+      grid.className = 'winners-empty';
+      grid.innerHTML = `<div class="big-ico">😅</div><div class="muted">${t('winners_none_sub')}</div>`;
+    } else {
+      card.classList.remove('none');
+      $('winTitle').textContent = t('winners_title');
+      if (all.length > 0 && winners.length === all.length) {
+        banner.textContent = t('winners_all_banner');
+        banner.style.display = 'block';
+      } else {
+        banner.style.display = 'none';
+      }
+
+      const sizeCls = winners.length <= 3 ? 'size-lg'
+        : winners.length <= 6 ? 'size-md'
+        : winners.length <= 12 ? 'size-sm'
+        : 'size-xs';
+      grid.className = `winners-grid ${sizeCls}`;
+
+      winners.forEach((p, i) => {
+        const el = document.createElement('div');
+        el.className = 'win-item' + (p.id === myId ? ' me' : '');
+        el.style.animationDelay = `${Math.min(i * 45, 450)}ms`;
+        el.innerHTML = `<div class="win-av">${p.avatar}</div><div class="win-name"></div><div class="win-pts">+${p.lastPoints || 0}</div>`;
+        el.querySelector('.win-name').textContent = p.name;
+        grid.appendChild(el);
+      });
+    }
+
+    if (role === 'host') {
+      $('winHostCtrl').style.display = 'block';
+      const pBtn = $('btnWinPause');
+      const isLast = st.qIndex + 1 >= st.totalQ;
+      $('btnWinNext').textContent = isLast ? t('btn_podium') : (st.autoShow ? t('btn_skip') : t('btn_leaderboard'));
+      $('btnWinNext').onclick = nextAfterWinners;
+      if (st.autoShow) {
+        pBtn.style.display = 'inline-flex';
+        pBtn.textContent = st.paused ? t('btn_resume') : t('btn_pause');
+        pBtn.onclick = toggleAutoPause;
+      } else {
+        pBtn.style.display = 'none';
+      }
+    } else {
+      $('winHostCtrl').style.display = 'none';
+    }
+  }
+
   function renderCountdown() {
     clearAutoTimers();
     const st = gameState;
@@ -2857,10 +3193,26 @@
         if (lastEffectsKey !== fxKey) {
           lastEffectsKey = fxKey;
           sfxWhoosh();
-          if (gameState.streakCelebration) fireConfetti(true);
         }
-        runAutoBar(gameState, 'revealAutoWrap', 'revealAutoBar', nextAfterReveal);
+        runAutoBar(gameState, 'revealAutoWrap', 'revealAutoBar', showWinnersScene);
       }
+      return;
+    }
+    if (gameState.phase === 'winners') {
+      clearInterval(timerInterval);
+      stopMusic();
+      showView('viewWinners');
+      renderWinners();
+      const fxKey = `winners_${gameState.qIndex}`;
+      if (lastEffectsKey !== fxKey) {
+        lastEffectsKey = fxKey;
+        const winCnt = Object.values(players).filter(p => p.lastCorrect === true).length;
+        if (winCnt === 0) sfxSad();
+        else if (gameState.streakCelebration || (Object.keys(players).length > 0 && winCnt === Object.keys(players).length)) {
+          fireConfetti(true);
+        }
+      }
+      runAutoBar(gameState, 'winAutoWrap', 'winAutoBar', nextAfterWinners);
       return;
     }
     if (gameState.phase === 'leaderboard') {
@@ -2985,23 +3337,13 @@
       grid.appendChild(b);
     });
 
-    // Show Top 9 stage with green/red answer lights during reveal
-    const rsw = $('revealStageWrap');
-    if (isReveal) {
-      rsw.style.display = 'block';
-      renderTop9Stage('revealStageWrap', { showScores: true, showReveal: true });
-    } else {
-      rsw.style.display = 'none';
-      rsw.innerHTML = '';
-    }
-
     if (role === 'host') {
       $('hostControls').style.display = 'block';
       const pBtn = $('btnHostPause');
       if (isReveal) {
         $('ansCountText').textContent = t('correct_was', { ans: rq.options[st.correctIndex] });
-        $('btnHostNext').textContent = (st.qIndex + 1 >= st.totalQ) ? t('btn_podium') : (st.autoShow ? t('btn_skip') : t('btn_leaderboard'));
-        $('btnHostNext').onclick = nextAfterReveal;
+        $('btnHostNext').textContent = st.autoShow ? t('btn_skip') : t('btn_winners');
+        $('btnHostNext').onclick = showWinnersScene;
         if (st.autoShow) {
           pBtn.style.display = 'inline-flex';
           pBtn.textContent = st.paused ? t('btn_resume') : t('btn_pause');
@@ -3030,6 +3372,70 @@
       );
   }
 
+  function renderLbPodiumStage(containerId, list) {
+    const box = $(containerId);
+    if (!box) return;
+    const stage = document.createElement('div');
+    stage.className = 'lb-stage';
+
+    // Top 3 podium (order: #2, #1, #3) — only render actual players
+    const pod = document.createElement('div');
+    pod.className = 'lb-podium';
+    const slots = [
+      { idx: 1, cls: 'r2', label: '#2', crown: '' },
+      { idx: 0, cls: 'r1', label: '#1', crown: '👑' },
+      { idx: 2, cls: 'r3', label: '#3', crown: '' }
+    ];
+    slots.forEach((s, orderIdx) => {
+      const p = list[s.idx];
+      if (!p) return;
+      const col = document.createElement('div');
+      col.className = `lb-pod-col ${s.cls}` + (p.id === myId ? ' me' : '');
+      col.style.animationDelay = `${orderIdx * 80}ms`;
+      col.innerHTML = `
+        ${s.crown ? `<div class="lb-pod-crown">${s.crown}</div>` : ''}
+        <div class="lb-pod-av">${p.avatar}</div>
+        <div class="lb-pod-name"></div>
+        <div class="lb-pod-stand">
+          <div class="lb-pod-rank">${s.label}</div>
+          <div class="lb-pod-pts">${p.score || 0}</div>
+          <div class="lb-pod-delta">${p.lastPoints > 0 ? `+${p.lastPoints}` : ''}</div>
+        </div>
+      `;
+      col.querySelector('.lb-pod-name').textContent = p.name;
+      pod.appendChild(col);
+    });
+    stage.appendChild(pod);
+
+    // #4 and #5 standing slightly in front, crying
+    const runners = list.slice(3, 5);
+    if (runners.length > 0) {
+      const cryRow = document.createElement('div');
+      cryRow.className = 'crying-row';
+      runners.forEach((p, i) => {
+        const card = document.createElement('div');
+        card.className = 'crying-card' + (p.id === myId ? ' me' : '');
+        card.innerHTML = `
+          <div class="crying-av-wrap">
+            <span>${p.avatar}</span>
+            <span class="tear left"></span>
+            <span class="tear right"></span>
+            <span class="crying-badge">😢</span>
+          </div>
+          <div class="crying-name"></div>
+          <div class="crying-meta">#${i + 4} • ${p.score || 0} ${t('pt')}</div>
+          <div class="crying-sub">${t('crying_sub')}</div>
+        `;
+        card.querySelector('.crying-name').textContent = p.name;
+        cryRow.appendChild(card);
+      });
+      stage.appendChild(cryRow);
+    }
+
+    box.innerHTML = '';
+    box.appendChild(stage);
+  }
+
   function renderLeaderboard() {
     const st = gameState;
     $('lbProgress').textContent = `${st.qIndex + 1} / ${st.totalQ}`;
@@ -3040,11 +3446,12 @@
     } else {
       nlb.style.display = 'none';
     }
-    renderTop9Stage('lbStageBox', { showScores: true, showReveal: false });
     const list = sortedPlayers();
+    renderLbPodiumStage('lbStageBox', list);
     const box = $('lbList');
     box.innerHTML = '';
-    list.forEach((p, i) => {
+    list.slice(5).forEach((p, idx) => {
+      const i = idx + 5;
       const row = document.createElement('div');
       row.className = 'lb-row' + (p.id === myId ? ' me' : '');
       const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : (i + 1);
@@ -3281,6 +3688,7 @@
       renderTop9Stage('plLobbyList', { showScores: false, showReveal: false });
     }
     if (gameState && (gameState.phase === 'question' || gameState.phase === 'reveal')) renderQuestionScreen();
+    if (gameState && gameState.phase === 'winners') renderWinners();
     if (gameState && gameState.phase === 'countdown') { clearAutoTimers(); renderCountdown(); }
     if (gameState && gameState.phase === 'leaderboard') renderLeaderboard();
     if (gameState && gameState.phase === 'podium') renderPodium();
