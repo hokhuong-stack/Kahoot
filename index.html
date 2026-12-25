@@ -93,11 +93,62 @@
       max-width: 460px; margin: 0 auto;
       padding: 14px 12px 48px;
     }
-    .view { display: none; animation: fadeIn .22s ease; }
+    .view { display: none; animation: sceneIn .36s cubic-bezier(.16, 1, .3, 1); }
     .view.active { display: block; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes sceneIn {
+      from { opacity: 0; transform: scale(0.95) translateY(14px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes revealPop {
+      from { opacity: 0; transform: scale(0.92) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    #revealStageWrap { animation: revealPop .38s cubic-bezier(.16, 1, .3, 1); }
+    .auto-bar-wrap {
+      height: 5px; border-radius: 999px;
+      background: rgba(255,255,255,0.1); overflow: hidden;
+      margin-top: 12px;
+    }
+    .auto-bar {
+      height: 100%; width: 100%;
+      background: linear-gradient(90deg, #22d3ee, #7c5cff, #ec4899);
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.55);
+      transition: width .06s linear;
+    }
+    .auto-bar.paused {
+      background: #f59e0b;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+    }
+    .cd-card {
+      text-align: center;
+      padding: 44px 20px 32px;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(124, 92, 255, 0.28) 0%, transparent 60%),
+        var(--card);
+    }
+    .cd-cat {
+      font-size: 1.35rem; font-weight: 800; color: #22d3ee;
+      margin: 12px 0 8px;
+      text-shadow: 0 0 18px rgba(34, 211, 238, 0.4);
+    }
+    .cd-num {
+      font-size: 5.8rem; font-weight: 900; line-height: 1.05;
+      margin: 12px 0 18px;
+      color: #fff;
+      text-shadow: 0 0 32px rgba(124, 92, 255, 0.8), 0 0 60px rgba(34, 211, 238, 0.4);
+      animation: cdPulse .85s cubic-bezier(.16, 1, .3, 1);
+    }
+    @keyframes cdPulse {
+      0% { transform: scale(1.65); opacity: 0; }
+      35% { transform: scale(0.95); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .banner-gold {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(245, 158, 11, 0.14));
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      color: #fde68a;
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.25);
+      animation: revealPop .4s ease;
     }
 
     .card {
@@ -703,7 +754,7 @@
 
       <div class="card mt-12">
         <div class="row" style="justify-content:space-between;margin-bottom:10px;">
-          <h3 style="margin:0;">Top 9 Scene (<span id="playerCount">0</span>)</h3>
+          <h3 style="margin:0;"><span id="stageTitle">Top 9 Scene</span> (<span id="playerCount">0</span>)</h3>
           <span class="muted" style="text-align:right;font-size:0.8rem;" id="lobbyStatus">Venter på spillere...</span>
         </div>
         <div id="hostPlayerList"></div>
@@ -784,6 +835,26 @@
           </label>
         </div>
 
+        <div class="toggle-row mt-12">
+          <div>
+            <div style="font-weight:700;font-size:0.9rem;">Auto-show (skift automatisk)</div>
+            <div class="muted" style="font-size:0.78rem;">Skifter selv mellem facit, stilling og 3-2-1</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="chkAutoShow" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div id="tempoRow" class="mt-8">
+          <label class="label" for="selTempo">Show-tempo</label>
+          <select class="select" id="selTempo">
+            <option value="fast">⚡ Hurtigt</option>
+            <option value="normal" selected>🎬 Normalt</option>
+            <option value="slow">☕ Roligt</option>
+          </select>
+        </div>
+
         <div id="hostErr" class="banner banner-err mt-12" style="display:none;margin-bottom:0;"></div>
         <div class="row mt-16">
           <button class="btn btn-danger" id="btnLeaveHost" style="flex:0 0 auto;">Luk rum</button>
@@ -832,11 +903,35 @@
         <!-- Top 9 Reveal Stage appears here during reveal phase -->
         <div id="revealStageWrap" class="mt-16" style="display:none;"></div>
 
+        <div id="revealAutoWrap" class="auto-bar-wrap" style="display:none;">
+          <div id="revealAutoBar" class="auto-bar"></div>
+        </div>
+
         <div id="hostControls" class="mt-16" style="display:none;">
-          <div class="row" style="justify-content:space-between;align-items:center;">
-            <span class="muted" id="ansCountText" style="font-size:0.84rem;">0 / 0 har svaret</span>
-            <button class="btn btn-primary" id="btnHostNext" style="flex:0 0 auto;">Vis svar</button>
+          <div class="row" style="justify-content:space-between;align-items:center;gap:8px;">
+            <span class="muted" id="ansCountText" style="font-size:0.82rem;">0 / 0 har svaret</span>
+            <div style="display:flex;gap:6px;flex:0 0 auto;">
+              <button class="btn btn-secondary btn-sm" id="btnHostPause" style="display:none;">⏸ Pause</button>
+              <button class="btn btn-primary btn-sm" id="btnHostNext">Vis svar</button>
+            </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COUNTDOWN VIEW (3-2-1) -->
+    <section class="view" id="viewCountdown">
+      <div class="card cd-card">
+        <span class="pill" id="cdCounter">1 / 10</span>
+        <div class="muted mt-12" id="cdLabel" style="font-size:0.86rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;">Klar til næste</div>
+        <div class="cd-cat" id="cdCategory">Kategori</div>
+        <div class="cd-num" id="cdNum">3</div>
+        <div class="auto-bar-wrap">
+          <div id="cdAutoBar" class="auto-bar"></div>
+        </div>
+        <div id="cdHostCtrl" class="row mt-20" style="display:none;">
+          <button class="btn btn-secondary" id="btnCdPause">⏸ Pause</button>
+          <button class="btn btn-primary" id="btnCdSkip">Spring over →</button>
         </div>
       </div>
     </section>
@@ -848,10 +943,17 @@
           <h2 style="margin:0;">🏆 Stilling</h2>
           <span class="pill" id="lbProgress">1 / 10</span>
         </div>
+        <div id="newLeaderBanner" class="banner banner-gold" style="display:none;"></div>
         <div id="lbStageBox"></div>
         <div id="lbList" class="mt-12"></div>
+        <div id="lbAutoWrap" class="auto-bar-wrap" style="display:none;">
+          <div id="lbAutoBar" class="auto-bar"></div>
+        </div>
         <div id="lbHostCtrl" class="mt-16" style="display:none;">
-          <button class="btn btn-primary btn-block" id="btnLbNext">Næste spørgsmål →</button>
+          <div class="row">
+            <button class="btn btn-secondary" id="btnLbPause" style="display:none;flex:0 0 auto;">⏸ Pause</button>
+            <button class="btn btn-primary" id="btnLbNext">Næste spørgsmål →</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1009,6 +1111,11 @@
       no_players: 'Ingen spillere endnu',
       bench_label: 'Bænken',
       empty_slot: 'Ledig',
+      stage_title: 'Top 9 Scene',
+      status_ready: 'KLAR',
+      status_host: 'VÆRT',
+      qda_missing_hero: 'Kunne ikke hente q-da.json — bruger {cats} indbyggede kategorier (generatorer)',
+      qda_missing_lobby: 'Bemærk: q-da.json kunne ikke indlæses. Kun generator-kategorierne (Hovedstæder, Verdens Flag, Hovedregning) og evt. egne spørgsmål er tilgængelige.',
       look_host: 'Kig på værtens skærm og vælg farve!',
       colors: ['Rød', 'Blå', 'Gul', 'Grøn'],
       ans_ok: '✅ Rigtigt! +{pts} point',
@@ -1048,7 +1155,18 @@
       toast_intl: '🌍 Valgte kun internationale kategorier',
       only_tr: 'Kun oversatte spørgsmål (DA/EN/VI)',
       only_tr_sub: 'Sikrer at ingen får uoversatte danske spørgsmål',
-      err_no_tr: 'Ingen oversatte spørgsmål fundet i de valgte kategorier. Tjek at q-en.json og q-vi.json ligger i samme mappe.'
+      err_no_tr: 'Ingen oversatte spørgsmål fundet i de valgte kategorier. Tjek at q-en.json og q-vi.json ligger i samme mappe.',
+      auto_show: 'Auto-show (skift automatisk)',
+      auto_show_sub: 'Skifter selv mellem facit, stilling og 3-2-1',
+      tempo_label: 'Show-tempo',
+      tempo_fast: '⚡ Hurtigt',
+      tempo_normal: '🎬 Normalt',
+      tempo_slow: '☕ Roligt',
+      btn_pause: '⏸ Pause',
+      btn_resume: '▶ Fortsæt',
+      btn_skip: 'Spring over →',
+      cd_ready: 'Klar til næste',
+      new_leader: '👑 Ny #1! {av} {name} tager føringen!'
     },
     en: {
       hero_title: 'Ready for a quiz?',
@@ -1093,6 +1211,11 @@
       no_players: 'No players yet',
       bench_label: 'Bench',
       empty_slot: 'Open',
+      stage_title: 'Top 9 Stage',
+      status_ready: 'READY',
+      status_host: 'HOST',
+      qda_missing_hero: 'Could not load q-da.json — using {cats} built-in categories (generators)',
+      qda_missing_lobby: 'Note: q-da.json could not be loaded. Only generator categories (Capitals, World Flags, Mental Math) and custom questions are available.',
       look_host: 'Look at the host screen and pick a color!',
       colors: ['Red', 'Blue', 'Yellow', 'Green'],
       ans_ok: '✅ Correct! +{pts} points',
@@ -1132,7 +1255,18 @@
       toast_intl: '🌍 Selected international categories only',
       only_tr: 'Translated questions only (DA/EN/VI)',
       only_tr_sub: 'Ensures nobody gets untranslated Danish questions',
-      err_no_tr: 'No translated questions found in the selected categories. Make sure q-en.json and q-vi.json are uploaded.'
+      err_no_tr: 'No translated questions found in the selected categories. Make sure q-en.json and q-vi.json are uploaded.',
+      auto_show: 'Auto-show (advance automatically)',
+      auto_show_sub: 'Automatically switches between reveal, scores & 3-2-1',
+      tempo_label: 'Show pace',
+      tempo_fast: '⚡ Fast',
+      tempo_normal: '🎬 Normal',
+      tempo_slow: '☕ Relaxed',
+      btn_pause: '⏸ Pause',
+      btn_resume: '▶ Resume',
+      btn_skip: 'Skip →',
+      cd_ready: 'Get ready',
+      new_leader: '👑 New #1! {av} {name} takes the lead!'
     },
     vi: {
       hero_title: 'Sẵn sàng đố vui?',
@@ -1177,6 +1311,11 @@
       no_players: 'Chưa có người chơi',
       bench_label: 'Dự bị',
       empty_slot: 'Trống',
+      stage_title: 'Sân khấu Top 9',
+      status_ready: 'SẴN SÀNG',
+      status_host: 'CHỦ',
+      qda_missing_hero: 'Không thể tải q-da.json — đang dùng {cats} chủ đề tích hợp sẵn',
+      qda_missing_lobby: 'Lưu ý: Không thể tải q-da.json. Chỉ có các chủ đề tự động (Thủ đô, Cờ các nước, Tính nhẩm) và câu hỏi tự tạo.',
       look_host: 'Nhìn màn hình chủ phòng và chọn màu!',
       colors: ['Đỏ', 'Xanh dương', 'Vàng', 'Xanh lá'],
       ans_ok: '✅ Chính xác! +{pts} điểm',
@@ -1216,7 +1355,18 @@
       toast_intl: '🌍 Đã chọn các chủ đề quốc tế',
       only_tr: 'Chỉ câu hỏi đã dịch (DA/EN/VI)',
       only_tr_sub: 'Đảm bảo không ai gặp câu hỏi tiếng Đan Mạch chưa dịch',
-      err_no_tr: 'Không tìm thấy câu hỏi đã dịch trong các chủ đề đã chọn. Kiểm tra q-en.json và q-vi.json.'
+      err_no_tr: 'Không tìm thấy câu hỏi đã dịch trong các chủ đề đã chọn. Kiểm tra q-en.json và q-vi.json.',
+      auto_show: 'Tự động chuyển cảnh',
+      auto_show_sub: 'Tự chuyển giữa đáp án, bảng xếp hạng & 3-2-1',
+      tempo_label: 'Tốc độ',
+      tempo_fast: '⚡ Nhanh',
+      tempo_normal: '🎬 Bình thường',
+      tempo_slow: '☕ Chậm rãi',
+      btn_pause: '⏸ Tạm dừng',
+      btn_resume: '▶ Tiếp tục',
+      btn_skip: 'Bỏ qua →',
+      cd_ready: 'Chuẩn bị câu tiếp',
+      new_leader: '👑 #1 mới! {av} {name} vươn lên dẫn đầu!'
     }
   };
 
@@ -1626,16 +1776,37 @@
   function sfxOk() { beep(523, 0.1, 'sine', 0.14); setTimeout(() => beep(659, 0.1, 'sine', 0.14), 80); setTimeout(() => beep(784, 0.18, 'sine', 0.14), 160); }
   function sfxErr() { beep(240, 0.16, 'sawtooth', 0.08); setTimeout(() => beep(180, 0.24, 'sawtooth', 0.08), 120); }
   function sfxFanfare() { [523,659,784,1046].forEach((f,i) => setTimeout(() => beep(f, 0.22, 'triangle', 0.14), i * 110)); }
+  function sfxNewLeader() { [587,740,880,1175].forEach((f,i) => setTimeout(() => beep(f, 0.16, 'triangle', 0.12), i * 85)); }
+  function sfxCountdown(n) { beep(n === 1 ? 880 : 520, n === 1 ? 0.18 : 0.1, 'triangle', 0.13); }
+  function sfxWhoosh() {
+    if (!soundOn) return;
+    try {
+      const ctx = ensureAudio();
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(180, ctx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(520, ctx.currentTime + 0.14);
+      g.gain.setValueAtTime(0.08, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + 0.16);
+    } catch {}
+  }
 
   // =========================================================
   // CONFETTI
   // =========================================================
-  function fireConfetti() {
+  let confettiRaf = null;
+  function fireConfetti(mini = false) {
+    if (confettiRaf) cancelAnimationFrame(confettiRaf);
     const c = document.getElementById('confettiCanvas');
     const ctx = c.getContext('2d');
     c.width = window.innerWidth; c.height = window.innerHeight;
-    const colors = ['#7c5cff','#ec4899','#10b981','#f59e0b','#38bdf8','#f43f5e'];
-    const parts = Array.from({length: 110}, () => ({
+    const colors = ['#7c5cff','#ec4899','#10b981','#f59e0b','#38bdf8','#f43f5e','#fbbf24'];
+    const count = mini ? 45 : 110;
+    const maxFrames = mini ? 120 : 210;
+    const parts = Array.from({length: count}, () => ({
       x: Math.random() * c.width,
       y: -20 - Math.random() * 200,
       r: 4 + Math.random() * 6,
@@ -1657,8 +1828,8 @@
         ctx.fillRect(-p.r/2, -p.r/2, p.r, p.r * 0.6);
         ctx.restore();
       });
-      if (++frames < 210) requestAnimationFrame(step);
-      else ctx.clearRect(0, 0, c.width, c.height);
+      if (++frames < maxFrames) confettiRaf = requestAnimationFrame(step);
+      else { ctx.clearRect(0, 0, c.width, c.height); confettiRaf = null; }
     }
     step();
   }
@@ -1677,14 +1848,42 @@
   let hostAvatar = localStorage.getItem(LS.avatar) || AVATARS[0];
   let players = {};
   let selectedCats = new Set();
+  let catsInitialized = false;
+  const seenStagePlayers = {};
+  let lastRevealSfxIdx = -1;
 
   let deck = [];
   let currentAnswers = {};
   let gameState = null;
   let timerInterval = null;
   let revealTimer = null;
+  let autoTimer = null;
+  let autoBarInterval = null;
+  let cdInterval = null;
   let lastTickSec = -1;
+  let lastCdNum = -1;
   let myChoice = null;
+  let prevLeaderId = null;
+  let lastEffectsKey = '';
+  let isRevealing = false;
+
+  const TEMPOS = {
+    fast:   { reveal: 2800, leaderboard: 3000, countdown: 2400 },
+    normal: { reveal: 4000, leaderboard: 4500, countdown: 3000 },
+    slow:   { reveal: 6000, leaderboard: 6500, countdown: 3300 }
+  };
+  function getTempo() {
+    const key = ($('selTempo') && $('selTempo').value) || 'normal';
+    return TEMPOS[key] || TEMPOS.normal;
+  }
+  function isAutoShow() {
+    return !!($('chkAutoShow') && $('chkAutoShow').checked);
+  }
+  function clearAutoTimers() {
+    clearTimeout(autoTimer); autoTimer = null;
+    clearInterval(autoBarInterval); autoBarInterval = null;
+    clearInterval(cdInterval); cdInterval = null;
+  }
 
   let fbApp = null;
   let fbDb = null;
@@ -1732,8 +1931,10 @@
   }
 
   function showView(id) {
+    const target = $(id);
+    if (!target || target.classList.contains('active')) return;
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-    $(id).classList.add('active');
+    target.classList.add('active');
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
@@ -1769,7 +1970,7 @@
     const total = staticCount + COUNTRIES.length * 2;
     const cats = Object.keys(getAllCategories()).length;
     if (daLoadFailed && BUILTIN_QUESTIONS.length === 0) {
-      $('heroStats').textContent = `Kunne ikke hente q-da.json — bruger ${cats} indbyggede kategorier (generatorer)`;
+      $('heroStats').textContent = t('qda_missing_hero', { cats });
     } else {
       $('heroStats').textContent = t('hero_stats', { total, cats });
     }
@@ -1790,6 +1991,10 @@
     const showScores = !!opts.showScores;
     const showReveal = !!opts.showReveal;
     const list = sortedPlayers();
+    if (!seenStagePlayers[containerId]) seenStagePlayers[containerId] = new Set();
+    const seen = seenStagePlayers[containerId];
+    const currentIds = new Set(list.map(p => p.id));
+    [...seen].forEach(id => { if (!currentIds.has(id)) seen.delete(id); });
 
     // Order of ranks in each tier (0-based index into sorted list)
     const tiers = [
@@ -1812,7 +2017,10 @@
         if (!p) {
           cls += ' empty';
         } else {
-          cls += ' joined';
+          if (!seen.has(p.id)) {
+            cls += ' joined';
+            seen.add(p.id);
+          }
           if (p.id === myId) cls += ' me';
           if (showReveal) {
             if (p.lastCorrect === true) cls += ' correct';
@@ -1839,7 +2047,7 @@
         const ptsEl = document.createElement('div');
         ptsEl.className = 'podium-pts';
         if (p) {
-          ptsEl.textContent = showScores ? `${p.score || 0}` : (p.isHost ? 'VÆRT' : 'KLAR');
+          ptsEl.textContent = showScores ? `${p.score || 0}` : (p.isHost ? t('status_host') : t('status_ready'));
         } else {
           ptsEl.textContent = '—';
         }
@@ -1907,7 +2115,10 @@
     if (!box) return;
     const counts = getAllCategories();
     const names = Object.keys(counts);
-    if (selectedCats.size === 0) names.forEach(n => selectedCats.add(n));
+    if (!catsInitialized && names.length > 0) {
+      names.forEach(n => selectedCats.add(n));
+      catsInitialized = true;
+    }
     box.innerHTML = '';
     names.forEach(name => {
       const b = document.createElement('button');
@@ -1943,6 +2154,7 @@
     clearInterval(timerInterval);
     clearTimeout(revealTimer);
     revealTimer = null;
+    clearAutoTimers();
     stopMusic();
     fbListeners.forEach(([ref, evt, fn]) => { try { ref.off(evt, fn); } catch {} });
     fbListeners = [];
@@ -1956,7 +2168,8 @@
     peerConns = {};
     if (hostConn) { try { hostConn.close(); } catch {} hostConn = null; }
     if (peer) { try { peer.destroy(); } catch {} peer = null; }
-    role = null; roomCode = ''; players = {}; gameState = null; myChoice = null;
+    role = null; roomCode = ''; players = {}; gameState = null; myChoice = null; lastRevealSfxIdx = -1; prevLeaderId = null; lastEffectsKey = ''; lastCdNum = -1; isRevealing = false;
+    Object.keys(seenStagePlayers).forEach(k => delete seenStagePlayers[k]);
   }
 
   function genCode() {
@@ -1993,7 +2206,7 @@
     $('hostModePill').textContent = mode === 'firebase' ? '🔥 Firebase (5G)' : '📡 PeerJS (Wi-Fi)';
     if (daLoadFailed && BUILTIN_QUESTIONS.length === 0) {
       $('hostErr').className = 'banner banner-info mt-12';
-      $('hostErr').textContent = 'Bemærk: q-da.json kunne ikke indlæses. Kun generator-kategorierne (Hovedstæder, Verdens Flag, Hovedregning) og evt. egne spørgsmål er tilgængelige.';
+      $('hostErr').textContent = t('qda_missing_lobby');
       $('hostErr').style.display = 'block';
     } else {
       $('hostErr').className = 'banner banner-err mt-12';
@@ -2011,6 +2224,7 @@
       try {
         await roomRef.set({ state: gameState, createdAt: Date.now() });
       } catch (e) {
+        $('hostErr').className = 'banner banner-err mt-12';
         $('hostErr').textContent = 'Kunne ikke oprette rum i Firebase. Tjek dine Rules i Firebase-konsollen.';
         $('hostErr').style.display = 'block';
         return;
@@ -2033,6 +2247,7 @@
         $('lobbyStatus').textContent = 'Klar! Del rumkoden';
       });
       peer.on('error', err => {
+        $('hostErr').className = 'banner banner-err mt-12';
         $('hostErr').textContent = 'PeerJS-fejl: ' + (err.type || err.message);
         $('hostErr').style.display = 'block';
       });
@@ -2116,6 +2331,7 @@
   }
 
   async function startGame() {
+    $('hostErr').className = 'banner banner-err mt-12';
     $('hostErr').style.display = 'none';
     const cnt = Object.keys(players).length;
     if (cnt === 0) {
@@ -2144,11 +2360,11 @@
       }
       return true;
     });
-    if (selectedCats.has('Hovedstæder')) pool = pool.concat(genCapitals(25));
-    if (selectedCats.has('Verdens Flag')) pool = pool.concat(genFlags(25));
-    if (selectedCats.has('Hovedregning')) pool = pool.concat(genMath(25));
-
     const want = parseInt($('selCount').value, 10) || 10;
+    const genN = Math.max(25, want);
+    if (selectedCats.has('Hovedstæder')) pool = pool.concat(genCapitals(genN));
+    if (selectedCats.has('Verdens Flag')) pool = pool.concat(genFlags(genN));
+    if (selectedCats.has('Hovedregning')) pool = pool.concat(genMath(genN));
     deck = shuffle(pool).slice(0, want).map(prepareQuestion);
     if (deck.length === 0) {
       $('hostErr').textContent = onlyTr ? t('err_no_tr') : 'Ingen spørgsmål i de valgte kategorier.';
@@ -2167,17 +2383,44 @@
       broadcastPeer({ type: 'players', players });
     }
 
-    sendQuestion(0);
+    prevLeaderId = null;
+    lastEffectsKey = '';
+    lastCdNum = -1;
+    if (isAutoShow()) startCountdown(0);
+    else sendQuestion(0);
+  }
+
+  function startCountdown(idx) {
+    clearTimeout(revealTimer); revealTimer = null;
+    clearAutoTimers();
+    const q = deck[idx];
+    if (!q) { pushState({ ...gameState, phase: 'podium' }); return; }
+    lastCdNum = -1;
+    pushState({
+      phase: 'countdown',
+      hostId: myId,
+      qIndex: idx,
+      totalQ: deck.length,
+      nextCategory: q.category,
+      autoShow: true,
+      autoDuration: getTempo().countdown,
+      phaseStart: Date.now(),
+      paused: false,
+      pausedRemMs: 0
+    });
   }
 
   function sendQuestion(idx) {
     clearTimeout(revealTimer);
     revealTimer = null;
+    clearAutoTimers();
+    isRevealing = false;
     const q = deck[idx];
     const duration = parseInt($('selTime').value, 10) || 20;
     const showOnMobile = $('chkShowMobile').checked;
     currentAnswers = {};
     myChoice = null;
+    lastRevealSfxIdx = -1;
     pushState({
       phase: 'question',
       hostId: myId,
@@ -2196,13 +2439,16 @@
     });
   }
 
-  function revealAnswer() {
-    if (!gameState || gameState.phase !== 'question') return;
+  async function revealAnswer() {
+    if (!gameState || gameState.phase !== 'question' || isRevealing) return;
+    isRevealing = true;
     clearInterval(timerInterval);
     clearTimeout(revealTimer);
     revealTimer = null;
+    clearAutoTimers();
     const q = deck[gameState.qIndex];
     const durMs = gameState.duration * 1000;
+    let streakCelebration = false;
 
     Object.keys(players).forEach(id => {
       const p = players[id];
@@ -2216,6 +2462,7 @@
         p.score = (p.score || 0) + pts;
         p.lastPoints = pts;
         p.lastCorrect = true;
+        if (p.streak >= 3) streakCelebration = true;
       } else {
         p.streak = 0;
         p.lastPoints = 0;
@@ -2223,24 +2470,126 @@
       }
     });
 
-    if (mode === 'firebase') {
-      fbDb.ref(`quizlive/rooms/${roomCode}/players`).set(players);
-    } else {
-      broadcastPeer({ type: 'players', players });
+    try {
+      if (mode === 'firebase') {
+        await fbDb.ref(`quizlive/rooms/${roomCode}/players`).set(players);
+      } else {
+        broadcastPeer({ type: 'players', players });
+      }
+    } catch (e) {
+      console.error(e);
+    } finally {
+      isRevealing = false;
     }
 
+    if (!gameState || gameState.phase !== 'question') return;
+    const ranked = sortedPlayers();
+    const top = ranked[0];
+    let newLeader = null;
+    if (top && top.score > 0) {
+      if (prevLeaderId && top.id !== prevLeaderId) {
+        newLeader = { id: top.id, name: top.name, avatar: top.avatar };
+      }
+      prevLeaderId = top.id;
+    }
+
+    const auto = isAutoShow();
     pushState({
       ...gameState,
       phase: 'reveal',
-      correctIndex: q.a
+      correctIndex: q.a,
+      newLeader,
+      streakCelebration,
+      autoShow: auto,
+      autoDuration: auto ? getTempo().reveal : 0,
+      phaseStart: Date.now(),
+      paused: false,
+      pausedRemMs: 0
     });
   }
 
   function nextAfterReveal() {
+    clearAutoTimers();
     if (gameState.qIndex + 1 >= gameState.totalQ) {
-      pushState({ ...gameState, phase: 'podium' });
+      pushState({ ...gameState, phase: 'podium', autoShow: false });
     } else {
-      pushState({ ...gameState, phase: 'leaderboard' });
+      const auto = isAutoShow();
+      pushState({
+        ...gameState,
+        phase: 'leaderboard',
+        autoShow: auto,
+        autoDuration: auto ? getTempo().leaderboard : 0,
+        phaseStart: Date.now(),
+        paused: false,
+        pausedRemMs: 0
+      });
+    }
+  }
+
+  function toggleAutoPause() {
+    if (role !== 'host' || !gameState || !gameState.autoShow) return;
+    if (!['reveal', 'leaderboard', 'countdown'].includes(gameState.phase)) return;
+    if (gameState.paused) {
+      const rem = Math.max(300, gameState.pausedRemMs || 1000);
+      pushState({
+        ...gameState,
+        paused: false,
+        phaseStart: Date.now() - (gameState.autoDuration - rem),
+        pausedRemMs: 0
+      });
+    } else {
+      const rem = Math.max(200, (gameState.phaseStart + gameState.autoDuration) - Date.now());
+      pushState({
+        ...gameState,
+        paused: true,
+        pausedRemMs: rem
+      });
+    }
+  }
+
+  function runAutoBar(st, wrapId, barId, onHostDone) {
+    const wrap = wrapId ? $(wrapId) : null;
+    const bar = $(barId);
+    if (!st.autoShow || !st.autoDuration || st.autoDuration <= 0) {
+      if (wrap) wrap.style.display = 'none';
+      return;
+    }
+    if (wrap) wrap.style.display = 'block';
+    const dur = st.autoDuration;
+
+    function paint(rem) {
+      if (!bar) return;
+      const pct = Math.max(0, Math.min(100, (rem / dur) * 100));
+      bar.style.width = pct + '%';
+      bar.classList.toggle('paused', !!st.paused);
+    }
+
+    if (st.paused) {
+      paint(st.pausedRemMs || 0);
+      return;
+    }
+
+    const end = (st.phaseStart || Date.now()) + dur;
+    const initRem = Math.max(0, end - Date.now());
+    paint(initRem);
+
+    autoBarInterval = setInterval(() => {
+      if (!gameState || gameState.phase !== st.phase || gameState.paused) {
+        clearInterval(autoBarInterval); autoBarInterval = null;
+        return;
+      }
+      paint(Math.max(0, end - Date.now()));
+    }, 50);
+
+    if (role === 'host' && typeof onHostDone === 'function') {
+      const phaseSnap = st.phase;
+      const qSnap = st.qIndex;
+      autoTimer = setTimeout(() => {
+        autoTimer = null;
+        if (role === 'host' && gameState && gameState.phase === phaseSnap && gameState.qIndex === qSnap && !gameState.paused) {
+          onHostDone();
+        }
+      }, Math.max(60, initRem));
     }
   }
 
@@ -2304,7 +2653,7 @@
           renderTop9Stage('plLobbyList', { showScores: false, showReveal: false });
           updatePlayerBar();
           if (gameState && gameState.phase === 'reveal') {
-            renderTop9Stage('revealStageWrap', { showScores: true, showReveal: true });
+            renderQuestionScreen();
           }
           if (gameState && (gameState.phase === 'leaderboard' || gameState.phase === 'podium')) renderState();
         });
@@ -2361,7 +2710,7 @@
             renderTop9Stage('plLobbyList', { showScores: false, showReveal: false });
             updatePlayerBar();
             if (gameState && gameState.phase === 'reveal') {
-              renderTop9Stage('revealStageWrap', { showScores: true, showReveal: true });
+              renderQuestionScreen();
             }
             if (gameState && (gameState.phase === 'leaderboard' || gameState.phase === 'podium')) renderState();
           } else if (msg.type === 'state') {
@@ -2425,19 +2774,93 @@
   // =========================================================
   // RENDER GAME STATE
   // =========================================================
+  function renderCountdown() {
+    clearAutoTimers();
+    const st = gameState;
+    $('cdCounter').textContent = `${st.qIndex + 1} / ${st.totalQ}`;
+    $('cdLabel').textContent = t('cd_ready');
+    $('cdCategory').textContent = catLabel(st.nextCategory || '');
+    const dur = st.autoDuration || 3000;
+    const stepMs = dur / 3;
+
+    function updateNum(rem) {
+      const n = Math.max(1, Math.min(3, Math.ceil(rem / stepMs)));
+      const el = $('cdNum');
+      if (n !== lastCdNum) {
+        lastCdNum = n;
+        el.textContent = String(n);
+        el.style.animation = 'none';
+        void el.offsetWidth;
+        el.style.animation = '';
+        if (!st.paused) sfxCountdown(n);
+      }
+    }
+
+    if (st.paused) {
+      updateNum(st.pausedRemMs || dur);
+    } else {
+      const end = (st.phaseStart || Date.now()) + dur;
+      updateNum(Math.max(0, end - Date.now()));
+      cdInterval = setInterval(() => {
+        if (!gameState || gameState.phase !== 'countdown' || gameState.paused) {
+          clearInterval(cdInterval); cdInterval = null;
+          return;
+        }
+        updateNum(Math.max(0, end - Date.now()));
+      }, 60);
+    }
+
+    runAutoBar(st, null, 'cdAutoBar', () => sendQuestion(st.qIndex));
+
+    if (role === 'host') {
+      $('cdHostCtrl').style.display = 'flex';
+      $('btnCdPause').textContent = st.paused ? t('btn_resume') : t('btn_pause');
+      $('btnCdPause').onclick = toggleAutoPause;
+      $('btnCdSkip').textContent = t('btn_skip');
+      $('btnCdSkip').onclick = () => sendQuestion(st.qIndex);
+    } else {
+      $('cdHostCtrl').style.display = 'none';
+    }
+  }
+
   function renderState() {
     if (!gameState) return;
+    clearAutoTimers();
     if (gameState.phase === 'lobby') {
       stopMusic();
+      lastEffectsKey = '';
+      lastRevealSfxIdx = -1;
+      lastCdNum = -1;
+      isRevealing = false;
       if (role === 'host') showView('viewHostLobby');
       else showView('viewPlayerLobby');
+      return;
+    }
+    if (gameState.phase === 'countdown') {
+      clearInterval(timerInterval);
+      stopMusic();
+      showView('viewCountdown');
+      renderCountdown();
       return;
     }
     if (gameState.phase === 'question' || gameState.phase === 'reveal') {
       showView('viewGame');
       renderQuestionScreen();
-      if (gameState.phase === 'question') { startTimer(); startMusic(); }
-      else { clearInterval(timerInterval); stopMusic(); }
+      if (gameState.phase === 'question') {
+        $('revealAutoWrap').style.display = 'none';
+        startTimer();
+        startMusic();
+      } else {
+        clearInterval(timerInterval);
+        stopMusic();
+        const fxKey = `reveal_${gameState.qIndex}`;
+        if (lastEffectsKey !== fxKey) {
+          lastEffectsKey = fxKey;
+          sfxWhoosh();
+          if (gameState.streakCelebration) fireConfetti(true);
+        }
+        runAutoBar(gameState, 'revealAutoWrap', 'revealAutoBar', nextAfterReveal);
+      }
       return;
     }
     if (gameState.phase === 'leaderboard') {
@@ -2445,6 +2868,15 @@
       stopMusic();
       showView('viewLeaderboard');
       renderLeaderboard();
+      const fxKey = `lb_${gameState.qIndex}`;
+      if (lastEffectsKey !== fxKey) {
+        lastEffectsKey = fxKey;
+        if (gameState.newLeader) {
+          sfxNewLeader();
+          fireConfetti(true);
+        }
+      }
+      runAutoBar(gameState, 'lbAutoWrap', 'lbAutoBar', () => startCountdown(gameState.qIndex + 1));
       return;
     }
     if (gameState.phase === 'podium') {
@@ -2452,8 +2884,12 @@
       stopMusic();
       showView('viewPodium');
       renderPodium();
-      sfxFanfare();
-      fireConfetti();
+      const fxKey = `podium_${gameState.totalQ}`;
+      if (lastEffectsKey !== fxKey) {
+        lastEffectsKey = fxKey;
+        sfxFanfare();
+        fireConfetti(false);
+      }
     }
   }
 
@@ -2478,7 +2914,12 @@
       }
       if (remMs <= 0) {
         clearInterval(timerInterval);
-        if (role === 'host') revealAnswer();
+        if (role === 'host' && !revealTimer) {
+          revealTimer = setTimeout(() => {
+            revealTimer = null;
+            if (role === 'host' && gameState && gameState.phase === 'question') revealAnswer();
+          }, 500);
+        }
       }
     }
     tick();
@@ -2502,16 +2943,17 @@
     banner.style.display = 'none';
     if (isReveal && isParticipant) {
       const me = players[myId];
+      const playSfx = lastRevealSfxIdx !== st.qIndex;
       if (me && me.lastCorrect) {
         banner.className = 'banner banner-ok';
         banner.textContent = t('ans_ok', { pts: me.lastPoints }) + (me.streak >= 2 ? t('ans_streak', { n: me.streak }) : '');
         banner.style.display = 'block';
-        sfxOk();
+        if (playSfx) { lastRevealSfxIdx = st.qIndex; sfxOk(); }
       } else {
         banner.className = 'banner banner-err';
         banner.textContent = myChoice === null ? t('ans_timeout') : t('ans_err');
         banner.style.display = 'block';
-        sfxErr();
+        if (playSfx) { lastRevealSfxIdx = st.qIndex; sfxErr(); }
       }
     } else if (!isReveal && isParticipant && myChoice !== null) {
       banner.className = 'banner banner-info';
@@ -2555,11 +2997,20 @@
 
     if (role === 'host') {
       $('hostControls').style.display = 'block';
+      const pBtn = $('btnHostPause');
       if (isReveal) {
         $('ansCountText').textContent = t('correct_was', { ans: rq.options[st.correctIndex] });
-        $('btnHostNext').textContent = (st.qIndex + 1 >= st.totalQ) ? t('btn_podium') : t('btn_leaderboard');
+        $('btnHostNext').textContent = (st.qIndex + 1 >= st.totalQ) ? t('btn_podium') : (st.autoShow ? t('btn_skip') : t('btn_leaderboard'));
         $('btnHostNext').onclick = nextAfterReveal;
+        if (st.autoShow) {
+          pBtn.style.display = 'inline-flex';
+          pBtn.textContent = st.paused ? t('btn_resume') : t('btn_pause');
+          pBtn.onclick = toggleAutoPause;
+        } else {
+          pBtn.style.display = 'none';
+        }
       } else {
+        pBtn.style.display = 'none';
         updateAnswerCounter();
         $('btnHostNext').textContent = t('btn_show_ans');
         $('btnHostNext').onclick = revealAnswer;
@@ -2580,7 +3031,15 @@
   }
 
   function renderLeaderboard() {
-    $('lbProgress').textContent = `${gameState.qIndex + 1} / ${gameState.totalQ}`;
+    const st = gameState;
+    $('lbProgress').textContent = `${st.qIndex + 1} / ${st.totalQ}`;
+    const nlb = $('newLeaderBanner');
+    if (st.newLeader) {
+      nlb.textContent = t('new_leader', { av: st.newLeader.avatar, name: st.newLeader.name });
+      nlb.style.display = 'block';
+    } else {
+      nlb.style.display = 'none';
+    }
     renderTop9Stage('lbStageBox', { showScores: true, showReveal: false });
     const list = sortedPlayers();
     const box = $('lbList');
@@ -2602,7 +3061,20 @@
       box.appendChild(row);
     });
     $('lbHostCtrl').style.display = role === 'host' ? 'block' : 'none';
-    $('btnLbNext').onclick = () => sendQuestion(gameState.qIndex + 1);
+    const lbP = $('btnLbPause');
+    if (role === 'host' && st.autoShow) {
+      lbP.style.display = 'inline-flex';
+      lbP.textContent = st.paused ? t('btn_resume') : t('btn_pause');
+      lbP.onclick = toggleAutoPause;
+      $('btnLbNext').textContent = t('btn_skip');
+    } else {
+      lbP.style.display = 'none';
+      $('btnLbNext').textContent = t('btn_next_q');
+    }
+    $('btnLbNext').onclick = () => {
+      if (st.autoShow) startCountdown(st.qIndex + 1);
+      else sendQuestion(st.qIndex + 1);
+    };
   }
 
   function renderPodium() {
@@ -2650,6 +3122,9 @@
       } else {
         broadcastPeer({ type: 'players', players });
       }
+      prevLeaderId = null;
+      lastEffectsKey = '';
+      lastCdNum = -1;
       updateHostLobbyPlayers();
       pushState({ phase: 'lobby', hostId: myId });
     };
@@ -2745,6 +3220,7 @@
     $('btnCreate').textContent = t('btn_create');
 
     $('btnCopyLink').textContent = t('btn_copy_link');
+    if ($('stageTitle')) $('stageTitle').textContent = t('stage_title');
     $('btnCatAll').textContent = t('cat_all');
     $('btnCatIntl').textContent = t('cat_intl');
     $('btnCatNone').textContent = t('cat_none');
@@ -2783,6 +3259,16 @@
       if (ds[0]) ds[0].textContent = t('only_tr');
       if (ds[1]) ds[1].textContent = t('only_tr_sub');
     }
+    if (toggles[3]) {
+      const ds = toggles[3].querySelectorAll('div > div');
+      if (ds[0]) ds[0].textContent = t('auto_show');
+      if (ds[1]) ds[1].textContent = t('auto_show_sub');
+    }
+    setLbl('selTempo', t('tempo_label'));
+    const stOpts = $('selTempo') ? $('selTempo').options : [];
+    if (stOpts[0]) stOpts[0].textContent = t('tempo_fast');
+    if (stOpts[1]) stOpts[1].textContent = t('tempo_normal');
+    if (stOpts[2]) stOpts[2].textContent = t('tempo_slow');
 
     Array.from($('selCount').options).forEach(o => { o.textContent = `${o.value} ${t('q_unit')}`; });
     Array.from($('selTime').options).forEach(o => { o.textContent = `${o.value} ${t('sec_unit')}`; });
@@ -2795,6 +3281,7 @@
       renderTop9Stage('plLobbyList', { showScores: false, showReveal: false });
     }
     if (gameState && (gameState.phase === 'question' || gameState.phase === 'reveal')) renderQuestionScreen();
+    if (gameState && gameState.phase === 'countdown') { clearAutoTimers(); renderCountdown(); }
     if (gameState && gameState.phase === 'leaderboard') renderLeaderboard();
     if (gameState && gameState.phase === 'podium') renderPodium();
   }
@@ -2926,6 +3413,9 @@
         loadTranslationFile('en');
         loadTranslationFile('vi');
       }
+    };
+    $('chkAutoShow').onchange = () => {
+      $('tempoRow').style.display = $('chkAutoShow').checked ? 'block' : 'none';
     };
     $('btnStartGame').onclick = startGame;
     $('btnLeaveHost').onclick = () => { disconnectAll(); showView('viewHome'); };
