@@ -283,6 +283,24 @@
       flex-shrink: 0;
     }
 
+    .name-year-row {
+      display: flex; gap: 10px; align-items: flex-end;
+    }
+    .name-year-row .name-col { flex: 1; min-width: 0; }
+    .name-year-row .year-col { flex: 0 0 112px; }
+    .year-input {
+      text-align: center; font-weight: 700; font-variant-numeric: tabular-nums;
+      letter-spacing: 0.06em; padding-left: 8px; padding-right: 8px;
+    }
+    .zodiac-note {
+      font-size: 0.72rem; color: var(--muted); margin-top: 5px; line-height: 1.3;
+    }
+    .avatar-btn.alt-match {
+      border-color: rgba(251, 191, 36, 0.78);
+      background: rgba(251, 191, 36, 0.14);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.28);
+    }
+
     /* Toggle switch */
     .toggle-row {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -939,10 +957,17 @@
           <label class="label" for="joinCode">Rumkode</label>
           <input class="input code-input" id="joinCode" maxlength="6" placeholder="ABCD" autocomplete="off" />
         </div>
-        <div class="mt-12">
-          <label class="label" for="joinName">Dit navn</label>
-          <input class="input" id="joinName" maxlength="18" placeholder="Skriv dit navn..." />
+        <div class="mt-12 name-year-row">
+          <div class="name-col">
+            <label class="label" for="joinName">Dit navn</label>
+            <input class="input" id="joinName" maxlength="18" placeholder="Skriv dit navn..." />
+          </div>
+          <div class="year-col">
+            <label class="label" for="joinYear">Fødselsår</label>
+            <input class="input year-input" id="joinYear" type="text" inputmode="numeric" maxlength="4" placeholder="1992" autocomplete="off" />
+          </div>
         </div>
+        <div id="joinYearHint" class="zodiac-note" style="display:none;"></div>
         <div class="mt-12">
           <span class="label">Vælg dit dyr</span>
           <div class="avatar-grid" id="joinAvatars"></div>
@@ -988,8 +1013,17 @@
         </div>
 
         <div id="hostPlaySetup" style="display:none;" class="mt-12">
-          <label class="label" for="hostName">Dit spillernavn</label>
-          <input class="input" id="hostName" maxlength="18" placeholder="Værtens navn..." />
+          <div class="name-year-row">
+            <div class="name-col">
+              <label class="label" for="hostName">Dit spillernavn</label>
+              <input class="input" id="hostName" maxlength="18" placeholder="Værtens navn..." />
+            </div>
+            <div class="year-col">
+              <label class="label" for="hostYear">Fødselsår</label>
+              <input class="input year-input" id="hostYear" type="text" inputmode="numeric" maxlength="4" placeholder="1992" autocomplete="off" />
+            </div>
+          </div>
+          <div id="hostYearHint" class="zodiac-note" style="display:none;"></div>
           <span class="label mt-12">Vælg dit dyr</span>
           <div class="avatar-grid" id="hostAvatars"></div>
         </div>
@@ -1322,6 +1356,7 @@
     custom: 'quizlive_custom_qs',
     name: 'quizlive_name',
     avatar: 'quizlive_avatar',
+    year: 'quizlive_year',
     sound: 'quizlive_sound',
     lang: 'quizlive_lang'
   };
@@ -1341,6 +1376,10 @@
       your_name: 'Dit navn',
       name_ph: 'Skriv dit navn...',
       pick_animal: 'Vælg dit stjernetegn',
+      birth_year: 'Fødselsår',
+      birth_year_ph: '1992',
+      year_hint: 'Født i jan/feb? Tjek evt. året før.',
+      year_hint_pair: 'Deler år med {alt} — begge er markeret. Født i jan/feb? Tjek året før.',
       btn_join: 'Deltag i quiz →',
       btn_joining: 'Forbinder...',
       or: 'ELLER',
@@ -1448,6 +1487,10 @@
       your_name: 'Your name',
       name_ph: 'Enter your name...',
       pick_animal: 'Pick your zodiac',
+      birth_year: 'Birth year',
+      birth_year_ph: '1992',
+      year_hint: 'Born in Jan/Feb? Check the previous year.',
+      year_hint_pair: 'Shares year with {alt} — both highlighted. Born in Jan/Feb? Check previous year.',
       btn_join: 'Join quiz →',
       btn_joining: 'Connecting...',
       or: 'OR',
@@ -1555,6 +1598,10 @@
       your_name: 'Tên của bạn',
       name_ph: 'Nhập tên của bạn...',
       pick_animal: 'Chọn con giáp của bạn',
+      birth_year: 'Năm sinh',
+      birth_year_ph: '1992',
+      year_hint: 'Sinh tháng 1/2? Thử xem năm trước nhé.',
+      year_hint_pair: 'Cùng năm với {alt} — đã đánh dấu cả hai. Sinh tháng 1/2? Xem năm trước.',
       btn_join: 'Vào chơi →',
       btn_joining: 'Đang kết nối...',
       or: 'HOẶC',
@@ -2383,16 +2430,72 @@
     AVATARS.forEach(av => {
       const b = document.createElement('button');
       b.type = 'button';
+      b.dataset.av = av;
       b.className = 'avatar-btn' + (av === current ? ' selected' : '');
       b.title = AVATAR_SUBS[av] || av;
       const lbl = (AVATAR_LABELS[lang] && AVATAR_LABELS[lang][av]) || av;
       b.innerHTML = `${avatarHtml(av, 58)}<span class="av-lbl">${escHtml(lbl)}</span>`;
       b.onclick = () => {
         onPick(av);
-        box.querySelectorAll('.avatar-btn').forEach(x => x.classList.toggle('selected', x === b));
+        box.querySelectorAll('.avatar-btn').forEach(x => {
+          x.classList.toggle('selected', x === b);
+          x.classList.remove('alt-match');
+        });
       };
       box.appendChild(b);
     });
+  }
+
+
+  function zodiacFromYear(year) {
+    const idx = ((year - 4) % 12 + 12) % 12;
+    const base = AVATARS[idx];
+    if (base === 'ox') return lang === 'vi' ? { primary: 'buffalo', alt: 'ox' } : { primary: 'ox', alt: 'buffalo' };
+    if (base === 'rabbit') return lang === 'vi' ? { primary: 'cat', alt: 'rabbit' } : { primary: 'rabbit', alt: 'cat' };
+    return { primary: base, alt: null };
+  }
+
+  function applyYearToAvatars(inputId, containerId, hintId, onSelect) {
+    const inp = $(inputId);
+    const box = $(containerId);
+    const hint = $(hintId);
+    if (!inp || !box) return;
+    const digits = inp.value.replace(/\D/g, '').slice(0, 4);
+    if (inp.value !== digits) inp.value = digits;
+    localStorage.setItem(LS.year, digits);
+
+    box.querySelectorAll('.avatar-btn').forEach(x => x.classList.remove('alt-match'));
+    if (digits.length !== 4) {
+      if (hint) hint.style.display = 'none';
+      return;
+    }
+    const y = parseInt(digits, 10);
+    if (y < 1900 || y > 2040) {
+      if (hint) hint.style.display = 'none';
+      return;
+    }
+    const { primary, alt } = zodiacFromYear(y);
+    onSelect(primary);
+    let primaryBtn = null;
+    box.querySelectorAll('.avatar-btn').forEach(x => {
+      const av = x.dataset.av;
+      const isP = av === primary;
+      x.classList.toggle('selected', isP);
+      if (isP) primaryBtn = x;
+      if (alt && av === alt) x.classList.add('alt-match');
+    });
+    if (hint) {
+      if (alt) {
+        const altLbl = (AVATAR_LABELS[lang] && AVATAR_LABELS[lang][alt]) || alt;
+        hint.textContent = t('year_hint_pair', { alt: altLbl });
+      } else {
+        hint.textContent = t('year_hint');
+      }
+      hint.style.display = 'block';
+    }
+    if (primaryBtn && primaryBtn.scrollIntoView) {
+      primaryBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
   }
 
   function renderCatChips() {
@@ -2500,6 +2603,8 @@
     $('chkHostPlay').checked = false;
     $('hostPlaySetup').style.display = 'none';
     $('hostName').value = localStorage.getItem(LS.name) || 'Vært';
+    if ($('hostYear')) $('hostYear').value = localStorage.getItem(LS.year) || '';
+    if ($('hostYearHint')) $('hostYearHint').style.display = 'none';
     renderAvatars('hostAvatars', hostAvatar, av => { hostAvatar = av; syncHostPlayer(); });
     updateHostLobbyPlayers();
     showView('viewHostLobby');
@@ -3660,6 +3765,8 @@
     setLbl('joinCode', t('room_code'));
     setLbl('joinName', t('your_name'));
     $('joinName').placeholder = t('name_ph');
+    setLbl('joinYear', t('birth_year'));
+    if ($('joinYear')) $('joinYear').placeholder = t('birth_year_ph');
     const avLbl = $('joinAvatars')?.previousElementSibling;
     if (avLbl) avLbl.textContent = t('pick_animal');
     if (!$('btnJoin').disabled) $('btnJoin').textContent = t('btn_join');
@@ -3673,6 +3780,10 @@
     $('btnCatIntl').textContent = t('cat_intl');
     $('btnCatNone').textContent = t('cat_none');
     setLbl('hostName', t('host_name'));
+    setLbl('hostYear', t('birth_year'));
+    if ($('hostYear')) $('hostYear').placeholder = t('birth_year_ph');
+    const havLbl = $('hostAvatars')?.previousElementSibling;
+    if (havLbl) havLbl.textContent = t('pick_animal');
     setLbl('selCount', t('q_count'));
     setLbl('selTime', t('q_time'));
     $('btnLeaveHost').textContent = t('btn_leave_host');
@@ -3746,6 +3857,7 @@
     $('btnSound').textContent = soundOn ? '🔊' : '🔇';
     updateMusicBtn();
     $('joinName').value = localStorage.getItem(LS.name) || '';
+    if ($('joinYear')) $('joinYear').value = localStorage.getItem(LS.year) || '';
     renderAvatars('joinAvatars', selectedAvatar, av => { selectedAvatar = av; localStorage.setItem(LS.avatar, av); });
 
     const params = new URLSearchParams(window.location.search);
@@ -3853,6 +3965,18 @@
       syncHostPlayer();
     };
     $('hostName').oninput = syncHostPlayer;
+    if ($('joinYear')) {
+      $('joinYear').oninput = () => applyYearToAvatars('joinYear', 'joinAvatars', 'joinYearHint', av => {
+        selectedAvatar = av;
+        localStorage.setItem(LS.avatar, av);
+      });
+    }
+    if ($('hostYear')) {
+      $('hostYear').oninput = () => applyYearToAvatars('hostYear', 'hostAvatars', 'hostYearHint', av => {
+        hostAvatar = av;
+        syncHostPlayer();
+      });
+    }
     $('btnCatAll').onclick = () => { Object.keys(getAllCategories()).forEach(c => selectedCats.add(c)); renderCatChips(); };
     $('btnCatIntl').onclick = () => {
       selectedCats.clear();
