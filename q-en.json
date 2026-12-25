@@ -3071,6 +3071,2646 @@
       "Produce bile"
     ]
   },
+  "298": {
+    "q": "What is the recommended amount of sleep for most adults per night?",
+    "ans": "7–9 hours",
+    "wrongs": [
+      "4–5 hours",
+      "5–6 hours",
+      "10–12 hours",
+      "3–4 hours",
+      "12–14 hours",
+      "6 hours exact"
+    ]
+  },
+  "299": {
+    "q": "How many pairs of ribs does a human normally have?",
+    "ans": "12 pairs (24 ribs)",
+    "wrongs": [
+      "8 pairs",
+      "10 pairs",
+      "14 pairs",
+      "16 pairs",
+      "6 pairs",
+      "20 pairs"
+    ]
+  },
+  "300": {
+    "q": "What color is a classic Smurf?",
+    "ans": "Blue",
+    "wrongs": [
+      "Green",
+      "Red",
+      "Yellow",
+      "Purple",
+      "Orange",
+      "White"
+    ]
+  },
+  "301": {
+    "q": "What are Donald Duck's three nephews called in Danish?",
+    "ans": "Rip, Rap og Rup",
+    "wrongs": [
+      "Ole, Dole og Doffen",
+      "Kvik, Kvak og Kvok",
+      "Bim, Bam og Bus",
+      "Pif, Paf og Puf",
+      "Tik, Tak og Tok",
+      "Chip, Chap og Chup"
+    ]
+  },
+  "302": {
+    "q": "How many squares are on a standard chessboard?",
+    "ans": "64",
+    "wrongs": [
+      "48",
+      "56",
+      "72",
+      "81",
+      "32",
+      "100"
+    ]
+  },
+  "303": {
+    "q": "Which famous author wrote 'Charlie and the Chocolate Factory'?",
+    "ans": "Roald Dahl",
+    "wrongs": [
+      "Astrid Lindgren",
+      "H.C. Andersen",
+      "J.K. Rowling",
+      "Enid Blyton",
+      "Michael Ende",
+      "Lewis Carroll"
+    ]
+  },
+  "304": {
+    "q": "What is the classic game with 54 wooden blocks where you build a tower and pull pieces out?",
+    "ans": "Jenga",
+    "wrongs": [
+      "Uno",
+      "Yahtzee",
+      "Ludo",
+      "Mikado",
+      "Dominoes",
+      "Mancala"
+    ]
+  },
+  "305": {
+    "q": "What is the highest combination in the game of Yahtzee?",
+    "ans": "Yahtzee (5 of a kind)",
+    "wrongs": [
+      "Full house",
+      "Large straight",
+      "4 of a kind",
+      "Small straight",
+      "2 pairs",
+      "Chance"
+    ]
+  },
+  "306": {
+    "q": "Which superhero gets bitten by a radioactive spider?",
+    "ans": "Spider-Man",
+    "wrongs": [
+      "Batman",
+      "Superman",
+      "Iron Man",
+      "Hulk",
+      "Ant-Man",
+      "Wolverine"
+    ]
+  },
+  "307": {
+    "q": "What is the name of the famous comic strip cat who loves lasagna and hates Mondays?",
+    "ans": "Garfield",
+    "wrongs": [
+      "Tom",
+      "Sylvester",
+      "Felix",
+      "Simba",
+      "Heathcliff",
+      "Puss"
+    ]
+  },
+  "308": {
+    "q": "What color is a classic Danish mailbox?",
+    "ans": "Red",
+    "wrongs": [
+      "Yellow",
+      "Blue",
+      "Green",
+      "Black",
+      "White",
+      "Orange"
+    ]
+  },
+  "309": {
+    "q": "Which character lives in a pineapple under the sea?",
+    "ans": "SpongeBob SquarePants",
+    "wrongs": [
+      "Patrick Star",
+      "Squidward",
+      "Mr. Krabs",
+      "Nemo",
+      "Dory",
+      "Ariel"
+    ]
+  },
+  "310": {
+    "q": "Who wrote the most famous version of the fairy tale 'Little Red Riding Hood'?",
+    "ans": "The Brothers Grimm",
+    "wrongs": [
+      "H.C. Andersen",
+      "Astrid Lindgren",
+      "Charles Dickens",
+      "Roald Dahl",
+      "Lewis Carroll",
+      "J.R.R. Tolkien"
+    ]
+  },
+  "311": {
+    "q": "What is the name of the young girl who falls down a rabbit hole into Wonderland?",
+    "ans": "Alice",
+    "wrongs": [
+      "Dorothy",
+      "Wendy",
+      "Belle",
+      "Clara",
+      "Cinderella",
+      "Snow White"
+    ]
+  },
+  "312": {
+    "q": "Who wrote the novel 'The Lord of the Rings'?",
+    "ans": "J.R.R. Tolkien",
+    "wrongs": [
+      "C.S. Lewis",
+      "George R.R. Martin",
+      "J.K. Rowling",
+      "Terry Pratchett",
+      "Philip Pullman",
+      "Rick Riordan"
+    ]
+  },
+  "313": {
+    "q": "What does Cinderella lose on the palace stairs at midnight?",
+    "ans": "A glass slipper",
+    "wrongs": [
+      "A ring",
+      "A crown",
+      "A glove",
+      "An earring",
+      "A purse",
+      "A necklace"
+    ]
+  },
+  "314": {
+    "q": "Which author wrote 'Emil of Lönneberga'?",
+    "ans": "Astrid Lindgren",
+    "wrongs": [
+      "Tove Jansson",
+      "Ole Lund Kirkegaard",
+      "H.C. Andersen",
+      "Selma Lagerlöf",
+      "Roald Dahl",
+      "Bjarne Reuter"
+    ]
+  },
+  "315": {
+    "q": "What is the name of the boy who never grows up in J.M. Barrie's story?",
+    "ans": "Peter Pan",
+    "wrongs": [
+      "Oliver Twist",
+      "Pinocchio",
+      "Mowgli",
+      "Tom Sawyer",
+      "Harry Potter",
+      "Aladdin"
+    ]
+  },
+  "316": {
+    "q": "What is the name of the wooden puppet whose nose grows when he lies?",
+    "ans": "Pinocchio",
+    "wrongs": [
+      "Geppetto",
+      "Pelle",
+      "Krumme",
+      "Bastian",
+      "Rubber Tarzan",
+      "Nils"
+    ]
+  },
+  "317": {
+    "q": "Who wrote 'The Jungle Book'?",
+    "ans": "Rudyard Kipling",
+    "wrongs": [
+      "Jack London",
+      "Mark Twain",
+      "Jules Verne",
+      "Robert Louis Stevenson",
+      "H.C. Andersen",
+      "Arthur Conan Doyle"
+    ]
+  },
+  "318": {
+    "q": "What is the name of the famous detective from 221B Baker Street?",
+    "ans": "Sherlock Holmes",
+    "wrongs": [
+      "Hercule Poirot",
+      "Miss Marple",
+      "Tintin",
+      "Philip Marlowe",
+      "Kurt Wallander",
+      "Carl Mørck"
+    ]
+  },
+  "319": {
+    "q": "Who wrote the Danish children's books 'Gummi-Tarzan' (Rubber Tarzan) and 'Hodja fra Pjort'?",
+    "ans": "Ole Lund Kirkegaard",
+    "wrongs": [
+      "Bjarne Reuter",
+      "Dennis Jürgensen",
+      "Søren Kierkegaard",
+      "Halfdan Rasmussen",
+      "Benny Andersen",
+      "Jakob Martin Strid"
+    ]
+  },
+  "330": {
+    "q": "Who invented the first commercially successful incandescent light bulb (patented in 1879)?",
+    "ans": "Thomas Edison",
+    "wrongs": [
+      "Nikola Tesla",
+      "Alexander Graham Bell",
+      "Benjamin Franklin",
+      "James Watt",
+      "Michael Faraday",
+      "Guglielmo Marconi"
+    ]
+  },
+  "331": {
+    "q": "Who is credited with inventing the telephone in 1876?",
+    "ans": "Alexander Graham Bell",
+    "wrongs": [
+      "Thomas Edison",
+      "Samuel Morse",
+      "Guglielmo Marconi",
+      "Nikola Tesla",
+      "Alan Turing",
+      "Henry Ford"
+    ]
+  },
+  "332": {
+    "q": "Which Danish designer created the famous 'Egg' and 'Swan' chairs?",
+    "ans": "Arne Jacobsen",
+    "wrongs": [
+      "Hans J. Wegner",
+      "Børge Mogensen",
+      "Poul Henningsen",
+      "Verner Panton",
+      "Finn Juhl",
+      "Kay Bojesen"
+    ]
+  },
+  "333": {
+    "q": "What is Danish designer Poul Henningsen (PH) most famous for designing?",
+    "ans": "Lamps",
+    "wrongs": [
+      "Chairs",
+      "Cars",
+      "Watches",
+      "Vases",
+      "Buildings",
+      "Bicycles"
+    ]
+  },
+  "334": {
+    "q": "Which Dane created the famous wooden monkey figurine in 1951?",
+    "ans": "Kay Bojesen",
+    "wrongs": [
+      "Arne Jacobsen",
+      "Ole Kirk Christiansen",
+      "Georg Jensen",
+      "Bjørn Wiinblad",
+      "Hans J. Wegner",
+      "Poul Kjærholm"
+    ]
+  },
+  "335": {
+    "q": "Who invented the printing press with movable type in Europe around 1440?",
+    "ans": "Johannes Gutenberg",
+    "wrongs": [
+      "Leonardo da Vinci",
+      "Galileo Galilei",
+      "Isaac Newton",
+      "Martin Luther",
+      "Marco Polo",
+      "Benjamin Franklin"
+    ]
+  },
+  "336": {
+    "q": "Which two American brothers made the first powered airplane flight in 1903?",
+    "ans": "The Wright brothers",
+    "wrongs": [
+      "The Lumière brothers",
+      "The Brothers Grimm",
+      "The Montgolfier brothers",
+      "The Marx Brothers",
+      "The Warner brothers",
+      "The Ring brothers"
+    ]
+  },
+  "337": {
+    "q": "Who invented dynamite and founded the famous peace and science prizes?",
+    "ans": "Alfred Nobel",
+    "wrongs": [
+      "Marie Curie",
+      "Albert Einstein",
+      "Louis Pasteur",
+      "Gustaf Dalén",
+      "Carl Linnaeus",
+      "Nikola Tesla"
+    ]
+  },
+  "338": {
+    "q": "What did Danish carpenter Ole Kirk Christiansen invent in Billund?",
+    "ans": "LEGO",
+    "wrongs": [
+      "VELUX",
+      "Danfoss",
+      "Grundfos",
+      "B&O",
+      "ECCO",
+      "Carlsberg"
+    ]
+  },
+  "339": {
+    "q": "Which invention did Swedish engineer Nils Bohlin become famous for at Volvo in 1959?",
+    "ans": "The three-point seatbelt",
+    "wrongs": [
+      "The airbag",
+      "The ABS brake",
+      "The windshield wiper",
+      "The catalytic converter",
+      "Cruise control",
+      "Steering lock"
+    ]
+  },
+  "340": {
+    "q": "What is the name of the god of thunder in Norse mythology?",
+    "ans": "Thor",
+    "wrongs": [
+      "Odin",
+      "Loki",
+      "Freyr",
+      "Baldr",
+      "Heimdall",
+      "Týr"
+    ]
+  },
+  "341": {
+    "q": "What is the name of Thor's famous hammer?",
+    "ans": "Mjölnir",
+    "wrongs": [
+      "Gungnir",
+      "Excalibur",
+      "Stormbreaker",
+      "Gram",
+      "Skofnung",
+      "Tyrfing"
+    ]
+  },
+  "342": {
+    "q": "How many legs does Odin's horse Sleipnir have?",
+    "ans": "8",
+    "wrongs": [
+      "4",
+      "6",
+      "10",
+      "2",
+      "5",
+      "12"
+    ]
+  },
+  "343": {
+    "q": "What is the name of the king of the gods in Greek mythology?",
+    "ans": "Zeus",
+    "wrongs": [
+      "Poseidon",
+      "Hades",
+      "Apollo",
+      "Ares",
+      "Hermes",
+      "Athena"
+    ]
+  },
+  "344": {
+    "q": "What is the holy scripture of Christianity called?",
+    "ans": "The Bible",
+    "wrongs": [
+      "The Quran",
+      "The Torah",
+      "The Vedas",
+      "The Tripitaka",
+      "The Edda",
+      "The Talmud"
+    ]
+  },
+  "345": {
+    "q": "Who is the god of the sea in Greek mythology?",
+    "ans": "Poseidon",
+    "wrongs": [
+      "Zeus",
+      "Hades",
+      "Neptune",
+      "Hermes",
+      "Hephaestus",
+      "Dionysus"
+    ]
+  },
+  "346": {
+    "q": "What is the name of the fearsome giant wolf in Norse mythology?",
+    "ans": "Fenrir",
+    "wrongs": [
+      "Jörmungandr",
+      "Garmr",
+      "Sköll",
+      "Hati",
+      "Geri",
+      "Freki"
+    ]
+  },
+  "347": {
+    "q": "What is the hall of the slain warriors in Asgard, ruled by Odin, called?",
+    "ans": "Valhalla",
+    "wrongs": [
+      "Midgard",
+      "Helheim",
+      "Jötunheimr",
+      "Fólkvangr",
+      "Bifröst",
+      "Yggdrasil"
+    ]
+  },
+  "348": {
+    "q": "What is the rainbow bridge between Midgard and Asgard called?",
+    "ans": "Bifröst",
+    "wrongs": [
+      "Yggdrasil",
+      "Valhalla",
+      "Mímir",
+      "Ginnungagap",
+      "Ragnarök",
+      "Niflheim"
+    ]
+  },
+  "349": {
+    "q": "Who is the goddess of love in Greek mythology?",
+    "ans": "Aphrodite",
+    "wrongs": [
+      "Hera",
+      "Athena",
+      "Artemis",
+      "Demeter",
+      "Persephone",
+      "Freyja"
+    ]
+  },
+  "350": {
+    "q": "Which instrument is used to measure temperature?",
+    "ans": "Thermometer",
+    "wrongs": [
+      "Barometer",
+      "Anemometer",
+      "Hygrometer",
+      "Rain gauge",
+      "Compass",
+      "Seismograph"
+    ]
+  },
+  "351": {
+    "q": "What does a barometer measure?",
+    "ans": "Air pressure",
+    "wrongs": [
+      "Temperature",
+      "Wind speed",
+      "Humidity",
+      "Rainfall",
+      "Sunshine hours",
+      "UV index"
+    ]
+  },
+  "352": {
+    "q": "At what temperature does pure water freeze into ice (at normal pressure)?",
+    "ans": "0 °C",
+    "wrongs": [
+      "-1 °C",
+      "-5 °C",
+      "1 °C",
+      "4 °C",
+      "-10 °C",
+      "2 °C"
+    ]
+  },
+  "353": {
+    "q": "What is the powerful electrical discharge we see during a thunderstorm called?",
+    "ans": "Lightning",
+    "wrongs": [
+      "Thunder",
+      "Hail",
+      "Tornado",
+      "Hurricane",
+      "Rainbow",
+      "Northern Lights"
+    ]
+  },
+  "354": {
+    "q": "Which wind strength is the highest on the Beaufort scale (over 32.6 m/s)?",
+    "ans": "Hurricane",
+    "wrongs": [
+      "Storm",
+      "Violent storm",
+      "Gale",
+      "Strong gale",
+      "Breeze",
+      "Tornado"
+    ]
+  },
+  "355": {
+    "q": "What are the frozen water droplets that fall from the sky as small balls of ice called?",
+    "ans": "Hail",
+    "wrongs": [
+      "Snow",
+      "Sleet",
+      "Frost",
+      "Dew",
+      "Fog",
+      "Drizzle"
+    ]
+  },
+  "356": {
+    "q": "What is the Danish meteorological institute (weather service) abbreviated as?",
+    "ans": "DMI",
+    "wrongs": [
+      "SMHI",
+      "YR",
+      "NOAA",
+      "BBC",
+      "DME",
+      "VMI"
+    ]
+  },
+  "357": {
+    "q": "Which season comes right after spring?",
+    "ans": "Summer",
+    "wrongs": [
+      "Autumn",
+      "Winter",
+      "Monsoon",
+      "Dry season",
+      "Frost season",
+      "Leap year"
+    ]
+  },
+  "358": {
+    "q": "What is the phenomenon where the sky glows green and purple near the North Pole called?",
+    "ans": "Northern Lights (Aurora Borealis)",
+    "wrongs": [
+      "Rainbow",
+      "Bioluminescence",
+      "Southern Lights",
+      "Mirage",
+      "Halo",
+      "Shooting star"
+    ]
+  },
+  "359": {
+    "q": "What is the warming of Earth caused by gases like CO2 in the atmosphere called?",
+    "ans": "The greenhouse effect",
+    "wrongs": [
+      "The ozone hole",
+      "El Niño",
+      "The Gulf Stream",
+      "Photosynthesis",
+      "Tides",
+      "Dead calm"
+    ]
+  },
+  "360": {
+    "q": "What is the currency used in Sweden?",
+    "ans": "Swedish krona",
+    "wrongs": [
+      "Euro",
+      "Norwegian krone",
+      "Mark",
+      "Daler",
+      "Øre",
+      "Franc"
+    ]
+  },
+  "361": {
+    "q": "How many weeks are in a full year?",
+    "ans": "52",
+    "wrongs": [
+      "48",
+      "50",
+      "54",
+      "56",
+      "44",
+      "60"
+    ]
+  },
+  "362": {
+    "q": "Which direction does a compass needle point?",
+    "ans": "North",
+    "wrongs": [
+      "South",
+      "East",
+      "West",
+      "Northeast",
+      "Southwest",
+      "Toward the sun"
+    ]
+  },
+  "363": {
+    "q": "What does the abbreviation 'VIP' stand for?",
+    "ans": "Very Important Person",
+    "wrongs": [
+      "Very Intelligent Person",
+      "Verified Identity Pass",
+      "Virtual Internet Protocol",
+      "Visual Image Player",
+      "Value In Progress",
+      "Very Interesting Place"
+    ]
+  },
+  "364": {
+    "q": "How many sides does a classic pentagon have?",
+    "ans": "5",
+    "wrongs": [
+      "4",
+      "6",
+      "7",
+      "8",
+      "9",
+      "3"
+    ]
+  },
+  "365": {
+    "q": "What are the primary colors in the traditional color wheel for painting?",
+    "ans": "Red, yellow, and blue",
+    "wrongs": [
+      "Red, green, and blue",
+      "Green, purple, and orange",
+      "Black, white, and gray",
+      "Yellow, blue, and green",
+      "Red, yellow, and black",
+      "Blue, purple, and red"
+    ]
+  },
+  "366": {
+    "q": "How many grams are in one kilogram?",
+    "ans": "1,000",
+    "wrongs": [
+      "100",
+      "500",
+      "2,000",
+      "10,000",
+      "250",
+      "1,500"
+    ]
+  },
+  "367": {
+    "q": "What is a person who does not eat meat called?",
+    "ans": "Vegetarian",
+    "wrongs": [
+      "Carnivore",
+      "Fruitarian",
+      "Omnivore",
+      "Pescatarian",
+      "Botanist",
+      "Gastronomist"
+    ]
+  },
+  "368": {
+    "q": "Which Roman numeral stands for the number 100?",
+    "ans": "C",
+    "wrongs": [
+      "L",
+      "D",
+      "M",
+      "X",
+      "V",
+      "IC"
+    ]
+  },
+  "369": {
+    "q": "How many milliliters are in one liter?",
+    "ans": "1,000",
+    "wrongs": [
+      "100",
+      "500",
+      "10,000",
+      "250",
+      "750",
+      "2,000"
+    ]
+  },
+  "370": {
+    "q": "What is it called when something is sold to the highest bidder?",
+    "ans": "Auction",
+    "wrongs": [
+      "Lottery",
+      "Sale",
+      "Barter",
+      "Discount",
+      "Stock exchange",
+      "Trade fair"
+    ]
+  },
+  "371": {
+    "q": "How many months have exactly 31 days?",
+    "ans": "7",
+    "wrongs": [
+      "5",
+      "6",
+      "8",
+      "4",
+      "9",
+      "10"
+    ]
+  },
+  "372": {
+    "q": "What color is an emerald?",
+    "ans": "Green",
+    "wrongs": [
+      "Red",
+      "Blue",
+      "Yellow",
+      "Purple",
+      "White",
+      "Black"
+    ]
+  },
+  "373": {
+    "q": "What does the abbreviation 'SMS' stand for?",
+    "ans": "Short Message Service",
+    "wrongs": [
+      "Simple Mail System",
+      "Smart Mobile Signal",
+      "Send Message Swift",
+      "Standard Media Service",
+      "Secure Mobile System",
+      "Short Mail Send"
+    ]
+  },
+  "374": {
+    "q": "How many centimeters are in one meter?",
+    "ans": "100",
+    "wrongs": [
+      "10",
+      "50",
+      "1,000",
+      "120",
+      "200",
+      "60"
+    ]
+  },
+  "375": {
+    "q": "Which gemstone is classically red?",
+    "ans": "Ruby",
+    "wrongs": [
+      "Sapphire",
+      "Emerald",
+      "Amethyst",
+      "Topaz",
+      "Turquoise",
+      "Amber"
+    ]
+  },
+  "376": {
+    "q": "What is the study of the Earth's crust and rocks called?",
+    "ans": "Geology",
+    "wrongs": [
+      "Geography",
+      "Astronomy",
+      "Biology",
+      "Botany",
+      "Zoology",
+      "Ecology"
+    ]
+  },
+  "377": {
+    "q": "How many years are in a century?",
+    "ans": "100",
+    "wrongs": [
+      "10",
+      "50",
+      "1,000",
+      "25",
+      "200",
+      "500"
+    ]
+  },
+  "378": {
+    "q": "What does 'a dozen' mean?",
+    "ans": "12",
+    "wrongs": [
+      "6",
+      "10",
+      "14",
+      "20",
+      "24",
+      "16"
+    ]
+  },
+  "379": {
+    "q": "Which metal is best known for its reddish-brown color and is used in electrical wires?",
+    "ans": "Copper",
+    "wrongs": [
+      "Aluminum",
+      "Iron",
+      "Zinc",
+      "Silver",
+      "Lead",
+      "Tin"
+    ]
+  },
+  "380": {
+    "q": "What is a book of maps called?",
+    "ans": "Atlas",
+    "wrongs": [
+      "Encyclopedia",
+      "Dictionary",
+      "Almanac",
+      "Journal",
+      "Catalog",
+      "Manuscript"
+    ]
+  },
+  "381": {
+    "q": "How many degrees are in a full circle?",
+    "ans": "360°",
+    "wrongs": [
+      "180°",
+      "90°",
+      "270°",
+      "400°",
+      "300°",
+      "720°"
+    ]
+  },
+  "382": {
+    "q": "What is the currency of Switzerland?",
+    "ans": "Swiss franc",
+    "wrongs": [
+      "Euro",
+      "Mark",
+      "Krone",
+      "Pound",
+      "Dollar",
+      "Lira"
+    ]
+  },
+  "383": {
+    "q": "Which Roman numeral stands for the number 1,000?",
+    "ans": "M",
+    "wrongs": [
+      "C",
+      "D",
+      "L",
+      "K",
+      "X",
+      "V"
+    ]
+  },
+  "384": {
+    "q": "What is the Greek letter 'π', used to calculate circles, called?",
+    "ans": "Pi",
+    "wrongs": [
+      "Alpha",
+      "Beta",
+      "Omega",
+      "Delta",
+      "Sigma",
+      "Gamma"
+    ]
+  },
+  "385": {
+    "q": "How many pieces does one player start with in chess?",
+    "ans": "16",
+    "wrongs": [
+      "12",
+      "14",
+      "18",
+      "20",
+      "8",
+      "32"
+    ]
+  },
+  "386": {
+    "q": "What is the distress signal 'SOS' commonly interpreted to mean?",
+    "ans": "Save Our Souls",
+    "wrongs": [
+      "Send Out Ships",
+      "Stop Our Speed",
+      "Signal Of Safety",
+      "Start Over Soon",
+      "Save Our Supplies",
+      "Search Over Sea"
+    ]
+  },
+  "387": {
+    "q": "On which finger is the wedding ring traditionally worn in Denmark?",
+    "ans": "Right ring finger",
+    "wrongs": [
+      "Left index finger",
+      "Right middle finger",
+      "Left pinky finger",
+      "Right thumb",
+      "Left thumb",
+      "Right index finger"
+    ]
+  },
+  "388": {
+    "q": "What is the name of WALL-E's robot friend in the Pixar movie 'WALL-E'?",
+    "ans": "EVE",
+    "wrongs": [
+      "ADA",
+      "AVA",
+      "R2D2",
+      "MIA",
+      "ZOE",
+      "LUNA"
+    ]
+  },
+  "389": {
+    "q": "Who plays the lead role of pirate Jack Sparrow in 'Pirates of the Caribbean'?",
+    "ans": "Johnny Depp",
+    "wrongs": [
+      "Orlando Bloom",
+      "Brad Pitt",
+      "Tom Cruise",
+      "Robert Downey Jr.",
+      "Hugh Jackman",
+      "Keanu Reeves"
+    ]
+  },
+  "390": {
+    "q": "Which Danish singer performed the hit song 'Kun for mig'?",
+    "ans": "Medina",
+    "wrongs": [
+      "Oh Land",
+      "MØ",
+      "Sanne Salomonsen",
+      "Hanne Boel",
+      "Aura Dione",
+      "Drew Sycamore"
+    ]
+  },
+  "391": {
+    "q": "What is the name of the boy who is the owner of the toys in 'Toy Story'?",
+    "ans": "Andy",
+    "wrongs": [
+      "Billy",
+      "Sid",
+      "Tommy",
+      "Sam",
+      "Timmy",
+      "Max"
+    ]
+  },
+  "392": {
+    "q": "Which instrument does a pianist play?",
+    "ans": "Piano",
+    "wrongs": [
+      "Violin",
+      "Cello",
+      "Flute",
+      "Trumpet",
+      "Harp",
+      "Organ"
+    ]
+  },
+  "393": {
+    "q": "Who sang 'Rolling in the Deep' and 'Hello'?",
+    "ans": "Adele",
+    "wrongs": [
+      "Beyoncé",
+      "Taylor Swift",
+      "Rihanna",
+      "Lady Gaga",
+      "Katy Perry",
+      "Sia"
+    ]
+  },
+  "394": {
+    "q": "What is the name of the cowboy doll in 'Toy Story'?",
+    "ans": "Woody",
+    "wrongs": [
+      "Buzz",
+      "Rex",
+      "Jessie",
+      "Slinky",
+      "Hamm",
+      "Bullseye"
+    ]
+  },
+  "395": {
+    "q": "Which famous musical is about two young lovers, Danny and Sandy, in the 1950s?",
+    "ans": "Grease",
+    "wrongs": [
+      "Mamma Mia!",
+      "West Side Story",
+      "The Sound of Music",
+      "Hairspray",
+      "La La Land",
+      "Dirty Dancing"
+    ]
+  },
+  "396": {
+    "q": "Who directed 'The Lord of the Rings' trilogy?",
+    "ans": "Peter Jackson",
+    "wrongs": [
+      "Steven Spielberg",
+      "George Lucas",
+      "James Cameron",
+      "Christopher Nolan",
+      "Ridley Scott",
+      "Tim Burton"
+    ]
+  },
+  "397": {
+    "q": "What is James Bond's secret agent number?",
+    "ans": "007",
+    "wrongs": [
+      "001",
+      "005",
+      "008",
+      "009",
+      "006",
+      "077"
+    ]
+  },
+  "398": {
+    "q": "Which band released the song 'Smells Like Teen Spirit'?",
+    "ans": "Nirvana",
+    "wrongs": [
+      "Pearl Jam",
+      "Metallica",
+      "Green Day",
+      "Foo Fighters",
+      "Oasis",
+      "Radiohead"
+    ]
+  },
+  "399": {
+    "q": "What is the name of the smart little owl owned by Harry Potter?",
+    "ans": "Hedwig",
+    "wrongs": [
+      "Errol",
+      "Pigwidgeon",
+      "Crookshanks",
+      "Fawkes",
+      "Scabbers",
+      "Dobby"
+    ]
+  },
+  "400": {
+    "q": "Which Danish pop group was behind the huge hit 'Barbie Girl'?",
+    "ans": "Aqua",
+    "wrongs": [
+      "Alphabeat",
+      "D-A-D",
+      "Nik & Jay",
+      "Shu-bi-dua",
+      "TV-2",
+      "Safri Duo"
+    ]
+  },
+  "401": {
+    "q": "Who composed Symphony No. 5 (the 'Fate Symphony')?",
+    "ans": "Ludwig van Beethoven",
+    "wrongs": [
+      "Wolfgang Amadeus Mozart",
+      "Johann Sebastian Bach",
+      "Frédéric Chopin",
+      "Antonio Vivaldi",
+      "Pyotr Tchaikovsky",
+      "Franz Schubert"
+    ]
+  },
+  "402": {
+    "q": "What is the name of the evil wizard in 'Harry Potter'?",
+    "ans": "Lord Voldemort",
+    "wrongs": [
+      "Dumbledore",
+      "Snape",
+      "Draco Malfoy",
+      "Sauron",
+      "Gollum",
+      "Bellatrix"
+    ]
+  },
+  "403": {
+    "q": "What color are the funny little 'Minions' from 'Despicable Me'?",
+    "ans": "Yellow",
+    "wrongs": [
+      "Blue",
+      "Green",
+      "Red",
+      "Purple",
+      "Orange",
+      "White"
+    ]
+  },
+  "404": {
+    "q": "Who plays Neo in 'The Matrix'?",
+    "ans": "Keanu Reeves",
+    "wrongs": [
+      "Tom Cruise",
+      "Will Smith",
+      "Brad Pitt",
+      "Matt Damon",
+      "Leonardo DiCaprio",
+      "Christian Bale"
+    ]
+  },
+  "405": {
+    "q": "What is the famous song from Disney's 'Frozen' sung by Elsa?",
+    "ans": "Let It Go",
+    "wrongs": [
+      "Do You Want to Build a Snowman?",
+      "In Summer",
+      "For the First Time in Forever",
+      "Alone in the Ice",
+      "Follow Your Dream",
+      "A Whole New World"
+    ]
+  },
+  "406": {
+    "q": "Which Danish band made the songs 'Vuffeli-vov' and 'Hvalborg'?",
+    "ans": "Shu-bi-dua",
+    "wrongs": [
+      "Kim Larsen",
+      "Gasolin'",
+      "TV-2",
+      "Gnags",
+      "Bamses Venner",
+      "D-A-D"
+    ]
+  },
+  "407": {
+    "q": "Who sang 'Shape of You' and 'Perfect'?",
+    "ans": "Ed Sheeran",
+    "wrongs": [
+      "Justin Bieber",
+      "Shawn Mendes",
+      "Bruno Mars",
+      "Harry Styles",
+      "Sam Smith",
+      "The Weeknd"
+    ]
+  },
+  "408": {
+    "q": "What is the name of the small green Jedi Master in 'Star Wars'?",
+    "ans": "Yoda",
+    "wrongs": [
+      "Obi-Wan",
+      "Luke",
+      "Darth Vader",
+      "Chewbacca",
+      "Mace Windu",
+      "Anakin"
+    ]
+  },
+  "409": {
+    "q": "Which movie is about a clownfish searching for his son in Australia?",
+    "ans": "Finding Nemo",
+    "wrongs": [
+      "Finding Dory",
+      "The Little Mermaid",
+      "Shark Tale",
+      "Moana",
+      "Luca",
+      "Happy Feet"
+    ]
+  },
+  "410": {
+    "q": "Who was the lead singer of the Danish rock band Gasolin'?",
+    "ans": "Kim Larsen",
+    "wrongs": [
+      "Steffen Brandt",
+      "Thomas Helmig",
+      "Peter A.G.",
+      "Søren Huss",
+      "Flemming Bamse",
+      "Rasmus Nøhr"
+    ]
+  },
+  "411": {
+    "q": "How many strings does a standard violin have?",
+    "ans": "4",
+    "wrongs": [
+      "3",
+      "5",
+      "6",
+      "7",
+      "8",
+      "2"
+    ]
+  },
+  "412": {
+    "q": "What is the name of the princess in Disney's 'Aladdin'?",
+    "ans": "Jasmine",
+    "wrongs": [
+      "Belle",
+      "Ariel",
+      "Cinderella",
+      "Mulan",
+      "Tiana",
+      "Aurora"
+    ]
+  },
+  "413": {
+    "q": "Which singer is often called the 'Queen of Pop' and sang 'Like a Virgin'?",
+    "ans": "Madonna",
+    "wrongs": [
+      "Cher",
+      "Whitney Houston",
+      "Britney Spears",
+      "Celine Dion",
+      "Janet Jackson",
+      "Cyndi Lauper"
+    ]
+  },
+  "414": {
+    "q": "What is the name of the giant ape that climbs the Empire State Building?",
+    "ans": "King Kong",
+    "wrongs": [
+      "Godzilla",
+      "Donkey Kong",
+      "Tarzan",
+      "Caesar",
+      "Mighty Joe",
+      "Gorgo"
+    ]
+  },
+  "415": {
+    "q": "Which instrument family is a trumpet an example of?",
+    "ans": "Brass",
+    "wrongs": [
+      "Woodwind",
+      "String",
+      "Percussion",
+      "Keyboard",
+      "Plucked string",
+      "Electronic"
+    ]
+  },
+  "416": {
+    "q": "What is the longest river in South America?",
+    "ans": "Amazon River",
+    "wrongs": [
+      "Nile",
+      "Mississippi",
+      "Orinoco",
+      "Paraná",
+      "Yangtze",
+      "Congo"
+    ]
+  },
+  "417": {
+    "q": "In which country is the Grand Canyon located?",
+    "ans": "USA",
+    "wrongs": [
+      "Canada",
+      "Mexico",
+      "Australia",
+      "Peru",
+      "Brazil",
+      "South Africa"
+    ]
+  },
+  "418": {
+    "q": "Which mountain range lies between France and Spain?",
+    "ans": "The Pyrenees",
+    "wrongs": [
+      "The Alps",
+      "The Apennines",
+      "The Andes",
+      "The Carpathians",
+      "The Ural Mountains",
+      "The Balkans"
+    ]
+  },
+  "419": {
+    "q": "What is the name of the main island in Japan where Tokyo is located?",
+    "ans": "Honshu",
+    "wrongs": [
+      "Hokkaido",
+      "Kyushu",
+      "Shikoku",
+      "Okinawa",
+      "Taiwan",
+      "Luzon"
+    ]
+  },
+  "420": {
+    "q": "Which country in Northern Europe is famous for its fjords and midnight sun?",
+    "ans": "Norway",
+    "wrongs": [
+      "Denmark",
+      "Netherlands",
+      "Belgium",
+      "Germany",
+      "Poland",
+      "Czechia"
+    ]
+  },
+  "421": {
+    "q": "What is the largest country in South America?",
+    "ans": "Brazil",
+    "wrongs": [
+      "Argentina",
+      "Peru",
+      "Colombia",
+      "Chile",
+      "Bolivia",
+      "Venezuela"
+    ]
+  },
+  "422": {
+    "q": "Which desert is located in southern Africa (including Botswana)?",
+    "ans": "Kalahari",
+    "wrongs": [
+      "Sahara",
+      "Gobi",
+      "Atacama",
+      "Mojave",
+      "Namib",
+      "Arabian Desert"
+    ]
+  },
+  "423": {
+    "q": "In which country is the famous rock-cut city of Petra located?",
+    "ans": "Jordan",
+    "wrongs": [
+      "Egypt",
+      "Morocco",
+      "Turkey",
+      "Israel",
+      "Lebanon",
+      "Oman"
+    ]
+  },
+  "424": {
+    "q": "Which sea borders the west coast of Denmark?",
+    "ans": "The North Sea",
+    "wrongs": [
+      "The Baltic Sea",
+      "The Mediterranean Sea",
+      "The Black Sea",
+      "The Norwegian Sea",
+      "The Barents Sea",
+      "The Red Sea"
+    ]
+  },
+  "425": {
+    "q": "What is the name of the famous volcano near Naples in Italy?",
+    "ans": "Mount Vesuvius",
+    "wrongs": [
+      "Mount Etna",
+      "Stromboli",
+      "Mount Fuji",
+      "Kilimanjaro",
+      "Eyjafjallajökull",
+      "Krakatoa"
+    ]
+  },
+  "426": {
+    "q": "Which country has the second-largest land area in the world (after Russia)?",
+    "ans": "Canada",
+    "wrongs": [
+      "USA",
+      "China",
+      "Brazil",
+      "Australia",
+      "India",
+      "Argentina"
+    ]
+  },
+  "427": {
+    "q": "What is the longest river in Europe?",
+    "ans": "The Volga",
+    "wrongs": [
+      "The Danube",
+      "The Rhine",
+      "The Elbe",
+      "The Seine",
+      "The Loire",
+      "The Dnieper"
+    ]
+  },
+  "428": {
+    "q": "In which country is the Great Barrier Reef located?",
+    "ans": "Australia",
+    "wrongs": [
+      "New Zealand",
+      "Indonesia",
+      "Philippines",
+      "Thailand",
+      "Mexico",
+      "Brazil"
+    ]
+  },
+  "429": {
+    "q": "Which city in the USA is known as 'The Big Apple'?",
+    "ans": "New York City",
+    "wrongs": [
+      "Los Angeles",
+      "Chicago",
+      "Miami",
+      "Boston",
+      "San Francisco",
+      "Seattle"
+    ]
+  },
+  "430": {
+    "q": "What is the highest mountain in Africa?",
+    "ans": "Kilimanjaro",
+    "wrongs": [
+      "Mount Kenya",
+      "Atlas Mountains",
+      "Mount Everest",
+      "Table Mountain",
+      "Mount Meru",
+      "Mount Elbrus"
+    ]
+  },
+  "431": {
+    "q": "Which country lies directly south of Denmark?",
+    "ans": "Germany",
+    "wrongs": [
+      "Sweden",
+      "Norway",
+      "Netherlands",
+      "Poland",
+      "Belgium",
+      "Austria"
+    ]
+  },
+  "432": {
+    "q": "What is the name of the strait that separates Spain from Morocco?",
+    "ans": "Strait of Gibraltar",
+    "wrongs": [
+      "Bosphorus",
+      "Bering Strait",
+      "English Channel",
+      "Strait of Hormuz",
+      "Øresund",
+      "Strait of Magellan"
+    ]
+  },
+  "433": {
+    "q": "In which country are Niagara Falls located (on the border with the USA)?",
+    "ans": "Canada",
+    "wrongs": [
+      "Mexico",
+      "Brazil",
+      "Argentina",
+      "Norway",
+      "Iceland",
+      "Switzerland"
+    ]
+  },
+  "434": {
+    "q": "Which island nation lies east of Africa and is famous for lemurs?",
+    "ans": "Madagascar",
+    "wrongs": [
+      "Sri Lanka",
+      "Cuba",
+      "Iceland",
+      "Mauritius",
+      "Zanzibar",
+      "Seychelles"
+    ]
+  },
+  "435": {
+    "q": "What is the capital of Australia?",
+    "ans": "Canberra",
+    "wrongs": [
+      "Sydney",
+      "Melbourne",
+      "Brisbane",
+      "Perth",
+      "Adelaide",
+      "Auckland"
+    ]
+  },
+  "436": {
+    "q": "Besides Turkey, which country lies in both Europe and Asia?",
+    "ans": "Russia",
+    "wrongs": [
+      "Germany",
+      "France",
+      "Italy",
+      "Sweden",
+      "Spain",
+      "Poland"
+    ]
+  },
+  "437": {
+    "q": "What is the largest lake in Africa?",
+    "ans": "Lake Victoria",
+    "wrongs": [
+      "Lake Tanganyika",
+      "Lake Malawi",
+      "Lake Chad",
+      "Lake Baikal",
+      "The Nile",
+      "Lake Turkana"
+    ]
+  },
+  "438": {
+    "q": "In which country is the famous city of Venice located?",
+    "ans": "Italy",
+    "wrongs": [
+      "Spain",
+      "Greece",
+      "Croatia",
+      "France",
+      "Portugal",
+      "Austria"
+    ]
+  },
+  "439": {
+    "q": "Which continent is the coldest and least populated in the world?",
+    "ans": "Antarctica",
+    "wrongs": [
+      "Arctic",
+      "North America",
+      "Australia",
+      "Europe",
+      "Asia",
+      "South America"
+    ]
+  },
+  "440": {
+    "q": "What is the long river that flows through Egypt called?",
+    "ans": "The Nile",
+    "wrongs": [
+      "The Amazon",
+      "The Euphrates",
+      "The Tigris",
+      "The Congo",
+      "The Niger",
+      "The Zambezi"
+    ]
+  },
+  "441": {
+    "q": "Which US state consists of an archipelago in the Pacific Ocean?",
+    "ans": "Hawaii",
+    "wrongs": [
+      "Alaska",
+      "Florida",
+      "California",
+      "Texas",
+      "Maine",
+      "Oregon"
+    ]
+  },
+  "442": {
+    "q": "What is the highest mountain in the Alps?",
+    "ans": "Mont Blanc",
+    "wrongs": [
+      "Matterhorn",
+      "Eiger",
+      "Zugspitze",
+      "Jungfrau",
+      "Grossglockner",
+      "Monte Rosa"
+    ]
+  },
+  "443": {
+    "q": "In which country is the famous ancient city of Angkor Wat located?",
+    "ans": "Cambodia",
+    "wrongs": [
+      "Thailand",
+      "Vietnam",
+      "Laos",
+      "Myanmar",
+      "Indonesia",
+      "Malaysia"
+    ]
+  },
+  "444": {
+    "q": "What is it called when a soccer player scores a goal into their own net?",
+    "ans": "Own goal",
+    "wrongs": [
+      "Offside",
+      "Penalty kick",
+      "Hat-trick",
+      "Free kick",
+      "Corner kick",
+      "Drop goal"
+    ]
+  },
+  "445": {
+    "q": "How many points does a yellow card award in soccer?",
+    "ans": "0 (it is a warning)",
+    "wrongs": [
+      "1",
+      "2",
+      "3",
+      "-1",
+      "5",
+      "10"
+    ]
+  },
+  "446": {
+    "q": "Which Danish soccer player played for both FC Barcelona and Real Madrid?",
+    "ans": "Michael Laudrup",
+    "wrongs": [
+      "Brian Laudrup",
+      "Peter Schmeichel",
+      "Christian Eriksen",
+      "Preben Elkjær",
+      "Allan Simonsen",
+      "Kasper Schmeichel"
+    ]
+  },
+  "447": {
+    "q": "How many pins are set up at the start of a bowling frame?",
+    "ans": "10",
+    "wrongs": [
+      "6",
+      "8",
+      "9",
+      "12",
+      "15",
+      "7"
+    ]
+  },
+  "448": {
+    "q": "In which game is the term 'checkmate' used?",
+    "ans": "Chess",
+    "wrongs": [
+      "Checkers",
+      "Bridge",
+      "Poker",
+      "Go",
+      "Backgammon",
+      "Tennis"
+    ]
+  },
+  "449": {
+    "q": "How many minutes does a regular soccer match last (excluding added time)?",
+    "ans": "90 min.",
+    "wrongs": [
+      "60 min.",
+      "70 min.",
+      "80 min.",
+      "100 min.",
+      "120 min.",
+      "45 min."
+    ]
+  },
+  "450": {
+    "q": "Which country has won the most Men's FIFA World Cup titles?",
+    "ans": "Brazil",
+    "wrongs": [
+      "Germany",
+      "Italy",
+      "Argentina",
+      "France",
+      "Spain",
+      "England"
+    ]
+  },
+  "451": {
+    "q": "What is the circular disc thrown in a track and field event called?",
+    "ans": "Discus",
+    "wrongs": [
+      "Javelin",
+      "Shot put",
+      "Hammer",
+      "Frisbee",
+      "Puck",
+      "Ring"
+    ]
+  },
+  "452": {
+    "q": "In which sport do teams compete for the 'Stanley Cup'?",
+    "ans": "Ice hockey",
+    "wrongs": [
+      "Basketball",
+      "American football",
+      "Baseball",
+      "Soccer",
+      "Golf",
+      "Tennis"
+    ]
+  },
+  "453": {
+    "q": "How many players are on the court at once for one handball team?",
+    "ans": "7",
+    "wrongs": [
+      "5",
+      "6",
+      "8",
+      "9",
+      "10",
+      "11"
+    ]
+  },
+  "454": {
+    "q": "What color is the goalkeeper's jersey in soccer?",
+    "ans": "A different color from outfield players",
+    "wrongs": [
+      "Always black",
+      "Always yellow",
+      "Always green",
+      "Always red",
+      "Always white",
+      "Always blue"
+    ]
+  },
+  "455": {
+    "q": "Which Danish cyclist won the UCI Road World Championships in 2019?",
+    "ans": "Mads Pedersen",
+    "wrongs": [
+      "Jonas Vingegaard",
+      "Kasper Asgreen",
+      "Jakob Fuglsang",
+      "Rolf Sørensen",
+      "Michael Valgren",
+      "Bjarne Riis"
+    ]
+  },
+  "456": {
+    "q": "In which sport is a 'shuttlecock' used?",
+    "ans": "Badminton",
+    "wrongs": [
+      "Tennis",
+      "Squash",
+      "Table tennis",
+      "Padel",
+      "Golf",
+      "Cricket"
+    ]
+  },
+  "457": {
+    "q": "How many players are on the court for one basketball team?",
+    "ans": "5",
+    "wrongs": [
+      "4",
+      "6",
+      "7",
+      "8",
+      "9",
+      "11"
+    ]
+  },
+  "458": {
+    "q": "What is the famous American professional basketball league called?",
+    "ans": "NBA",
+    "wrongs": [
+      "NFL",
+      "NHL",
+      "MLB",
+      "MLS",
+      "UFC",
+      "ATP"
+    ]
+  },
+  "459": {
+    "q": "Which sport is competed in the 'Giro d'Italia'?",
+    "ans": "Cycling",
+    "wrongs": [
+      "Running",
+      "Swimming",
+      "Skiing",
+      "Motorsport",
+      "Rowing",
+      "Tennis"
+    ]
+  },
+  "460": {
+    "q": "What is it called in tennis when the score is 40–40?",
+    "ans": "Deuce",
+    "wrongs": [
+      "Love",
+      "Match point",
+      "Tiebreak",
+      "Advantage",
+      "Fault",
+      "Ace"
+    ]
+  },
+  "461": {
+    "q": "How many years are there normally between each Summer Olympics?",
+    "ans": "4 years",
+    "wrongs": [
+      "2 years",
+      "3 years",
+      "5 years",
+      "6 years",
+      "1 year",
+      "8 years"
+    ]
+  },
+  "462": {
+    "q": "Which Danish tennis player won the Australian Open in 2018?",
+    "ans": "Caroline Wozniacki",
+    "wrongs": [
+      "Clara Tauson",
+      "Holger Rune",
+      "Kenneth Carlsen",
+      "Frederik Løchte",
+      "Tine Baun",
+      "Maja Olsen"
+    ]
+  },
+  "463": {
+    "q": "In which sport do players sweep the ice in front of a sliding stone?",
+    "ans": "Curling",
+    "wrongs": [
+      "Ice hockey",
+      "Figure skating",
+      "Bobsleigh",
+      "Speed skating",
+      "Bandy",
+      "Biathlon"
+    ]
+  },
+  "464": {
+    "q": "How many meters is the shortest official outdoor sprint race at the Olympics?",
+    "ans": "100 meters",
+    "wrongs": [
+      "50 meters",
+      "60 meters",
+      "200 meters",
+      "400 meters",
+      "80 meters",
+      "150 meters"
+    ]
+  },
+  "465": {
+    "q": "What is the rule violation in soccer when an attacking player is too close to the opponent's goal when the ball is played?",
+    "ans": "Offside",
+    "wrongs": [
+      "Corner",
+      "Throw-in",
+      "Drop ball",
+      "Handball",
+      "Free kick",
+      "Tackle"
+    ]
+  },
+  "466": {
+    "q": "Which sport is Tiger Woods world-famous for?",
+    "ans": "Golf",
+    "wrongs": [
+      "Tennis",
+      "Basketball",
+      "Baseball",
+      "Boxing",
+      "Swimming",
+      "Soccer"
+    ]
+  },
+  "467": {
+    "q": "How many players are on the court for one volleyball team?",
+    "ans": "6",
+    "wrongs": [
+      "4",
+      "5",
+      "7",
+      "8",
+      "9",
+      "10"
+    ]
+  },
+  "468": {
+    "q": "What is the world's most famous Formula 1 team from Italy with red cars?",
+    "ans": "Ferrari",
+    "wrongs": [
+      "Mercedes",
+      "Red Bull",
+      "McLaren",
+      "Aston Martin",
+      "Alpine",
+      "Williams"
+    ]
+  },
+  "469": {
+    "q": "In which sport is a 'knockout' (KO) a way to win?",
+    "ans": "Boxing",
+    "wrongs": [
+      "Fencing",
+      "Judo",
+      "Gymnastics",
+      "Swimming",
+      "Weightlifting",
+      "Shooting"
+    ]
+  },
+  "470": {
+    "q": "Which city hosted the 2024 Summer Olympics?",
+    "ans": "Paris",
+    "wrongs": [
+      "London",
+      "Tokyo",
+      "Los Angeles",
+      "Rome",
+      "Madrid",
+      "Berlin"
+    ]
+  },
+  "471": {
+    "q": "What is it called in table tennis when a served ball clips the net and still goes over?",
+    "ans": "Let (re-serve)",
+    "wrongs": [
+      "Fault",
+      "Point to opponent",
+      "Ace",
+      "Let-out",
+      "Double",
+      "Out"
+    ]
+  },
+  "490": {
+    "q": "Which fruit is used to make traditional cider?",
+    "ans": "Apple",
+    "wrongs": [
+      "Pear",
+      "Plum",
+      "Grape",
+      "Orange",
+      "Banana",
+      "Cherry"
+    ]
+  },
+  "491": {
+    "q": "What is the famous Italian soup with lots of vegetables and often pasta or beans called?",
+    "ans": "Minestrone",
+    "wrongs": [
+      "Gazpacho",
+      "Goulash",
+      "Tomato soup",
+      "Ramen",
+      "Pho",
+      "Bouillabaisse"
+    ]
+  },
+  "492": {
+    "q": "Which country does the noodle soup dish 'pho' originate from?",
+    "ans": "Vietnam",
+    "wrongs": [
+      "Thailand",
+      "Japan",
+      "China",
+      "South Korea",
+      "India",
+      "Indonesia"
+    ]
+  },
+  "493": {
+    "q": "What are the main ingredients in classic tzatziki?",
+    "ans": "Yogurt and cucumber",
+    "wrongs": [
+      "Sour cream and tomato",
+      "Mayonnaise and onion",
+      "Cream cheese and dill",
+      "Butter and garlic",
+      "Chickpeas and lemon",
+      "Avocado and lime"
+    ]
+  },
+  "494": {
+    "q": "What color is a ripe lemon?",
+    "ans": "Yellow",
+    "wrongs": [
+      "Green",
+      "Orange",
+      "Red",
+      "Purple",
+      "Brown",
+      "White"
+    ]
+  },
+  "495": {
+    "q": "What is the thin French pancake called?",
+    "ans": "Crêpe",
+    "wrongs": [
+      "Waffle",
+      "Croissant",
+      "Brioche",
+      "Baguette",
+      "Scone",
+      "Tortilla"
+    ]
+  },
+  "496": {
+    "q": "What is the famous French salad with tuna, eggs, olives, and green beans called?",
+    "ans": "Salade Niçoise",
+    "wrongs": [
+      "Caesar salad",
+      "Waldorf salad",
+      "Greek salad",
+      "Caprese",
+      "Coleslaw",
+      "Cobb salad"
+    ]
+  },
+  "497": {
+    "q": "What is the famous hot chili sauce from Thailand/USA with a rooster on the bottle called?",
+    "ans": "Sriracha",
+    "wrongs": [
+      "Tabasco",
+      "Ketchup",
+      "Hoisin",
+      "Soy sauce",
+      "Teriyaki",
+      "Pesto"
+    ]
+  },
+  "498": {
+    "q": "Which grain is classic Danish rugbrød baked from?",
+    "ans": "Rye",
+    "wrongs": [
+      "Wheat",
+      "Oats",
+      "Barley",
+      "Corn",
+      "Rice",
+      "Spelt"
+    ]
+  },
+  "499": {
+    "q": "What is it called when you dip bread or fruit into melted cheese or chocolate?",
+    "ans": "Fondue",
+    "wrongs": [
+      "Raclette",
+      "Tapas",
+      "Buffet",
+      "Bruschetta",
+      "Carpaccio",
+      "Gratin"
+    ]
+  },
+  "500": {
+    "q": "Which nut is the main ingredient in Nutella?",
+    "ans": "Hazelnut",
+    "wrongs": [
+      "Peanut",
+      "Almond",
+      "Walnut",
+      "Cashew",
+      "Pistachio",
+      "Pecan"
+    ]
+  },
+  "501": {
+    "q": "What is the primary ingredient in chocolate?",
+    "ans": "Cocoa beans",
+    "wrongs": [
+      "Coffee beans",
+      "Vanilla beans",
+      "Hazelnuts",
+      "Almonds",
+      "Coconut",
+      "Dates"
+    ]
+  },
+  "502": {
+    "q": "Which Danish dessert/dish is made from dark beer, rye bread, and whipped cream?",
+    "ans": "Øllebrød",
+    "wrongs": [
+      "Rødgrød",
+      "Koldskål",
+      "Risalamande",
+      "Apple cake",
+      "Lemon mousse",
+      "Buttermilk soup"
+    ]
+  },
+  "503": {
+    "q": "What are small Spanish appetizers or snack dishes called?",
+    "ans": "Tapas",
+    "wrongs": [
+      "Antipasti",
+      "Dim sum",
+      "Meze",
+      "Sushi",
+      "Tacos",
+      "Pintxos"
+    ]
+  },
+  "504": {
+    "q": "Which fruit is the main ingredient in the French dessert 'tarte Tatin'?",
+    "ans": "Apple",
+    "wrongs": [
+      "Banana",
+      "Pear",
+      "Strawberry",
+      "Plum",
+      "Orange",
+      "Cherry"
+    ]
+  },
+  "505": {
+    "q": "What is the cold Spanish tomato soup called?",
+    "ans": "Gazpacho",
+    "wrongs": [
+      "Minestrone",
+      "Vichyssoise",
+      "Borscht",
+      "Goulash",
+      "Bisque",
+      "Pho"
+    ]
+  },
+  "506": {
+    "q": "Which type of cheese is 'Parmigiano-Reggiano'?",
+    "ans": "Parmesan",
+    "wrongs": [
+      "Cheddar",
+      "Brie",
+      "Mozzarella",
+      "Gouda",
+      "Roquefort",
+      "Emmental"
+    ]
+  },
+  "507": {
+    "q": "What is the Japanese rice beverage (wine) called?",
+    "ans": "Sake",
+    "wrongs": [
+      "Soju",
+      "Vodka",
+      "Gin",
+      "Rum",
+      "Whisky",
+      "Tequila"
+    ]
+  },
+  "508": {
+    "q": "Which vegetable is used to make French fries?",
+    "ans": "Potato",
+    "wrongs": [
+      "Carrot",
+      "Parsnip",
+      "Celery",
+      "Beetroot",
+      "Sweet potato",
+      "Zucchini"
+    ]
+  },
+  "509": {
+    "q": "What is the long, thin Italian pasta whose name means 'little strings' or 'twines'?",
+    "ans": "Spaghetti",
+    "wrongs": [
+      "Penne",
+      "Fusilli",
+      "Macaroni",
+      "Ravioli",
+      "Lasagna",
+      "Farfalle"
+    ]
+  },
+  "510": {
+    "q": "Which herb is used in classic green pesto?",
+    "ans": "Basil",
+    "wrongs": [
+      "Parsley",
+      "Dill",
+      "Cilantro",
+      "Thyme",
+      "Rosemary",
+      "Oregano"
+    ]
+  },
+  "511": {
+    "q": "What is coffee with a large amount of hot, steamed milk called?",
+    "ans": "Caffe latte",
+    "wrongs": [
+      "Espresso",
+      "Americano",
+      "Ristretto",
+      "Black filter coffee",
+      "Iced coffee",
+      "Cortado"
+    ]
+  },
+  "512": {
+    "q": "Which Danish summer dish consists of buttermilk, eggs, sugar, lemon, and spiced biscuits?",
+    "ans": "Koldskål",
+    "wrongs": [
+      "Øllebrød",
+      "Rødgrød",
+      "Apple cake",
+      "Ymer",
+      "Buttermilk cake",
+      "Fruit salad"
+    ]
+  },
+  "513": {
+    "q": "What is the famous French dish of snails in garlic butter called?",
+    "ans": "Escargot",
+    "wrongs": [
+      "Ratatouille",
+      "Quiche",
+      "Coq au vin",
+      "Boeuf bourguignon",
+      "Foie gras",
+      "Soufflé"
+    ]
+  },
+  "514": {
+    "q": "Which country does the dish 'tacos' originally come from?",
+    "ans": "Mexico",
+    "wrongs": [
+      "Spain",
+      "USA",
+      "Brazil",
+      "Argentina",
+      "Peru",
+      "Colombia"
+    ]
+  },
+  "515": {
+    "q": "What is butter made from?",
+    "ans": "Churned cream (milk)",
+    "wrongs": [
+      "Olive oil",
+      "Lard",
+      "Egg yolks",
+      "Water and flour",
+      "Coconut oil",
+      "Soybeans"
+    ]
+  },
+  "516": {
+    "q": "Which fruit is known for having its seeds on the outside?",
+    "ans": "Strawberry",
+    "wrongs": [
+      "Apple",
+      "Raspberry",
+      "Blueberry",
+      "Cherry",
+      "Grape",
+      "Kiwi"
+    ]
+  },
+  "517": {
+    "q": "What is the British national dish of deep-fried fish and thick-cut fries called?",
+    "ans": "Fish and chips",
+    "wrongs": [
+      "Shepherd's pie",
+      "Sunday roast",
+      "Bangers and mash",
+      "Full English",
+      "Cornish pasty",
+      "Toad in the hole"
+    ]
+  },
+  "518": {
+    "q": "What is the famous colorful little French meringue confection made with almond flour, egg whites, and sugar?",
+    "ans": "Macaron",
+    "wrongs": [
+      "Croissant",
+      "Éclair",
+      "Madeleine",
+      "Brownie",
+      "Muffin",
+      "Donut"
+    ]
+  },
+  "519": {
+    "q": "What is the warm Indian dish of chicken in a spiced, creamy tomato sauce called?",
+    "ans": "Butter chicken (or Tikka masala)",
+    "wrongs": [
+      "Pad thai",
+      "Biryani",
+      "Samosa",
+      "Naan",
+      "Tandoori",
+      "Vindaloo"
+    ]
+  },
+  "520": {
+    "q": "What is the chemical formula for water?",
+    "ans": "H2O",
+    "wrongs": [
+      "CO2",
+      "O2",
+      "H2",
+      "NaCl",
+      "HO2",
+      "H2O2"
+    ]
+  },
+  "521": {
+    "q": "What is the chemical symbol for oxygen?",
+    "ans": "O",
+    "wrongs": [
+      "I",
+      "Ox",
+      "Og",
+      "H",
+      "N",
+      "C"
+    ]
+  },
+  "522": {
+    "q": "What is measured in the unit watt?",
+    "ans": "Electrical power",
+    "wrongs": [
+      "Voltage",
+      "Current",
+      "Resistance",
+      "Temperature",
+      "Pressure",
+      "Length"
+    ]
+  },
+  "523": {
+    "q": "Which scientist is famous for discovering gravity (and the story of the apple)?",
+    "ans": "Isaac Newton",
+    "wrongs": [
+      "Albert Einstein",
+      "Galileo Galilei",
+      "Nikola Tesla",
+      "Charles Darwin",
+      "Stephen Hawking",
+      "Niels Bohr"
+    ]
+  },
+  "524": {
+    "q": "What is the smallest building block of a chemical element called?",
+    "ans": "Atom",
+    "wrongs": [
+      "Molecule",
+      "Cell",
+      "Electron",
+      "Proton",
+      "Ion",
+      "Quark"
+    ]
+  },
+  "525": {
+    "q": "What is the chemical symbol for silver?",
+    "ans": "Ag",
+    "wrongs": [
+      "Au",
+      "S",
+      "Si",
+      "Sø",
+      "Al",
+      "Ar"
+    ]
+  },
+  "526": {
+    "q": "Which part of a plant absorbs water and nutrients from the soil?",
+    "ans": "The roots",
+    "wrongs": [
+      "The leaves",
+      "The flower",
+      "The stem",
+      "The seed",
+      "The bark",
+      "The bud"
+    ]
+  },
+  "527": {
+    "q": "What does 'Wi-Fi' refer to in everyday terms as a technology?",
+    "ans": "Wireless local area network",
+    "wrongs": [
+      "Wired internet",
+      "Satellite TV",
+      "Bluetooth audio",
+      "Mobile telephony",
+      "GPS navigation",
+      "Fiber optics"
+    ]
+  },
+  "528": {
+    "q": "What is the transition from solid ice to liquid water called?",
+    "ans": "Melting",
+    "wrongs": [
+      "Evaporation",
+      "Freezing",
+      "Condensation",
+      "Sublimation",
+      "Boiling",
+      "Fermentation"
+    ]
+  },
+  "529": {
+    "q": "Who developed the theory of evolution by natural selection?",
+    "ans": "Charles Darwin",
+    "wrongs": [
+      "Gregor Mendel",
+      "Louis Pasteur",
+      "Albert Einstein",
+      "Isaac Newton",
+      "Carl Linnaeus",
+      "Marie Curie"
+    ]
+  },
+  "530": {
+    "q": "What is the chemical symbol for sodium (found in table salt)?",
+    "ans": "Na",
+    "wrongs": [
+      "N",
+      "No",
+      "Ni",
+      "Ne",
+      "Nt",
+      "S"
+    ]
+  },
+  "531": {
+    "q": "What is measured with a Geiger counter?",
+    "ans": "Radioactive radiation",
+    "wrongs": [
+      "Earthquakes",
+      "Air pressure",
+      "Sound volume",
+      "Wind speed",
+      "Temperature",
+      "Blood pressure"
+    ]
+  },
+  "532": {
+    "q": "Which female physicist and chemist won two Nobel Prizes for her work on radioactivity?",
+    "ans": "Marie Curie",
+    "wrongs": [
+      "Rosalind Franklin",
+      "Ada Lovelace",
+      "Jane Goodall",
+      "Katherine Johnson",
+      "Rachel Carson",
+      "Lise Meitner"
+    ]
+  },
+  "533": {
+    "q": "What is measured in the unit decibel (dB)?",
+    "ans": "Sound level (volume)",
+    "wrongs": [
+      "Brightness",
+      "Speed",
+      "Weight",
+      "Distance",
+      "Temperature",
+      "Current"
+    ]
+  },
+  "534": {
+    "q": "Which gas do plants absorb from the air during photosynthesis?",
+    "ans": "Carbon dioxide (CO2)",
+    "wrongs": [
+      "Oxygen (O2)",
+      "Nitrogen",
+      "Helium",
+      "Hydrogen",
+      "Argon",
+      "Methane"
+    ]
+  },
+  "535": {
+    "q": "What does the abbreviation 'GPS' stand for?",
+    "ans": "Global Positioning System",
+    "wrongs": [
+      "General Power Source",
+      "Global Phone Signal",
+      "Geo Path Scanner",
+      "Guided Position Satellite",
+      "Ground Point System",
+      "Global Packet Service"
+    ]
+  },
+  "536": {
+    "q": "What is the fastest speed in the universe in physics?",
+    "ans": "The speed of light",
+    "wrongs": [
+      "The speed of sound",
+      "The speed of electricity",
+      "The speed of wind",
+      "The speed of a rocket",
+      "Earth's rotation",
+      "The speed of a neutron"
+    ]
+  },
+  "537": {
+    "q": "What is measured in the unit ohm?",
+    "ans": "Electrical resistance",
+    "wrongs": [
+      "Voltage",
+      "Current",
+      "Power",
+      "Energy",
+      "Frequency",
+      "Temperature"
+    ]
+  },
+  "538": {
+    "q": "Which element has the chemical symbol 'C'?",
+    "ans": "Carbon",
+    "wrongs": [
+      "Calcium",
+      "Chlorine",
+      "Copper",
+      "Chromium",
+      "Cobalt",
+      "Cesium"
+    ]
+  },
+  "539": {
+    "q": "What is a computer program that can mimic human intelligence and learn from data called?",
+    "ans": "Artificial intelligence (AI)",
+    "wrongs": [
+      "Spreadsheet",
+      "Word processor",
+      "Antivirus",
+      "Browser",
+      "Operating system",
+      "Firewall"
+    ]
+  },
+  "540": {
+    "q": "What is the instrument used to see very small things, like cells and bacteria, called?",
+    "ans": "Microscope",
+    "wrongs": [
+      "Telescope",
+      "Binoculars",
+      "Periscope",
+      "Magnifying glass",
+      "Stethoscope",
+      "Kaleidoscope"
+    ]
+  },
+  "541": {
+    "q": "Approximately what temperature corresponds to absolute zero (0 Kelvin)?",
+    "ans": "-273 °C",
+    "wrongs": [
+      "-100 °C",
+      "-173 °C",
+      "-373 °C",
+      "-500 °C",
+      "0 °C",
+      "-459 °C"
+    ]
+  },
+  "542": {
+    "q": "What is the chemical formula for common table salt?",
+    "ans": "NaCl",
+    "wrongs": [
+      "H2O",
+      "CO2",
+      "KCl",
+      "NaOH",
+      "HCl",
+      "CaCO3"
+    ]
+  },
+  "543": {
+    "q": "Who is the Danish physicist who discovered electromagnetism in 1820?",
+    "ans": "H.C. Ørsted",
+    "wrongs": [
+      "Niels Bohr",
+      "Tycho Brahe",
+      "Ole Rømer",
+      "H.C. Andersen",
+      "Inge Lehmann",
+      "Søren Kierkegaard"
+    ]
+  },
+  "544": {
+    "q": "Which material is most strongly attracted to a regular magnet?",
+    "ans": "Iron",
+    "wrongs": [
+      "Aluminum",
+      "Copper",
+      "Gold",
+      "Silver",
+      "Plastic",
+      "Wood"
+    ]
+  },
+  "545": {
+    "q": "What is the natural process where iron rusts called?",
+    "ans": "Oxidation (corrosion)",
+    "wrongs": [
+      "Photosynthesis",
+      "Fermentation",
+      "Evaporation",
+      "Melting",
+      "Crystallization",
+      "Distillation"
+    ]
+  },
   "975": {
     "q": "What is the largest city in Vietnam (formerly Saigon)?",
     "ans": "Ho Chi Minh City",
