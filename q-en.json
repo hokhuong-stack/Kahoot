@@ -1,0 +1,1946 @@
+{
+  "0": {
+    "q": "How many colors are in a classic rainbow?",
+    "ans": "7",
+    "wrongs": [
+      "5",
+      "6",
+      "8",
+      "9",
+      "4",
+      "10"
+    ]
+  },
+  "1": {
+    "q": "Which month has a leap day in a leap year?",
+    "ans": "February",
+    "wrongs": [
+      "January",
+      "March",
+      "April",
+      "December",
+      "November",
+      "June"
+    ]
+  },
+  "2": {
+    "q": "What is a shape with 8 equal sides called?",
+    "ans": "Octagon",
+    "wrongs": [
+      "Hexagon",
+      "Heptagon",
+      "Decagon",
+      "Nonagon",
+      "Dodecagon",
+      "Pentagon"
+    ]
+  },
+  "3": {
+    "q": "How many minutes are in a full day?",
+    "ans": "1,440",
+    "wrongs": [
+      "1,200",
+      "1,680",
+      "2,400",
+      "1,360",
+      "1,480",
+      "1,520"
+    ]
+  },
+  "4": {
+    "q": "Which language has the most native speakers in the world?",
+    "ans": "Mandarin Chinese",
+    "wrongs": [
+      "English",
+      "Spanish",
+      "Hindi",
+      "Arabic",
+      "Portuguese",
+      "Russian"
+    ]
+  },
+  "5": {
+    "q": "What is the currency of Japan?",
+    "ans": "Yen",
+    "wrongs": [
+      "Won",
+      "Yuan",
+      "Baht",
+      "Ringgit",
+      "Dong",
+      "Rupee"
+    ]
+  },
+  "6": {
+    "q": "How many strings does a standard acoustic guitar have?",
+    "ans": "6",
+    "wrongs": [
+      "4",
+      "5",
+      "8",
+      "7",
+      "10",
+      "12"
+    ]
+  },
+  "7": {
+    "q": "Which blood type is often called the 'universal donor' (red blood cells)?",
+    "ans": "O-",
+    "wrongs": [
+      "AB+",
+      "A+",
+      "B-",
+      "O+",
+      "AB-",
+      "A-"
+    ]
+  },
+  "8": {
+    "q": "How many cards are in a standard deck of playing cards without jokers?",
+    "ans": "52",
+    "wrongs": [
+      "48",
+      "50",
+      "54",
+      "44",
+      "56",
+      "60"
+    ]
+  },
+  "9": {
+    "q": "What does the Latin phrase 'Carpe diem' mean?",
+    "ans": "Seize the day",
+    "wrongs": [
+      "Live strong",
+      "Time heals all",
+      "Love life",
+      "Follow your heart",
+      "Remember death",
+      "Never give up"
+    ]
+  },
+  "10": {
+    "q": "Which animal is on the Porsche logo?",
+    "ans": "Horse",
+    "wrongs": [
+      "Bull",
+      "Lion",
+      "Eagle",
+      "Wolf",
+      "Deer",
+      "Panther"
+    ]
+  },
+  "11": {
+    "q": "How many keys does a full-size standard piano have?",
+    "ans": "88",
+    "wrongs": [
+      "76",
+      "84",
+      "92",
+      "64",
+      "72",
+      "96"
+    ]
+  },
+  "12": {
+    "q": "Who directed the 1993 movie 'Jurassic Park'?",
+    "ans": "Steven Spielberg",
+    "wrongs": [
+      "James Cameron",
+      "George Lucas",
+      "Ridley Scott",
+      "Christopher Nolan",
+      "Martin Scorsese",
+      "Peter Jackson"
+    ]
+  },
+  "13": {
+    "q": "What is the name of the wizarding school in Harry Potter?",
+    "ans": "Hogwarts",
+    "wrongs": [
+      "Beauxbatons",
+      "Durmstrang",
+      "Ilvermorny",
+      "Azkaban",
+      "Hogsmeade",
+      "Castelobruxo"
+    ]
+  },
+  "14": {
+    "q": "Which band released the hit song 'Bohemian Rhapsody'?",
+    "ans": "Queen",
+    "wrongs": [
+      "The Beatles",
+      "Pink Floyd",
+      "ABBA",
+      "Led Zeppelin",
+      "The Rolling Stones",
+      "Aerosmith"
+    ]
+  },
+  "15": {
+    "q": "What is the name of the blue fish who helps find Nemo?",
+    "ans": "Dory",
+    "wrongs": [
+      "Marlin",
+      "Bruce",
+      "Crush",
+      "Gill",
+      "Bubbles",
+      "Peach"
+    ]
+  },
+  "16": {
+    "q": "Who played the lead role of Jack in 'Titanic'?",
+    "ans": "Leonardo DiCaprio",
+    "wrongs": [
+      "Brad Pitt",
+      "Matt Damon",
+      "Johnny Depp",
+      "Tom Cruise",
+      "Ben Affleck",
+      "Jude Law"
+    ]
+  },
+  "17": {
+    "q": "Which Danish singer is behind the hit 'Tættere på himlen'?",
+    "ans": "Burhan G",
+    "wrongs": [
+      "Rasmus Seebach",
+      "Thomas Helmig",
+      "Lukas Graham",
+      "Christopher",
+      "Mads Langer",
+      "Medina"
+    ]
+  },
+  "18": {
+    "q": "How many Oscars did 'The Lord of the Rings: The Return of the King' win?",
+    "ans": "11",
+    "wrongs": [
+      "7",
+      "9",
+      "13",
+      "8",
+      "10",
+      "12"
+    ]
+  },
+  "19": {
+    "q": "Which Swedish band won Eurovision in 1974 with 'Waterloo'?",
+    "ans": "ABBA",
+    "wrongs": [
+      "Roxette",
+      "Ace of Base",
+      "Europe",
+      "The Cardigans",
+      "A-Teens",
+      "Army of Lovers"
+    ]
+  },
+  "20": {
+    "q": "What is the name of the leader in the Danish 'Olsen-banden' films?",
+    "ans": "Egon",
+    "wrongs": [
+      "Benny",
+      "Kjeld",
+      "Børge",
+      "Dynamit-Harry",
+      "Jensen",
+      "Holm"
+    ]
+  },
+  "21": {
+    "q": "Which superhero's real name is Bruce Wayne?",
+    "ans": "Batman",
+    "wrongs": [
+      "Superman",
+      "Iron Man",
+      "Spider-Man",
+      "Flash",
+      "Green Lantern",
+      "Aquaman"
+    ]
+  },
+  "22": {
+    "q": "Which country won Eurovision in 2013 with Emmelie de Forest?",
+    "ans": "Denmark",
+    "wrongs": [
+      "Sweden",
+      "Norway",
+      "Germany",
+      "Iceland",
+      "Finland",
+      "Netherlands"
+    ]
+  },
+  "23": {
+    "q": "What is the name of Iron Man's AI in the first movies?",
+    "ans": "JARVIS",
+    "wrongs": [
+      "FRIDAY",
+      "ULTRON",
+      "HAL",
+      "EDITH",
+      "KAREN",
+      "VISION"
+    ]
+  },
+  "24": {
+    "q": "What is the world's largest ocean?",
+    "ans": "Pacific Ocean",
+    "wrongs": [
+      "Atlantic Ocean",
+      "Indian Ocean",
+      "Arctic Ocean",
+      "Southern Ocean",
+      "Mediterranean Sea",
+      "Caribbean Sea"
+    ]
+  },
+  "25": {
+    "q": "Which mountain is the highest in the world above sea level?",
+    "ans": "Mount Everest",
+    "wrongs": [
+      "K2",
+      "Kilimanjaro",
+      "Mont Blanc",
+      "Kangchenjunga",
+      "Matterhorn",
+      "Denali"
+    ]
+  },
+  "26": {
+    "q": "On which continent is the Sahara Desert located?",
+    "ans": "Africa",
+    "wrongs": [
+      "Asia",
+      "Australia",
+      "South America",
+      "Europe",
+      "North America",
+      "Antarctica"
+    ]
+  },
+  "27": {
+    "q": "Which country has the largest land area in the world?",
+    "ans": "Russia",
+    "wrongs": [
+      "Canada",
+      "USA",
+      "China",
+      "Brazil",
+      "Australia",
+      "India"
+    ]
+  },
+  "28": {
+    "q": "Which river flows through London?",
+    "ans": "The Thames",
+    "wrongs": [
+      "The Seine",
+      "The Rhine",
+      "The Danube",
+      "The Elbe",
+      "The Tiber",
+      "The Loire"
+    ]
+  },
+  "29": {
+    "q": "Which country is shaped like a boot?",
+    "ans": "Italy",
+    "wrongs": [
+      "Spain",
+      "Greece",
+      "Portugal",
+      "Croatia",
+      "Turkey",
+      "Norway"
+    ]
+  },
+  "30": {
+    "q": "How many continents are typically counted on Earth?",
+    "ans": "7",
+    "wrongs": [
+      "5",
+      "6",
+      "8",
+      "4",
+      "9",
+      "10"
+    ]
+  },
+  "31": {
+    "q": "Which city lies on the Bosphorus Strait in both Europe and Asia?",
+    "ans": "Istanbul",
+    "wrongs": [
+      "Athens",
+      "Cairo",
+      "Beirut",
+      "Ankara",
+      "Izmir",
+      "Thessaloniki"
+    ]
+  },
+  "32": {
+    "q": "What is the world's smallest independent country by area?",
+    "ans": "Vatican City",
+    "wrongs": [
+      "Monaco",
+      "San Marino",
+      "Liechtenstein",
+      "Andorra",
+      "Malta",
+      "Luxembourg"
+    ]
+  },
+  "33": {
+    "q": "In which country is the famous Inca city Machu Picchu located?",
+    "ans": "Peru",
+    "wrongs": [
+      "Chile",
+      "Bolivia",
+      "Mexico",
+      "Colombia",
+      "Ecuador",
+      "Argentina"
+    ]
+  },
+  "34": {
+    "q": "Which country has the most natural lakes in the world?",
+    "ans": "Canada",
+    "wrongs": [
+      "Finland",
+      "Sweden",
+      "Norway",
+      "Russia",
+      "USA",
+      "Brazil"
+    ]
+  },
+  "35": {
+    "q": "What is the name of the world's largest island?",
+    "ans": "Greenland",
+    "wrongs": [
+      "Madagascar",
+      "Borneo",
+      "New Guinea",
+      "Baffin Island",
+      "Sumatra",
+      "Iceland"
+    ]
+  },
+  "36": {
+    "q": "How many players are on the field at once for one soccer team?",
+    "ans": "11",
+    "wrongs": [
+      "9",
+      "10",
+      "12",
+      "7",
+      "8",
+      "13"
+    ]
+  },
+  "37": {
+    "q": "How long is an official marathon?",
+    "ans": "42.195 km",
+    "wrongs": [
+      "40.0 km",
+      "44.5 km",
+      "45.0 km",
+      "41.2 km",
+      "43.0 km",
+      "42.5 km"
+    ]
+  },
+  "38": {
+    "q": "In which sport is the term 'birdie' used?",
+    "ans": "Golf",
+    "wrongs": [
+      "Tennis",
+      "Squash",
+      "Cricket",
+      "Table tennis",
+      "Hockey",
+      "Polo"
+    ]
+  },
+  "39": {
+    "q": "Which country won the 2022 Men's FIFA World Cup?",
+    "ans": "Argentina",
+    "wrongs": [
+      "France",
+      "Brazil",
+      "Croatia",
+      "Germany",
+      "Spain",
+      "England"
+    ]
+  },
+  "40": {
+    "q": "How many rings are on the Olympic flag?",
+    "ans": "5",
+    "wrongs": [
+      "4",
+      "6",
+      "7",
+      "3",
+      "8",
+      "9"
+    ]
+  },
+  "41": {
+    "q": "Which Danish cyclist won the Tour de France in 2022 and 2023?",
+    "ans": "Jonas Vingegaard",
+    "wrongs": [
+      "Mads Pedersen",
+      "Kasper Asgreen",
+      "Bjarne Riis",
+      "Søren Kragh Andersen",
+      "Mattias Skjelmose",
+      "Jakob Fuglsang"
+    ]
+  },
+  "42": {
+    "q": "How long is one half in a standard senior handball match?",
+    "ans": "30 min.",
+    "wrongs": [
+      "20 min.",
+      "25 min.",
+      "35 min.",
+      "40 min.",
+      "45 min.",
+      "15 min."
+    ]
+  },
+  "43": {
+    "q": "In which sport can you score a 'strike'?",
+    "ans": "Bowling",
+    "wrongs": [
+      "Darts",
+      "Curling",
+      "Snooker",
+      "Petanque",
+      "Billiards",
+      "Golf"
+    ]
+  },
+  "44": {
+    "q": "What is the maximum score with a single dart?",
+    "ans": "60",
+    "wrongs": [
+      "50",
+      "75",
+      "100",
+      "40",
+      "45",
+      "80"
+    ]
+  },
+  "45": {
+    "q": "Which tennis tournament is traditionally played on grass?",
+    "ans": "Wimbledon",
+    "wrongs": [
+      "French Open",
+      "US Open",
+      "Australian Open",
+      "Indian Wells",
+      "Miami Open",
+      "Davis Cup"
+    ]
+  },
+  "46": {
+    "q": "How many points is a shot from behind the 3-point line worth in basketball?",
+    "ans": "3",
+    "wrongs": [
+      "1",
+      "2",
+      "4",
+      "5",
+      "6",
+      "0"
+    ]
+  },
+  "47": {
+    "q": "Who is known as the 'fastest man in the world' with 9.58 sec. in the 100m?",
+    "ans": "Usain Bolt",
+    "wrongs": [
+      "Carl Lewis",
+      "Tyson Gay",
+      "Yohan Blake",
+      "Justin Gatlin",
+      "Asafa Powell",
+      "Michael Johnson"
+    ]
+  },
+  "60": {
+    "q": "What is the main ingredient in guacamole?",
+    "ans": "Avocado",
+    "wrongs": [
+      "Cucumber",
+      "Artichoke",
+      "Peas",
+      "Spinach",
+      "Broccoli",
+      "Zucchini"
+    ]
+  },
+  "61": {
+    "q": "Which country holds the protected designation of origin for feta cheese?",
+    "ans": "Greece",
+    "wrongs": [
+      "Turkey",
+      "Bulgaria",
+      "Italy",
+      "Cyprus",
+      "Spain",
+      "France"
+    ]
+  },
+  "62": {
+    "q": "Which spice is the most expensive in the world by weight?",
+    "ans": "Saffron",
+    "wrongs": [
+      "Vanilla",
+      "Cardamom",
+      "Cinnamon",
+      "Clove",
+      "Nutmeg",
+      "Turmeric"
+    ]
+  },
+  "63": {
+    "q": "What is the Japanese dish of thinly sliced raw fish without rice called?",
+    "ans": "Sashimi",
+    "wrongs": [
+      "Maki",
+      "Nigiri",
+      "Tempura",
+      "Ramen",
+      "Gyoza",
+      "Udon"
+    ]
+  },
+  "64": {
+    "q": "Which fruit is dried to make prunes?",
+    "ans": "Plum",
+    "wrongs": [
+      "Grape",
+      "Apricot",
+      "Fig",
+      "Date",
+      "Pear",
+      "Peach"
+    ]
+  },
+  "65": {
+    "q": "What is the main ingredient in traditional hummus?",
+    "ans": "Chickpeas",
+    "wrongs": [
+      "Lentils",
+      "White beans",
+      "Soybeans",
+      "Peas",
+      "Black beans",
+      "Potato"
+    ]
+  },
+  "66": {
+    "q": "Which country does the coffee drink espresso originate from?",
+    "ans": "Italy",
+    "wrongs": [
+      "France",
+      "Spain",
+      "Brazil",
+      "Colombia",
+      "Turkey",
+      "Ethiopia"
+    ]
+  },
+  "67": {
+    "q": "Which nut is used to make real marzipan?",
+    "ans": "Almond",
+    "wrongs": [
+      "Hazelnut",
+      "Walnut",
+      "Cashew",
+      "Pistachio",
+      "Pecan",
+      "Peanut"
+    ]
+  },
+  "68": {
+    "q": "Which Italian cheese is traditionally used in tiramisu?",
+    "ans": "Mascarpone",
+    "wrongs": [
+      "Ricotta",
+      "Mozzarella",
+      "Parmesan",
+      "Gorgonzola",
+      "Burrata",
+      "Pecorino"
+    ]
+  },
+  "69": {
+    "q": "What does the Italian cooking term 'al dente' mean?",
+    "ans": "To the tooth (firm bite)",
+    "wrongs": [
+      "Very soft",
+      "Very hot",
+      "Freshly made",
+      "Very spicy",
+      "Without salt",
+      "Crispy fried"
+    ]
+  },
+  "70": {
+    "q": "What is the chemical symbol for gold?",
+    "ans": "Au",
+    "wrongs": [
+      "Ag",
+      "Gd",
+      "Go",
+      "Gu",
+      "Al",
+      "Cu"
+    ]
+  },
+  "71": {
+    "q": "Which planet is closest to the Sun?",
+    "ans": "Mercury",
+    "wrongs": [
+      "Venus",
+      "Mars",
+      "Earth",
+      "Jupiter",
+      "Saturn",
+      "Neptune"
+    ]
+  },
+  "72": {
+    "q": "Approximately how many bones does an adult human have?",
+    "ans": "206",
+    "wrongs": [
+      "156",
+      "256",
+      "306",
+      "186",
+      "226",
+      "196"
+    ]
+  },
+  "73": {
+    "q": "Which gas makes up the largest part of Earth's atmosphere?",
+    "ans": "Nitrogen",
+    "wrongs": [
+      "Oxygen",
+      "CO2",
+      "Argon",
+      "Hydrogen",
+      "Helium",
+      "Methane"
+    ]
+  },
+  "74": {
+    "q": "Who invented the World Wide Web in 1989?",
+    "ans": "Tim Berners-Lee",
+    "wrongs": [
+      "Bill Gates",
+      "Steve Jobs",
+      "Alan Turing",
+      "Linus Torvalds",
+      "Mark Zuckerberg",
+      "Nikola Tesla"
+    ]
+  },
+  "75": {
+    "q": "What is measured in the unit ampere?",
+    "ans": "Electric current",
+    "wrongs": [
+      "Voltage",
+      "Electrical resistance",
+      "Power",
+      "Energy",
+      "Frequency",
+      "Charge"
+    ]
+  },
+  "76": {
+    "q": "What is the hardest naturally occurring mineral on the Mohs scale?",
+    "ans": "Diamond",
+    "wrongs": [
+      "Quartz",
+      "Sapphire",
+      "Topaz",
+      "Emerald",
+      "Ruby",
+      "Granite"
+    ]
+  },
+  "77": {
+    "q": "Which organ in the human body produces insulin?",
+    "ans": "Pancreas",
+    "wrongs": [
+      "Liver",
+      "Kidneys",
+      "Spleen",
+      "Stomach",
+      "Thyroid",
+      "Gallbladder"
+    ]
+  },
+  "78": {
+    "q": "About how long does it take sunlight to reach Earth from the Sun?",
+    "ans": "8 minutes",
+    "wrongs": [
+      "8 seconds",
+      "80 minutes",
+      "8 hours",
+      "1 minute",
+      "24 minutes",
+      "3 seconds"
+    ]
+  },
+  "79": {
+    "q": "What does the abbreviation 'HTTP' stand for?",
+    "ans": "HyperText Transfer Protocol",
+    "wrongs": [
+      "High Tech Transmission Process",
+      "Hyperlink Text Terminal Path",
+      "Home Tool Transfer Program",
+      "Host Text Transport Protocol",
+      "Hyper Transfer Tech Page",
+      "High Traffic Text Protocol"
+    ]
+  },
+  "80": {
+    "q": "What is the largest living animal in the world?",
+    "ans": "Blue whale",
+    "wrongs": [
+      "African elephant",
+      "Sperm whale",
+      "Whale shark",
+      "Orca",
+      "Humpback whale",
+      "Giraffe"
+    ]
+  },
+  "81": {
+    "q": "How many hearts does an octopus have?",
+    "ans": "3",
+    "wrongs": [
+      "1",
+      "5",
+      "8",
+      "2",
+      "4",
+      "6"
+    ]
+  },
+  "82": {
+    "q": "Which land mammal is the fastest over short distances?",
+    "ans": "Cheetah",
+    "wrongs": [
+      "Lion",
+      "Antelope",
+      "Racehorse",
+      "Leopard",
+      "Tiger",
+      "Ostrich"
+    ]
+  },
+  "83": {
+    "q": "Which animal is the only mammal capable of active flight?",
+    "ans": "Bat",
+    "wrongs": [
+      "Flying squirrel",
+      "Ostrich",
+      "Hummingbird",
+      "Flying fish",
+      "Owl",
+      "Hedgehog"
+    ]
+  },
+  "84": {
+    "q": "About how long is an African elephant pregnant?",
+    "ans": "22 months",
+    "wrongs": [
+      "9 months",
+      "14 months",
+      "30 months",
+      "12 months",
+      "18 months",
+      "6 months"
+    ]
+  },
+  "85": {
+    "q": "Which tree species is the tallest in the world?",
+    "ans": "Coast redwood",
+    "wrongs": [
+      "Oak",
+      "Baobab",
+      "Eucalyptus",
+      "Beech",
+      "Pine",
+      "Birch"
+    ]
+  },
+  "86": {
+    "q": "Which bird lays the largest eggs in the world?",
+    "ans": "Ostrich",
+    "wrongs": [
+      "Emu",
+      "Albatross",
+      "King penguin",
+      "Condor",
+      "Swan",
+      "Eagle"
+    ]
+  },
+  "87": {
+    "q": "Which part of a kangaroo does it mainly use for balance?",
+    "ans": "The tail",
+    "wrongs": [
+      "Front paws",
+      "Ears",
+      "Pouch",
+      "Snout",
+      "Neck",
+      "Back"
+    ]
+  },
+  "88": {
+    "q": "Which animal changes color mainly to communicate and regulate temperature?",
+    "ans": "Chameleon",
+    "wrongs": [
+      "Gecko",
+      "Iguana",
+      "Salamander",
+      "Frog",
+      "Turtle",
+      "Lizard"
+    ]
+  },
+  "89": {
+    "q": "What is the world's largest coral reef system called?",
+    "ans": "Great Barrier Reef",
+    "wrongs": [
+      "Belize Barrier Reef",
+      "Red Sea Reef",
+      "Mesoamerican Reef",
+      "Florida Reef",
+      "Ningaloo Reef",
+      "Tubbataha Reef"
+    ]
+  },
+  "100": {
+    "q": "In which year did the Berlin Wall fall?",
+    "ans": "1989",
+    "wrongs": [
+      "1985",
+      "1991",
+      "1993",
+      "1987",
+      "1979",
+      "1990"
+    ]
+  },
+  "101": {
+    "q": "Who was the first person to walk on the Moon?",
+    "ans": "Neil Armstrong",
+    "wrongs": [
+      "Buzz Aldrin",
+      "Yuri Gagarin",
+      "Michael Collins",
+      "Alan Shepard",
+      "John Glenn",
+      "Jim Lovell"
+    ]
+  },
+  "102": {
+    "q": "In which year did the ship Titanic sink?",
+    "ans": "1912",
+    "wrongs": [
+      "1908",
+      "1910",
+      "1916",
+      "1914",
+      "1905",
+      "1918"
+    ]
+  },
+  "103": {
+    "q": "In which year did World War II end in Europe?",
+    "ans": "1945",
+    "wrongs": [
+      "1942",
+      "1943",
+      "1944",
+      "1946",
+      "1941",
+      "1947"
+    ]
+  },
+  "104": {
+    "q": "Which ancient civilization built the pyramids of Giza?",
+    "ans": "The Egyptians",
+    "wrongs": [
+      "The Romans",
+      "The Greeks",
+      "The Mayans",
+      "The Incas",
+      "The Babylonians",
+      "The Persians"
+    ]
+  },
+  "105": {
+    "q": "Who lost the Battle of Waterloo in 1815?",
+    "ans": "Napoleon Bonaparte",
+    "wrongs": [
+      "Julius Caesar",
+      "Louis XIV",
+      "Charlemagne",
+      "Alexander the Great",
+      "Hannibal",
+      "Bismarck"
+    ]
+  },
+  "106": {
+    "q": "In which century did the Viking Age typically begin (Lindisfarne in 793)?",
+    "ans": "8th century (700s)",
+    "wrongs": [
+      "6th century (500s)",
+      "7th century (600s)",
+      "10th century (900s)",
+      "9th century (800s)",
+      "11th century (1000s)",
+      "5th century (400s)"
+    ]
+  },
+  "107": {
+    "q": "Who painted the 'Mona Lisa'?",
+    "ans": "Leonardo da Vinci",
+    "wrongs": [
+      "Michelangelo",
+      "Pablo Picasso",
+      "Vincent van Gogh",
+      "Raphael",
+      "Rembrandt",
+      "Claude Monet"
+    ]
+  },
+  "108": {
+    "q": "Which Roman city was buried by ash from Mount Vesuvius in 79 AD?",
+    "ans": "Pompeii",
+    "wrongs": [
+      "Carthage",
+      "Athens",
+      "Venice",
+      "Milan",
+      "Naples",
+      "Florence"
+    ]
+  },
+  "109": {
+    "q": "Which country gifted the Statue of Liberty to the USA?",
+    "ans": "France",
+    "wrongs": [
+      "United Kingdom",
+      "Spain",
+      "Netherlands",
+      "Italy",
+      "Germany",
+      "Denmark"
+    ]
+  },
+  "110": {
+    "q": "Which country does the car brand Volvo originally come from?",
+    "ans": "Sweden",
+    "wrongs": [
+      "Germany",
+      "Norway",
+      "Denmark",
+      "Finland",
+      "Netherlands",
+      "Switzerland"
+    ]
+  },
+  "111": {
+    "q": "How many rings are in the Audi logo?",
+    "ans": "4",
+    "wrongs": [
+      "3",
+      "5",
+      "6",
+      "2",
+      "7",
+      "8"
+    ]
+  },
+  "112": {
+    "q": "What does the abbreviation 'ABS' stand for in a car (brakes)?",
+    "ans": "Anti-lock Braking System",
+    "wrongs": [
+      "Automatic Brake Sensor",
+      "Advanced Braking Speed",
+      "Active Balance System",
+      "Auto Boost Steering",
+      "Air Brake Support",
+      "Assisted Brake Stop"
+    ]
+  },
+  "113": {
+    "q": "Which car brand makes the electric car 'Model Y'?",
+    "ans": "Tesla",
+    "wrongs": [
+      "Volkswagen",
+      "Polestar",
+      "BYD",
+      "Hyundai",
+      "Kia",
+      "XPeng"
+    ]
+  },
+  "114": {
+    "q": "What is the famous Italian sports car brand with a yellow shield and a prancing horse?",
+    "ans": "Ferrari",
+    "wrongs": [
+      "Lamborghini",
+      "Maserati",
+      "Alfa Romeo",
+      "Bugatti",
+      "Pagani",
+      "Fiat"
+    ]
+  },
+  "115": {
+    "q": "What color are highway signs in Denmark?",
+    "ans": "Green",
+    "wrongs": [
+      "Blue",
+      "Yellow",
+      "Red",
+      "Orange",
+      "Brown",
+      "Black"
+    ]
+  },
+  "116": {
+    "q": "What does a car's tachometer (RPM) measure?",
+    "ans": "Revolutions per minute",
+    "wrongs": [
+      "Kilometers per hour",
+      "Engine oil pressure",
+      "Battery voltage",
+      "Fuel consumption",
+      "Tire pressure",
+      "Engine temperature"
+    ]
+  },
+  "117": {
+    "q": "In which country is the carmaker BMW's headquarters located?",
+    "ans": "Germany",
+    "wrongs": [
+      "Austria",
+      "Switzerland",
+      "France",
+      "Italy",
+      "United Kingdom",
+      "USA"
+    ]
+  },
+  "118": {
+    "q": "What is the part of a car that charges the starter battery while driving called?",
+    "ans": "The alternator",
+    "wrongs": [
+      "The catalytic converter",
+      "The carburetor",
+      "The exhaust",
+      "The radiator",
+      "The starter motor",
+      "The spark plug"
+    ]
+  },
+  "119": {
+    "q": "What is the general speed limit in urban areas in Denmark?",
+    "ans": "50 km/h",
+    "wrongs": [
+      "30 km/h",
+      "40 km/h",
+      "60 km/h",
+      "70 km/h",
+      "80 km/h",
+      "45 km/h"
+    ]
+  },
+  "120": {
+    "q": "What is the name of the famous Italian plumber from Nintendo?",
+    "ans": "Mario",
+    "wrongs": [
+      "Luigi",
+      "Sonic",
+      "Crash",
+      "Link",
+      "Donkey Kong",
+      "Wario"
+    ]
+  },
+  "121": {
+    "q": "In which game do you build worlds out of blocks and meet 'Creepers'?",
+    "ans": "Minecraft",
+    "wrongs": [
+      "Roblox",
+      "Fortnite",
+      "Terraria",
+      "LEGO Worlds",
+      "Valheim",
+      "Subnautica"
+    ]
+  },
+  "122": {
+    "q": "What does the abbreviation 'CPU' stand for in a computer?",
+    "ans": "Central Processing Unit",
+    "wrongs": [
+      "Computer Personal Unit",
+      "Core Power Utility",
+      "Central Program Uploader",
+      "Control Panel Unit",
+      "Circuit Processing User",
+      "Central Pixel Unit"
+    ]
+  },
+  "123": {
+    "q": "Which company makes the PlayStation gaming console?",
+    "ans": "Sony",
+    "wrongs": [
+      "Microsoft",
+      "Nintendo",
+      "Sega",
+      "Apple",
+      "Valve",
+      "Atari"
+    ]
+  },
+  "124": {
+    "q": "What is the name of the yellow electric Pokémon that is Ash's constant partner?",
+    "ans": "Pikachu",
+    "wrongs": [
+      "Charmander",
+      "Bulbasaur",
+      "Squirtle",
+      "Eevee",
+      "Jigglypuff",
+      "Meowth"
+    ]
+  },
+  "125": {
+    "q": "How many bits are in one byte?",
+    "ans": "8",
+    "wrongs": [
+      "4",
+      "16",
+      "32",
+      "64",
+      "10",
+      "2"
+    ]
+  },
+  "126": {
+    "q": "What is the name of the hero in 'The Legend of Zelda' games?",
+    "ans": "Link",
+    "wrongs": [
+      "Zelda",
+      "Ganon",
+      "Samus",
+      "Kirby",
+      "Cloud",
+      "Kratos"
+    ]
+  },
+  "127": {
+    "q": "What does 'USB' stand for?",
+    "ans": "Universal Serial Bus",
+    "wrongs": [
+      "United System Board",
+      "Ultra Speed Backup",
+      "Universal Storage Box",
+      "User System Bridge",
+      "Unified Signal Base",
+      "Ultra Serial Byte"
+    ]
+  },
+  "128": {
+    "q": "Which company developed the Windows operating system?",
+    "ans": "Microsoft",
+    "wrongs": [
+      "Apple",
+      "Google",
+      "IBM",
+      "Linux",
+      "Oracle",
+      "Intel"
+    ]
+  },
+  "129": {
+    "q": "What is the classic arcade game where a yellow circle eats dots in a maze called?",
+    "ans": "Pac-Man",
+    "wrongs": [
+      "Tetris",
+      "Space Invaders",
+      "Pong",
+      "Snake",
+      "Galaga",
+      "Frogger"
+    ]
+  },
+  "130": {
+    "q": "Which planet in our solar system is known as 'The Red Planet'?",
+    "ans": "Mars",
+    "wrongs": [
+      "Venus",
+      "Jupiter",
+      "Mercury",
+      "Saturn",
+      "Uranus",
+      "Neptune"
+    ]
+  },
+  "131": {
+    "q": "What is the largest planet in our solar system?",
+    "ans": "Jupiter",
+    "wrongs": [
+      "Saturn",
+      "Neptune",
+      "Uranus",
+      "Earth",
+      "Venus",
+      "Mars"
+    ]
+  },
+  "132": {
+    "q": "What is the name of the galaxy that contains Earth and our solar system?",
+    "ans": "Milky Way",
+    "wrongs": [
+      "Andromeda",
+      "Triangulum",
+      "Sombrero",
+      "Orion",
+      "Whirlpool",
+      "Centaurus"
+    ]
+  },
+  "133": {
+    "q": "Which planet is most famous for its large, prominent rings?",
+    "ans": "Saturn",
+    "wrongs": [
+      "Jupiter",
+      "Uranus",
+      "Neptune",
+      "Venus",
+      "Mars",
+      "Mercury"
+    ]
+  },
+  "134": {
+    "q": "What is a star that explodes at the end of its life called?",
+    "ans": "Supernova",
+    "wrongs": [
+      "Nebula",
+      "Comet",
+      "Asteroid",
+      "Meteor",
+      "Quasar",
+      "Pulsar"
+    ]
+  },
+  "135": {
+    "q": "About how long does it take Earth to rotate once on its own axis?",
+    "ans": "24 hours",
+    "wrongs": [
+      "12 hours",
+      "48 hours",
+      "365 days",
+      "28 days",
+      "1 hour",
+      "7 days"
+    ]
+  },
+  "136": {
+    "q": "Which space agency sent Apollo 11 to the Moon?",
+    "ans": "NASA",
+    "wrongs": [
+      "ESA",
+      "SpaceX",
+      "Roscosmos",
+      "JAXA",
+      "CNSA",
+      "Blue Origin"
+    ]
+  },
+  "137": {
+    "q": "What is Earth's only natural satellite called?",
+    "ans": "The Moon",
+    "wrongs": [
+      "Titan",
+      "Europa",
+      "Phobos",
+      "Io",
+      "Ganymede",
+      "Deimos"
+    ]
+  },
+  "138": {
+    "q": "Which planet was reclassified as a dwarf planet in 2006?",
+    "ans": "Pluto",
+    "wrongs": [
+      "Mercury",
+      "Neptune",
+      "Uranus",
+      "Ceres",
+      "Eris",
+      "Mars"
+    ]
+  },
+  "139": {
+    "q": "What is the name of the international space station orbiting Earth?",
+    "ans": "ISS",
+    "wrongs": [
+      "Mir",
+      "Hubble",
+      "Skylab",
+      "Voyager",
+      "Apollo",
+      "Tiangong"
+    ]
+  },
+  "140": {
+    "q": "What is the largest organ of the human body by surface area?",
+    "ans": "The skin",
+    "wrongs": [
+      "The liver",
+      "The lungs",
+      "The brain",
+      "The heart",
+      "The small intestine",
+      "The stomach"
+    ]
+  },
+  "141": {
+    "q": "Which gas do we breathe in that the body's cells need to survive?",
+    "ans": "Oxygen",
+    "wrongs": [
+      "Nitrogen",
+      "CO2",
+      "Helium",
+      "Hydrogen",
+      "Argon",
+      "Ozone"
+    ]
+  },
+  "142": {
+    "q": "Which vitamin do we mainly get from sunlight on the skin?",
+    "ans": "Vitamin D",
+    "wrongs": [
+      "Vitamin A",
+      "Vitamin B",
+      "Vitamin C",
+      "Vitamin E",
+      "Vitamin K",
+      "Iron"
+    ]
+  },
+  "143": {
+    "q": "How many chambers does the human heart have?",
+    "ans": "4",
+    "wrongs": [
+      "2",
+      "3",
+      "5",
+      "6",
+      "1",
+      "8"
+    ]
+  },
+  "144": {
+    "q": "What is the longest and strongest bone in the human body?",
+    "ans": "Femur (thigh bone)",
+    "wrongs": [
+      "Tibia (shin bone)",
+      "Humerus (upper arm)",
+      "Spine",
+      "Skull",
+      "Pelvis",
+      "Rib"
+    ]
+  },
+  "145": {
+    "q": "What does the heart pump around the entire body?",
+    "ans": "Blood",
+    "wrongs": [
+      "Water",
+      "Air",
+      "Lymph",
+      "Bile",
+      "Stomach acid",
+      "Insulin"
+    ]
+  },
+  "146": {
+    "q": "How many baby teeth does a child typically get in total?",
+    "ans": "20",
+    "wrongs": [
+      "16",
+      "24",
+      "28",
+      "32",
+      "12",
+      "18"
+    ]
+  },
+  "147": {
+    "q": "Which organs filter the blood and produce urine?",
+    "ans": "The kidneys",
+    "wrongs": [
+      "The liver",
+      "The spleen",
+      "The lungs",
+      "The heart",
+      "The pancreas",
+      "The bladder"
+    ]
+  },
+  "148": {
+    "q": "What is the normal body temperature for a healthy human (approx.)?",
+    "ans": "37 °C",
+    "wrongs": [
+      "35 °C",
+      "36 °C",
+      "38 °C",
+      "39 °C",
+      "34 °C",
+      "40 °C"
+    ]
+  },
+  "149": {
+    "q": "Which part of the eye determines your eye color?",
+    "ans": "Iris",
+    "wrongs": [
+      "Pupil",
+      "Cornea",
+      "Retina",
+      "Lens",
+      "Optic nerve",
+      "Eyelid"
+    ]
+  },
+  "150": {
+    "q": "Who wrote the fairy tale 'The Ugly Duckling'?",
+    "ans": "Hans Christian Andersen",
+    "wrongs": [
+      "Brothers Grimm",
+      "Astrid Lindgren",
+      "Karen Blixen",
+      "Ole Lund Kirkegaard",
+      "Halfdan Rasmussen",
+      "Roald Dahl"
+    ]
+  },
+  "151": {
+    "q": "What is the name of the strong girl with red pigtails who lives in Villa Villekulla?",
+    "ans": "Pippi Longstocking",
+    "wrongs": [
+      "Emil of Lönneberga",
+      "Ronja the Robber's Daughter",
+      "Mio",
+      "Madicken",
+      "Lotta",
+      "Annika"
+    ]
+  },
+  "152": {
+    "q": "What color do you get if you mix blue and yellow paint?",
+    "ans": "Green",
+    "wrongs": [
+      "Purple",
+      "Orange",
+      "Brown",
+      "Gray",
+      "Pink",
+      "Turquoise"
+    ]
+  },
+  "153": {
+    "q": "Which game uses the pieces king, queen, rook, bishop, knight, and pawn?",
+    "ans": "Chess",
+    "wrongs": [
+      "Checkers",
+      "Ludo",
+      "Backgammon",
+      "Monopoly",
+      "Mancala",
+      "Risk"
+    ]
+  },
+  "154": {
+    "q": "What is the name of the sweet little bear who loves honey in the Hundred Acre Wood?",
+    "ans": "Winnie-the-Pooh",
+    "wrongs": [
+      "Paddington",
+      "Baloo",
+      "Yogi",
+      "Bamse",
+      "Rasmus Klump",
+      "Corduroy"
+    ]
+  },
+  "155": {
+    "q": "Which world-famous sculpture sits on a rock at Langelinie in Copenhagen?",
+    "ans": "The Little Mermaid",
+    "wrongs": [
+      "Holger the Dane",
+      "The Gefion Fountain",
+      "Man at Sea",
+      "Statue of Liberty",
+      "Manneken Pis",
+      "Venus de Milo"
+    ]
+  },
+  "156": {
+    "q": "How many years are in a decade?",
+    "ans": "10 years",
+    "wrongs": [
+      "5 years",
+      "20 years",
+      "50 years",
+      "100 years",
+      "12 years",
+      "25 years"
+    ]
+  },
+  "157": {
+    "q": "What kind of animal is the Danish comic character Rasmus Klump (Barnaby Bear)?",
+    "ans": "A bear",
+    "wrongs": [
+      "A penguin",
+      "A pelican",
+      "A seal",
+      "A turtle",
+      "A dog",
+      "A panda"
+    ]
+  },
+  "158": {
+    "q": "What is the most expensive street in the classic Danish Monopoly game (Matador)?",
+    "ans": "Rådhuspladsen",
+    "wrongs": [
+      "Frederiksberggade",
+      "Bredgade",
+      "Østergade",
+      "Strandvejen",
+      "Vimmelskaftet",
+      "Amagertorv"
+    ]
+  },
+  "159": {
+    "q": "How many dots are there in total on a standard 6-sided die?",
+    "ans": "21",
+    "wrongs": [
+      "18",
+      "20",
+      "24",
+      "15",
+      "22",
+      "36"
+    ]
+  },
+  "975": {
+    "q": "What is the largest city in Vietnam (formerly Saigon)?",
+    "ans": "Ho Chi Minh City",
+    "wrongs": [
+      "Hanoi",
+      "Da Nang",
+      "Cần Thơ",
+      "Huế",
+      "Nha Trang",
+      "Hải Phòng"
+    ]
+  },
+  "976": {
+    "q": "What is the famous river in southern Vietnam that forms a huge delta with floating markets?",
+    "ans": "Mekong River",
+    "wrongs": [
+      "Red River",
+      "Yangtze",
+      "Ganges",
+      "Chao Phraya",
+      "Irrawaddy",
+      "Salween"
+    ]
+  },
+  "977": {
+    "q": "Which famous large holiday island in southern Vietnam is known for white beaches and the world's longest cable car?",
+    "ans": "Phú Quốc",
+    "wrongs": [
+      "Phuket",
+      "Bali",
+      "Côn Đảo",
+      "Cát Bà",
+      "Koh Samui",
+      "Langkawi"
+    ]
+  },
+  "978": {
+    "q": "What is the traditional Vietnamese conical hat called?",
+    "ans": "Nón lá",
+    "wrongs": [
+      "Kimono",
+      "Sombrero",
+      "Fez",
+      "Turban",
+      "Beret",
+      "Kasa"
+    ]
+  },
+  "979": {
+    "q": "What is the currency of Vietnam?",
+    "ans": "Dong (VND)",
+    "wrongs": [
+      "Baht",
+      "Yen",
+      "Yuan",
+      "Won",
+      "Rupiah",
+      "Peso"
+    ]
+  },
+  "980": {
+    "q": "What is the famous sacred volcano and highest mountain in Japan?",
+    "ans": "Mount Fuji",
+    "wrongs": [
+      "Mount Everest",
+      "Mount Kita",
+      "Mount Aso",
+      "Krakatoa",
+      "Kilimanjaro",
+      "Mount Haku"
+    ]
+  },
+  "981": {
+    "q": "What is the Japanese art of folding paper into animals and shapes called?",
+    "ans": "Origami",
+    "wrongs": [
+      "Ikebana",
+      "Bonsai",
+      "Calligraphy",
+      "Sudoku",
+      "Haiku",
+      "Manga"
+    ]
+  },
+  "982": {
+    "q": "What are the small, artfully pruned miniature trees from Japan called?",
+    "ans": "Bonsai",
+    "wrongs": [
+      "Origami",
+      "Ikebana",
+      "Sakura",
+      "Koi",
+      "Bamboo",
+      "Zen"
+    ]
+  },
+  "983": {
+    "q": "What is the famous imperial palace in central Beijing called?",
+    "ans": "The Forbidden City",
+    "wrongs": [
+      "Summer Palace",
+      "Taj Mahal",
+      "Potala Palace",
+      "Angkor Wat",
+      "Temple of Heaven",
+      "Gyeongbokgung"
+    ]
+  },
+  "984": {
+    "q": "Which animal is a symbol of China and often used to represent wildlife conservation?",
+    "ans": "Giant panda",
+    "wrongs": [
+      "Tiger",
+      "Dragon",
+      "Elephant",
+      "Lion",
+      "Crane",
+      "Monkey"
+    ]
+  },
+  "985": {
+    "q": "What is the famous bay in northern Vietnam with thousands of limestone islands called?",
+    "ans": "Hạ Long Bay",
+    "wrongs": [
+      "Phang Nga Bay",
+      "Nha Trang Bay",
+      "Manila Bay",
+      "Tokyo Bay",
+      "Gulf of Thailand",
+      "Mekong Delta"
+    ]
+  },
+  "986": {
+    "q": "What is the currency of Thailand?",
+    "ans": "Baht",
+    "wrongs": [
+      "Dong",
+      "Yen",
+      "Ringgit",
+      "Rupiah",
+      "Won",
+      "Rupee"
+    ]
+  },
+  "987": {
+    "q": "What is the famous Vietnamese sandwich made on a crispy baguette called?",
+    "ans": "Bánh mì",
+    "wrongs": [
+      "Phở",
+      "Bún chả",
+      "Gỏi cuốn",
+      "Pad thai",
+      "Dim sum",
+      "Bao"
+    ]
+  },
+  "988": {
+    "q": "Which famous Indonesian island is known for temples, rice terraces, and surfing?",
+    "ans": "Bali",
+    "wrongs": [
+      "Java",
+      "Sumatra",
+      "Borneo",
+      "Lombok",
+      "Phuket",
+      "Cebu"
+    ]
+  },
+  "989": {
+    "q": "What is the traditional Japanese garment worn on festive occasions?",
+    "ans": "Kimono",
+    "wrongs": [
+      "Áo dài",
+      "Hanbok",
+      "Sari",
+      "Qipao",
+      "Kilt",
+      "Poncho"
+    ]
+  },
+  "990": {
+    "q": "What is the traditional, elegant Vietnamese national garment (long tunic over trousers)?",
+    "ans": "Áo dài",
+    "wrongs": [
+      "Kimono",
+      "Hanbok",
+      "Qipao",
+      "Sari",
+      "Kebaya",
+      "Sarong"
+    ]
+  },
+  "991": {
+    "q": "What is the largest city in South Korea?",
+    "ans": "Seoul",
+    "wrongs": [
+      "Busan",
+      "Incheon",
+      "Daegu",
+      "Tokyo",
+      "Osaka",
+      "Taipei"
+    ]
+  },
+  "992": {
+    "q": "What is the famous New Year celebrated in both China and Vietnam in January/February?",
+    "ans": "Lunar New Year (Tết / Chinese New Year)",
+    "wrongs": [
+      "Songkran",
+      "Diwali",
+      "Eid",
+      "Hanukkah",
+      "Obon",
+      "Holi"
+    ]
+  },
+  "993": {
+    "q": "What are Japanese comic books read all over the world called?",
+    "ans": "Manga",
+    "wrongs": [
+      "Anime",
+      "Origami",
+      "Haiku",
+      "Kawaii",
+      "Sushi",
+      "Sumo"
+    ]
+  },
+  "994": {
+    "q": "What is the famous wealthy city-state at the tip of the Malay Peninsula (known for Marina Bay Sands)?",
+    "ans": "Singapore",
+    "wrongs": [
+      "Hong Kong",
+      "Brunei",
+      "Macau",
+      "Kuala Lumpur",
+      "Bangkok",
+      "Taiwan"
+    ]
+  },
+  "995": {
+    "q": "What is the traditional Japanese martial art where two heavy wrestlers compete in a ring?",
+    "ans": "Sumo wrestling",
+    "wrongs": [
+      "Judo",
+      "Karate",
+      "Taekwondo",
+      "Kung fu",
+      "Kendo",
+      "Aikido"
+    ]
+  },
+  "996": {
+    "q": "What is the famous Thai water festival celebrated as the Thai New Year in April?",
+    "ans": "Songkran",
+    "wrongs": [
+      "Loy Krathong",
+      "Tết",
+      "Diwali",
+      "Holi",
+      "Vesak",
+      "Obon"
+    ]
+  },
+  "997": {
+    "q": "What is the most populous country in the world (since 2023)?",
+    "ans": "India",
+    "wrongs": [
+      "China",
+      "USA",
+      "Indonesia",
+      "Pakistan",
+      "Brazil",
+      "Nigeria"
+    ]
+  },
+  "998": {
+    "q": "What is the famous small pink or white flower celebrated every spring in Japan (Hanami)?",
+    "ans": "Cherry blossom (Sakura)",
+    "wrongs": [
+      "Lotus",
+      "Orchid",
+      "Rose",
+      "Tulip",
+      "Sunflower",
+      "Jasmine"
+    ]
+  }
+}
