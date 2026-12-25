@@ -1346,6 +1346,7 @@
 
   let BUILTIN_QUESTIONS = [];
   let daLoaded = false;
+  let daLoadFailed = false;
   let daLoadPromise = null;
 
   const COUNTRIES = [
@@ -1681,6 +1682,7 @@
   let currentAnswers = {};
   let gameState = null;
   let timerInterval = null;
+  let revealTimer = null;
   let lastTickSec = -1;
   let myChoice = null;
 
@@ -1759,14 +1761,18 @@
   }
 
   function refreshStats() {
-    if (!daLoaded && BUILTIN_QUESTIONS.length === 0) {
+    if (!daLoaded && !daLoadFailed && BUILTIN_QUESTIONS.length === 0) {
       $('heroStats').textContent = 'Indlæser spørgsmål...';
       return;
     }
     const staticCount = BUILTIN_QUESTIONS.length + externalQuestions.length + customQuestions.length;
     const total = staticCount + COUNTRIES.length * 2;
     const cats = Object.keys(getAllCategories()).length;
-    $('heroStats').textContent = t('hero_stats', { total, cats });
+    if (daLoadFailed && BUILTIN_QUESTIONS.length === 0) {
+      $('heroStats').textContent = `Kunne ikke hente q-da.json — bruger ${cats} indbyggede kategorier (generatorer)`;
+    } else {
+      $('heroStats').textContent = t('hero_stats', { total, cats });
+    }
     renderCatChips();
   }
 
@@ -1935,13 +1941,15 @@
   // =========================================================
   function disconnectAll() {
     clearInterval(timerInterval);
+    clearTimeout(revealTimer);
+    revealTimer = null;
     stopMusic();
     fbListeners.forEach(([ref, evt, fn]) => { try { ref.off(evt, fn); } catch {} });
     fbListeners = [];
     if (role === 'host' && mode === 'firebase' && fbDb && roomCode) {
       try { fbDb.ref(`quizlive/rooms/${roomCode}`).remove(); } catch {}
     }
-    if (role === 'player' && mode === 'firebase' && fbDb && roomCode && gameState?.phase === 'lobby') {
+    if (role === 'player' && mode === 'firebase' && fbDb && roomCode && (!gameState || gameState.phase === 'lobby')) {
       try { fbDb.ref(`quizlive/rooms/${roomCode}/players/${myId}`).remove(); } catch {}
     }
     Object.values(peerConns).forEach(c => { try { c.close(); } catch {} });
@@ -1983,7 +1991,14 @@
 
     $('hostCode').textContent = roomCode;
     $('hostModePill').textContent = mode === 'firebase' ? '🔥 Firebase (5G)' : '📡 PeerJS (Wi-Fi)';
-    $('hostErr').style.display = 'none';
+    if (daLoadFailed && BUILTIN_QUESTIONS.length === 0) {
+      $('hostErr').className = 'banner banner-info mt-12';
+      $('hostErr').textContent = 'Bemærk: q-da.json kunne ikke indlæses. Kun generator-kategorierne (Hovedstæder, Verdens Flag, Hovedregning) og evt. egne spørgsmål er tilgængelige.';
+      $('hostErr').style.display = 'block';
+    } else {
+      $('hostErr').className = 'banner banner-err mt-12';
+      $('hostErr').style.display = 'none';
+    }
     $('chkHostPlay').checked = false;
     $('hostPlaySetup').style.display = 'none';
     $('hostName').value = localStorage.getItem(LS.name) || 'Vært';
@@ -2006,8 +2021,9 @@
         updateAnswerCounter();
       });
       fbOn(roomRef.child('answers'), 'value', snap => {
+        if (!gameState || gameState.phase !== 'question') return;
         const all = snap.val() || {};
-        currentAnswers = (gameState && all[gameState.qIndex]) ? all[gameState.qIndex] : {};
+        currentAnswers = all[gameState.qIndex] || {};
         updateAnswerCounter();
       });
     } else {
@@ -2155,6 +2171,8 @@
   }
 
   function sendQuestion(idx) {
+    clearTimeout(revealTimer);
+    revealTimer = null;
     const q = deck[idx];
     const duration = parseInt($('selTime').value, 10) || 20;
     const showOnMobile = $('chkShowMobile').checked;
@@ -2179,7 +2197,10 @@
   }
 
   function revealAnswer() {
+    if (!gameState || gameState.phase !== 'question') return;
     clearInterval(timerInterval);
+    clearTimeout(revealTimer);
+    revealTimer = null;
     const q = deck[gameState.qIndex];
     const durMs = gameState.duration * 1000;
 
@@ -2228,8 +2249,9 @@
     const total = Object.keys(players).length;
     const done = Object.keys(currentAnswers).filter(id => players[id]).length;
     $('ansCountText').textContent = t('ans_count', { done, total });
-    if (total > 0 && done >= total) {
-      setTimeout(() => {
+    if (total > 0 && done >= total && !revealTimer) {
+      revealTimer = setTimeout(() => {
+        revealTimer = null;
         if (role === 'host' && gameState && gameState.phase === 'question') revealAnswer();
       }, 450);
     }
@@ -2550,7 +2572,11 @@
   function sortedPlayers() {
     return Object.entries(players)
       .map(([id, p]) => ({ id, ...p }))
-      .sort((a, b) => (b.score || 0) - (a.score || 0));
+      .sort((a, b) =>
+        (b.score || 0) - (a.score || 0) ||
+        (b.streak || 0) - (a.streak || 0) ||
+        String(a.id).localeCompare(String(b.id))
+      );
   }
 
   function renderLeaderboard() {
@@ -2612,6 +2638,19 @@
 
     $('btnPlayAgain').style.display = role === 'host' ? 'inline-flex' : 'none';
     $('btnPlayAgain').onclick = () => {
+      Object.keys(players).forEach(id => {
+        players[id].score = 0;
+        players[id].streak = 0;
+        players[id].lastPoints = 0;
+        players[id].lastCorrect = null;
+      });
+      if (mode === 'firebase') {
+        fbDb.ref(`quizlive/rooms/${roomCode}/players`).set(players);
+        fbDb.ref(`quizlive/rooms/${roomCode}/answers`).remove();
+      } else {
+        broadcastPeer({ type: 'players', players });
+      }
+      updateHostLobbyPlayers();
       pushState({ phase: 'lobby', hostId: myId });
     };
   }
@@ -2648,17 +2687,25 @@
   function loadDanishQuestions() {
     if (daLoaded) return Promise.resolve();
     if (daLoadPromise) return daLoadPromise;
+    daLoadFailed = false;
     daLoadPromise = fetch('./q-da.json')
       .then(r => r.ok ? r.json() : null)
       .then(data => {
         if (Array.isArray(data)) {
           BUILTIN_QUESTIONS = data.filter(isValidQuestion);
           daLoaded = true;
+          daLoadFailed = false;
           Object.keys(getAllCategories()).forEach(c => selectedCats.add(c));
+          refreshStats();
+        } else {
+          daLoadFailed = true;
           refreshStats();
         }
       })
-      .catch(() => {})
+      .catch(() => {
+        daLoadFailed = true;
+        refreshStats();
+      })
       .finally(() => { daLoadPromise = null; });
     return daLoadPromise;
   }
