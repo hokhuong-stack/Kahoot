@@ -429,6 +429,29 @@
       background: rgba(255,255,255,0.06); border: 1px solid var(--border);
       margin-bottom: 12px; font-weight: 700;
     }
+
+    .lang-select {
+      appearance: none;
+      -webkit-appearance: none;
+      height: 38px;
+      padding: 0 26px 0 10px;
+      border-radius: 12px;
+      background-color: rgba(255,255,255,0.06);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23f5f3ff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+    .lang-select:hover, .lang-select:focus-visible {
+      border-color: var(--accent);
+      background-color: rgba(255,255,255,0.12);
+    }
+    .lang-select option { background: #1c1830; color: #f5f3ff; }
   </style>
 </head>
 <body>
@@ -440,6 +463,11 @@
       <span>QuizLive</span>
     </div>
     <div class="top-actions">
+      <select id="langSelect" class="lang-select" aria-label="Sprog / Language">
+        <option value="da">🇩🇰 DA</option>
+        <option value="en">🇬🇧 EN</option>
+        <option value="vi">🇻🇳 VI</option>
+      </select>
       <button class="icon-btn" id="btnMusic" title="Spændingsmusik til/fra">🎵</button>
       <button class="icon-btn" id="btnSound" title="Lyd til/fra">🔊</button>
       <button class="icon-btn" id="btnEditor" title="Egne spørgsmål / Importér">📝</button>
@@ -535,6 +563,7 @@
           <h3 style="margin:0;">Kategorier</h3>
           <div style="display:flex;gap:6px;flex:0;">
             <button class="btn btn-secondary btn-sm" id="btnCatAll">Alle</button>
+            <button class="btn btn-secondary btn-sm" id="btnCatIntl" title="Vælg kun internationale kategorier">🌍 Intl.</button>
             <button class="btn btn-secondary btn-sm" id="btnCatNone">Ingen</button>
           </div>
         </div>
@@ -744,8 +773,374 @@
     custom: 'quizlive_custom_qs',
     name: 'quizlive_name',
     avatar: 'quizlive_avatar',
-    sound: 'quizlive_sound'
+    sound: 'quizlive_sound',
+    lang: 'quizlive_lang'
   };
+
+  const I18N = {
+    da: {
+      hero_title: 'Klar til quiz?',
+      hero_stats: '{total}+ spørgsmål + uendelig hovedregning • {cats} kategorier',
+      net_label: 'Netværk',
+      mode_fb: 'Firebase (5G)',
+      mode_peer: 'PeerJS (Wi-Fi)',
+      hint_fb_ok: 'Firebase er klar — virker stabilt på tværs af 5G, 4G og Wi-Fi.',
+      hint_fb_missing: 'Firebase mangler konfiguration. Tryk på ⚙️ for at opsætte det.',
+      hint_peer: 'PeerJS er bedst når alle er på samme Wi-Fi eller hotspot.',
+      join_title: 'Deltag i et spil',
+      room_code: 'Rumkode',
+      your_name: 'Dit navn',
+      name_ph: 'Skriv dit navn...',
+      pick_animal: 'Vælg dit dyr',
+      btn_join: 'Deltag i quiz →',
+      btn_joining: 'Forbinder...',
+      or: 'ELLER',
+      btn_create: '👑 Opret nyt rum som vært',
+      btn_copy_link: '🔗 Kopiér link',
+      players: 'Spillere',
+      waiting_players: 'Venter på spillere...',
+      ready_start: '{n} klar til start',
+      host_play: 'Deltag selv i quizzen',
+      host_play_sub: 'Svaret skjules for dig, mens uret tikker',
+      host_name: 'Dit spillernavn',
+      categories: 'Kategorier',
+      cat_all: 'Alle',
+      cat_intl: '🌍 Intl.',
+      cat_none: 'Ingen',
+      q_count: 'Antal spørgsmål',
+      q_unit: 'spørgsmål',
+      q_time: 'Tid pr. spørgsmål',
+      sec_unit: 'sek.',
+      show_mobile: 'Vis spørgsmål på mobiler',
+      show_mobile_sub: 'Slå fra hvis I alle ser på et fælles TV',
+      btn_leave_host: 'Luk rum',
+      btn_start: '🚀 Start quiz',
+      in_room: 'Du er med i rum',
+      waiting_host: '⏳ Venter på at værten starter quizzen...',
+      btn_leave_player: 'Forlad rum',
+      no_players: 'Ingen spillere endnu',
+      look_host: 'Kig på værtens skærm og vælg farve!',
+      colors: ['Rød', 'Blå', 'Gul', 'Grøn'],
+      ans_ok: '✅ Rigtigt! +{pts} point',
+      ans_streak: ' 🔥 {n} i træk!',
+      ans_timeout: '⏰ Tiden løb ud! +0 point',
+      ans_err: '❌ Forkert svar! +0 point',
+      ans_locked: '🔒 Svar registreret — venter på de andre...',
+      ans_count: '{done} / {total} har svaret',
+      correct_was: 'Rigtigt svar: {ans}',
+      btn_show_ans: 'Vis svar nu',
+      btn_leaderboard: 'Se stilling →',
+      btn_podium: '🏆 Se vinderpodie',
+      lb_title: '🏆 Stilling',
+      btn_next_q: 'Næste spørgsmål →',
+      pod_title: '🎉 Vinderpodie!',
+      pod_sub: 'Godt spillet alle sammen',
+      btn_home: 'Forside',
+      btn_again: '🔄 Spil igen',
+      host_tag: '👑 VÆRT',
+      pt: 'pt',
+      music_on: 'Spændingsmusik: TIL (klik for at slå fra)',
+      music_off: 'Spændingsmusik: FRA (klik for at slå til)',
+      music_toast_on: '🎵 Spændingsmusik slået til',
+      music_toast_off: '🎵 Spændingsmusik slået fra',
+      link_copied: 'Link kopieret!',
+      q_cap: 'Hvad er hovedstaden i {country}?',
+      q_flag: 'Hvilket land tilhører dette flag?  {flag}',
+      q_math: 'Hvad er {a} {op} {b}?',
+      confirm_leave: 'Vil du forlade det nuværende rum?',
+      host_closed: 'Værten lukkede rummet',
+      err_code: 'Indtast en gyldig rumkode.',
+      err_name: 'Skriv dit navn først.',
+      err_not_found: 'Kunne ikke finde rum "{code}". Tjek koden og netværk.',
+      err_started: 'Spillet er allerede startet.',
+      err_min_player: 'Mindst én spiller skal være med (eller slå "Deltag selv" til).',
+      err_min_cat: 'Vælg mindst én kategori.',
+      toast_intl: '🌍 Valgte kun internationale kategorier'
+    },
+    en: {
+      hero_title: 'Ready for a quiz?',
+      hero_stats: '{total}+ questions + infinite mental math • {cats} categories',
+      net_label: 'Network',
+      mode_fb: 'Firebase (5G)',
+      mode_peer: 'PeerJS (Wi-Fi)',
+      hint_fb_ok: 'Firebase is ready — works reliably across 5G, 4G and Wi-Fi.',
+      hint_fb_missing: 'Firebase config is missing. Tap ⚙️ to set it up.',
+      hint_peer: 'PeerJS works best when everyone is on the same Wi-Fi or hotspot.',
+      join_title: 'Join a game',
+      room_code: 'Room code',
+      your_name: 'Your name',
+      name_ph: 'Enter your name...',
+      pick_animal: 'Pick your animal',
+      btn_join: 'Join quiz →',
+      btn_joining: 'Connecting...',
+      or: 'OR',
+      btn_create: '👑 Create new room as host',
+      btn_copy_link: '🔗 Copy link',
+      players: 'Players',
+      waiting_players: 'Waiting for players...',
+      ready_start: '{n} ready to start',
+      host_play: 'Join the quiz yourself',
+      host_play_sub: 'Answers stay hidden from you while the timer runs',
+      host_name: 'Your player name',
+      categories: 'Categories',
+      cat_all: 'All',
+      cat_intl: '🌍 Intl.',
+      cat_none: 'None',
+      q_count: 'Number of questions',
+      q_unit: 'questions',
+      q_time: 'Time per question',
+      sec_unit: 'sec.',
+      show_mobile: 'Show questions on phones',
+      show_mobile_sub: 'Turn off if everyone watches a shared TV',
+      btn_leave_host: 'Close room',
+      btn_start: '🚀 Start quiz',
+      in_room: 'You are in room',
+      waiting_host: '⏳ Waiting for the host to start the quiz...',
+      btn_leave_player: 'Leave room',
+      no_players: 'No players yet',
+      look_host: 'Look at the host screen and pick a color!',
+      colors: ['Red', 'Blue', 'Yellow', 'Green'],
+      ans_ok: '✅ Correct! +{pts} points',
+      ans_streak: ' 🔥 {n} in a row!',
+      ans_timeout: '⏰ Time is up! +0 points',
+      ans_err: '❌ Wrong answer! +0 points',
+      ans_locked: '🔒 Answer locked — waiting for others...',
+      ans_count: '{done} / {total} answered',
+      correct_was: 'Correct answer: {ans}',
+      btn_show_ans: 'Show answer now',
+      btn_leaderboard: 'Leaderboard →',
+      btn_podium: '🏆 View podium',
+      lb_title: '🏆 Leaderboard',
+      btn_next_q: 'Next question →',
+      pod_title: '🎉 Podium!',
+      pod_sub: 'Well played everyone',
+      btn_home: 'Home',
+      btn_again: '🔄 Play again',
+      host_tag: '👑 HOST',
+      pt: 'pts',
+      music_on: 'Music: ON (click to mute)',
+      music_off: 'Music: OFF (click to enable)',
+      music_toast_on: '🎵 Tension music turned on',
+      music_toast_off: '🎵 Tension music turned off',
+      link_copied: 'Link copied!',
+      q_cap: 'What is the capital of {country}?',
+      q_flag: 'Which country does this flag belong to?  {flag}',
+      q_math: 'What is {a} {op} {b}?',
+      confirm_leave: 'Do you want to leave the current room?',
+      host_closed: 'The host closed the room',
+      err_code: 'Enter a valid room code.',
+      err_name: 'Enter your name first.',
+      err_not_found: 'Could not find room "{code}". Check the code and network.',
+      err_started: 'The game has already started.',
+      err_min_player: 'At least one player is required (or enable "Join yourself").',
+      err_min_cat: 'Select at least one category.',
+      toast_intl: '🌍 Selected international categories only'
+    },
+    vi: {
+      hero_title: 'Sẵn sàng đố vui?',
+      hero_stats: '{total}+ câu hỏi + tính nhẩm vô hạn • {cats} chủ đề',
+      net_label: 'Mạng',
+      mode_fb: 'Firebase (5G)',
+      mode_peer: 'PeerJS (Wi-Fi)',
+      hint_fb_ok: 'Firebase đã sẵn sàng — chạy ổn định trên 5G, 4G và Wi-Fi.',
+      hint_fb_missing: 'Thiếu cấu hình Firebase. Nhấn ⚙️ để thiết lập.',
+      hint_peer: 'PeerJS tốt nhất khi mọi người dùng chung Wi-Fi hoặc điểm phát sóng.',
+      join_title: 'Tham gia trò chơi',
+      room_code: 'Mã phòng',
+      your_name: 'Tên của bạn',
+      name_ph: 'Nhập tên của bạn...',
+      pick_animal: 'Chọn linh vật',
+      btn_join: 'Vào chơi →',
+      btn_joining: 'Đang kết nối...',
+      or: 'HOẶC',
+      btn_create: '👑 Tạo phòng mới (chủ phòng)',
+      btn_copy_link: '🔗 Sao chép link',
+      players: 'Người chơi',
+      waiting_players: 'Đang chờ người chơi...',
+      ready_start: '{n} người sẵn sàng',
+      host_play: 'Chủ phòng cùng chơi',
+      host_play_sub: 'Đáp án sẽ được ẩn khi đồng hồ đang chạy',
+      host_name: 'Tên người chơi của bạn',
+      categories: 'Chủ đề',
+      cat_all: 'Tất cả',
+      cat_intl: '🌍 Quốc tế',
+      cat_none: 'Bỏ chọn',
+      q_count: 'Số câu hỏi',
+      q_unit: 'câu hỏi',
+      q_time: 'Thời gian mỗi câu',
+      sec_unit: 'giây',
+      show_mobile: 'Hiện câu hỏi trên điện thoại',
+      show_mobile_sub: 'Tắt nếu mọi người cùng xem trên TV chung',
+      btn_leave_host: 'Đóng phòng',
+      btn_start: '🚀 Bắt đầu',
+      in_room: 'Bạn đang ở phòng',
+      waiting_host: '⏳ Đang chờ chủ phòng bắt đầu...',
+      btn_leave_player: 'Rời phòng',
+      no_players: 'Chưa có người chơi',
+      look_host: 'Nhìn màn hình chủ phòng và chọn màu!',
+      colors: ['Đỏ', 'Xanh dương', 'Vàng', 'Xanh lá'],
+      ans_ok: '✅ Chính xác! +{pts} điểm',
+      ans_streak: ' 🔥 {n} câu liên tiếp!',
+      ans_timeout: '⏰ Hết giờ! +0 điểm',
+      ans_err: '❌ Sai rồi! +0 điểm',
+      ans_locked: '🔒 Đã ghi nhận — chờ người khác...',
+      ans_count: '{done} / {total} đã trả lời',
+      correct_was: 'Đáp án đúng: {ans}',
+      btn_show_ans: 'Hiện đáp án ngay',
+      btn_leaderboard: 'Bảng xếp hạng →',
+      btn_podium: '🏆 Xem bục vinh quang',
+      lb_title: '🏆 Bảng xếp hạng',
+      btn_next_q: 'Câu tiếp theo →',
+      pod_title: '🎉 Bục vinh quang!',
+      pod_sub: 'Mọi người chơi rất hay',
+      btn_home: 'Trang chủ',
+      btn_again: '🔄 Chơi lại',
+      host_tag: '👑 CHỦ',
+      pt: 'đ',
+      music_on: 'Nhạc: BẬT (nhấn để tắt)',
+      music_off: 'Nhạc: TẮT (nhấn để bật)',
+      music_toast_on: '🎵 Đã bật nhạc nền',
+      music_toast_off: '🎵 Đã tắt nhạc nền',
+      link_copied: 'Đã sao chép link!',
+      q_cap: 'Thủ đô của {country} là gì?',
+      q_flag: 'Lá cờ này thuộc về quốc gia nào?  {flag}',
+      q_math: '{a} {op} {b} bằng bao nhiêu?',
+      confirm_leave: 'Bạn có muốn rời khỏi phòng hiện tại không?',
+      host_closed: 'Chủ phòng đã đóng phòng',
+      err_code: 'Vui lòng nhập mã phòng hợp lệ.',
+      err_name: 'Vui lòng nhập tên của bạn.',
+      err_not_found: 'Không tìm thấy phòng "{code}". Kiểm tra mã và mạng.',
+      err_started: 'Trò chơi đã bắt đầu rồi.',
+      err_min_player: 'Cần ít nhất 1 người chơi (hoặc bật "Chủ phòng cùng chơi").',
+      err_min_cat: 'Chọn ít nhất một chủ đề.',
+      toast_intl: '🌍 Đã chọn các chủ đề quốc tế'
+    }
+  };
+
+  const CAT_I18N = {
+    en: {
+      'Almen viden': 'General Knowledge',
+      'Film & Musik': 'Movies & Music',
+      'Geografi': 'Geography',
+      'Sport': 'Sports',
+      'Jul & Traditioner': 'Christmas & Traditions',
+      'Mad & Drikke': 'Food & Drink',
+      'Videnskab & Teknologi': 'Science & Tech',
+      'Dyr & Natur': 'Animals & Nature',
+      'Danmark': 'Denmark',
+      'Historie': 'History',
+      'Biler & Transport': 'Cars & Transport',
+      'Gaming & Tech': 'Gaming & Tech',
+      'Rummet': 'Space',
+      'Kroppen & Sundhed': 'Body & Health',
+      'Blandet & Sjov': 'Mixed & Fun',
+      'Litteratur & Eventyr': 'Literature & Fairy Tales',
+      'Sprog & Ordsprog': 'Language & Proverbs',
+      'Opfindelser & Design': 'Inventions & Design',
+      'Mytologi & Religion': 'Mythology & Religion',
+      'Vejr & Klima': 'Weather & Climate',
+      'Dansk TV & Underholdning': 'Danish TV & Entertainment',
+      'Børn & Familie': 'Kids & Family',
+      'Kunst & Arkitektur': 'Art & Architecture',
+      'Asien & Verden': 'Asia & World',
+      'Hovedstæder': 'Capitals',
+      'Verdens Flag': 'World Flags',
+      'Hovedregning': 'Mental Math'
+    },
+    vi: {
+      'Almen viden': 'Kiến thức chung',
+      'Film & Musik': 'Phim & Âm nhạc',
+      'Geografi': 'Địa lý',
+      'Sport': 'Thể thao',
+      'Jul & Traditioner': 'Giáng sinh & Truyền thống',
+      'Mad & Drikke': 'Ẩm thực',
+      'Videnskab & Teknologi': 'Khoa học & Công nghệ',
+      'Dyr & Natur': 'Động vật & Thiên nhiên',
+      'Danmark': 'Đan Mạch',
+      'Historie': 'Lịch sử',
+      'Biler & Transport': 'Xe cộ & Giao thông',
+      'Gaming & Tech': 'Game & Công nghệ',
+      'Rummet': 'Vũ trụ',
+      'Kroppen & Sundhed': 'Cơ thể & Sức khỏe',
+      'Blandet & Sjov': 'Tổng hợp & Vui',
+      'Litteratur & Eventyr': 'Văn học & Cổ tích',
+      'Sprog & Ordsprog': 'Ngôn ngữ & Tục ngữ',
+      'Opfindelser & Design': 'Phát minh & Thiết kế',
+      'Mytologi & Religion': 'Thần thoại & Tôn giáo',
+      'Vejr & Klima': 'Thời tiết & Khí hậu',
+      'Dansk TV & Underholdning': 'TV & Giải trí Đan Mạch',
+      'Børn & Familie': 'Trẻ em & Gia đình',
+      'Kunst & Arkitektur': 'Nghệ thuật & Kiến trúc',
+      'Asien & Verden': 'Châu Á & Thế giới',
+      'Hovedstæder': 'Thủ đô',
+      'Verdens Flag': 'Cờ các nước',
+      'Hovedregning': 'Tính nhẩm'
+    }
+  };
+
+  const DANISH_ONLY_CATS = new Set(['Danmark', 'Dansk TV & Underholdning', 'Sprog & Ordsprog', 'Jul & Traditioner']);
+
+  const COUNTRIES_I18N = {
+    en: [
+      ['Denmark','Copenhagen'],['Sweden','Stockholm'],['Norway','Oslo'],
+      ['Finland','Helsinki'],['Iceland','Reykjavik'],['Germany','Berlin'],
+      ['France','Paris'],['Spain','Madrid'],['Italy','Rome'],
+      ['Portugal','Lisbon'],['Netherlands','Amsterdam'],['Belgium','Brussels'],
+      ['Austria','Vienna'],['Switzerland','Bern'],['Poland','Warsaw'],
+      ['Czechia','Prague'],['Greece','Athens'],['United Kingdom','London'],
+      ['Ireland','Dublin'],['Croatia','Zagreb'],['Hungary','Budapest'],
+      ['Turkey','Ankara'],['Ukraine','Kyiv'],['USA','Washington, D.C.'],
+      ['Canada','Ottawa'],['Mexico','Mexico City'],['Brazil','Brasília'],
+      ['Argentina','Buenos Aires'],['Chile','Santiago'],['Peru','Lima'],
+      ['Japan','Tokyo'],['South Korea','Seoul'],['China','Beijing'],
+      ['Vietnam','Hanoi'],['Thailand','Bangkok'],['India','New Delhi'],
+      ['Australia','Canberra'],['New Zealand','Wellington'],['Egypt','Cairo'],
+      ['South Africa','Pretoria'],['Morocco','Rabat'],['Kenya','Nairobi']
+    ],
+    vi: [
+      ['Đan Mạch','Copenhagen'],['Thụy Điển','Stockholm'],['Na Uy','Oslo'],
+      ['Phần Lan','Helsinki'],['Iceland','Reykjavik'],['Đức','Berlin'],
+      ['Pháp','Paris'],['Tây Ban Nha','Madrid'],['Ý','Rome'],
+      ['Bồ Đào Nha','Lisbon'],['Hà Lan','Amsterdam'],['Bỉ','Brussels'],
+      ['Áo','Viên'],['Thụy Sĩ','Bern'],['Ba Lan','Warsaw'],
+      ['Séc','Praha'],['Hy Lạp','Athens'],['Anh','Luân Đôn'],
+      ['Ireland','Dublin'],['Croatia','Zagreb'],['Hungary','Budapest'],
+      ['Thổ Nhĩ Kỳ','Ankara'],['Ukraina','Kyiv'],['Mỹ','Washington, D.C.'],
+      ['Canada','Ottawa'],['Mexico','Thành phố Mexico'],['Brazil','Brasília'],
+      ['Argentina','Buenos Aires'],['Chile','Santiago'],['Peru','Lima'],
+      ['Nhật Bản','Tokyo'],['Hàn Quốc','Seoul'],['Trung Quốc','Bắc Kinh'],
+      ['Việt Nam','Hà Nội'],['Thái Lan','Bangkok'],['Ấn Độ','New Delhi'],
+      ['Úc','Canberra'],['New Zealand','Wellington'],['Ai Cập','Cairo'],
+      ['Nam Phi','Pretoria'],['Ma-rốc','Rabat'],['Kenya','Nairobi']
+    ]
+  };
+
+  let lang = 'da';
+  let qTranslations = { en: {}, vi: {} };
+
+  function t(key, vars = {}) {
+    const dict = I18N[lang] || I18N.da;
+    let s = dict[key] !== undefined ? dict[key] : (I18N.da[key] !== undefined ? I18N.da[key] : key);
+    if (typeof s === 'string') {
+      for (const [k, v] of Object.entries(vars)) s = s.replace(`{${k}}`, v);
+    }
+    return s;
+  }
+
+  function catLabel(daCat) {
+    if (lang === 'da') return daCat;
+    return (CAT_I18N[lang] && CAT_I18N[lang][daCat]) || daCat;
+  }
+
+  function getCountryName(ci, l) {
+    if (l !== 'da' && COUNTRIES_I18N[l] && COUNTRIES_I18N[l][ci]) return COUNTRIES_I18N[l][ci][0];
+    return COUNTRIES[ci][0];
+  }
+  function getCapitalName(ci, l) {
+    if (l !== 'da' && COUNTRIES_I18N[l] && COUNTRIES_I18N[l][ci]) return COUNTRIES_I18N[l][ci][1];
+    return COUNTRIES[ci][1];
+  }
+
 
   // =========================================================
   // 999 HÅNDLAVEDE DANSKE SPØRGSMÅL (24 KATEGORIER) MED VARIERENDE FORKERTE SVAR
@@ -1787,15 +2182,38 @@
   }
 
   function prepareQuestion(raw) {
-    // Format med dynamisk pulje af forkerte svar: { category, q, ans, wrongs: [...] }
+    // 1. Auto-genererede spørgsmål med flersprogs-metadata
+    if (raw.gen) {
+      const g = raw.gen;
+      if (g.type === 'cap' || g.type === 'flag') {
+        const slots = shuffle([g.ci, ...g.wrongs]);
+        const opts = slots.map(ci => g.type === 'cap' ? getCapitalName(ci, 'da') : getCountryName(ci, 'da'));
+        const q = g.type === 'cap'
+          ? `Hvad er hovedstaden i ${getCountryName(g.ci, 'da')}?`
+          : `Hvilket land tilhører dette flag?  ${COUNTRIES[g.ci][2]}`;
+        return { category: raw.category, q, options: opts, a: slots.indexOf(g.ci), gen: { ...g, slots } };
+      }
+      if (g.type === 'math') {
+        return { category: raw.category, q: raw.q, options: raw.options, a: raw.a, gen: g };
+      }
+    }
+    // 2. Format med dynamisk pulje af forkerte svar: { category, q, ans, wrongs: [...] }
     if (raw.ans !== undefined && Array.isArray(raw.wrongs) && raw.wrongs.length >= 3) {
       const correct = String(raw.ans);
-      const uniqueWrongs = [...new Set(raw.wrongs.map(String))].filter(w => w !== correct);
-      const pickedWrongs = shuffle(uniqueWrongs).slice(0, 3);
-      const opts = shuffle([correct, ...pickedWrongs]);
-      return { category: raw.category, q: String(raw.q), options: opts, a: opts.indexOf(correct) };
+      const validWrongIdxs = [];
+      const seenW = new Set([correct]);
+      raw.wrongs.forEach((w, idx) => {
+        const ws = String(w);
+        if (!seenW.has(ws)) { seenW.add(ws); validWrongIdxs.push(idx); }
+      });
+      const pickedIdxs = shuffle(validWrongIdxs).slice(0, 3);
+      const slots = shuffle([-1, ...pickedIdxs]); // -1 = ans, >=0 = indeks i wrongs
+      const opts = slots.map(si => si === -1 ? correct : String(raw.wrongs[si]));
+      const out = { category: raw.category, q: String(raw.q), options: opts, a: slots.indexOf(-1) };
+      if (raw._bi !== undefined) { out.bi = raw._bi; out.slots = slots; }
+      return out;
     }
-    // Standardformat: { category, q, options, a } — bland altid rækkefølgen (og evt. extraWrongs)
+    // 3. Standardformat: { category, q, options, a }
     const optsRaw = raw.options.map(String);
     const correctIdx = Math.max(0, Math.min(optsRaw.length - 1, Number(raw.a) || 0));
     const correct = optsRaw[correctIdx];
@@ -1808,39 +2226,70 @@
     return { category: raw.category, q: String(raw.q), options: opts, a: opts.indexOf(correct) };
   }
 
+  function resolveQuestion(qObj) {
+    if (!qObj) return { category: '', q: '', options: [] };
+    const cat = catLabel(qObj.category);
+    // Generatorer: altid oversat til aktivt sprog i synkroniseret rækkefølge
+    if (qObj.gen) {
+      const g = qObj.gen;
+      if ((g.type === 'cap' || g.type === 'flag') && Array.isArray(g.slots)) {
+        const opts = g.slots.map(ci => g.type === 'cap' ? getCapitalName(ci, lang) : getCountryName(ci, lang));
+        const q = g.type === 'cap'
+          ? t('q_cap', { country: getCountryName(g.ci, lang) })
+          : t('q_flag', { flag: COUNTRIES[g.ci][2] });
+        return { category: cat, q, options: opts };
+      }
+      if (g.type === 'math') {
+        return { category: cat, q: t('q_math', { a: g.a, op: g.op, b: g.b }), options: qObj.options };
+      }
+    }
+    // Indbyggede spørgsmål: slå op i qTranslations[lang] hvis tilgængelig
+    if (lang !== 'da' && qObj.bi !== undefined && Array.isArray(qObj.slots)) {
+      const tr = qTranslations[lang] && qTranslations[lang][String(qObj.bi)];
+      if (tr && tr.q && tr.ans !== undefined && Array.isArray(tr.wrongs)) {
+        const opts = qObj.slots.map((si, pos) => {
+          if (si === -1) return String(tr.ans);
+          return tr.wrongs[si] !== undefined ? String(tr.wrongs[si]) : qObj.options[pos];
+        });
+        return { category: cat, q: String(tr.q), options: opts };
+      }
+    }
+    return { category: cat, q: qObj.q, options: qObj.options };
+  }
+
   function genCapitals(n = 20) {
-    return shuffle(COUNTRIES).slice(0, n).map(([country, cap]) => {
-      const wrong = shuffle(COUNTRIES.filter(c => c[1] !== cap)).slice(0, 3).map(c => c[1]);
-      const opts = shuffle([cap, ...wrong]);
-      return { category: "Hovedstæder", q: `Hvad er hovedstaden i ${country}?`, options: opts, a: opts.indexOf(cap) };
+    const idxs = shuffle(COUNTRIES.map((_, i) => i)).slice(0, n);
+    return idxs.map(ci => {
+      const wrongs = shuffle(COUNTRIES.map((_, i) => i).filter(i => i !== ci)).slice(0, 3);
+      return { category: "Hovedstæder", gen: { type: 'cap', ci, wrongs } };
     });
   }
 
   function genFlags(n = 20) {
-    return shuffle(COUNTRIES).slice(0, n).map(([country, , flag]) => {
-      const wrong = shuffle(COUNTRIES.filter(c => c[0] !== country)).slice(0, 3).map(c => c[0]);
-      const opts = shuffle([country, ...wrong]);
-      return { category: "Verdens Flag", q: `Hvilket land tilhører dette flag?  ${flag}`, options: opts, a: opts.indexOf(country) };
+    const idxs = shuffle(COUNTRIES.map((_, i) => i)).slice(0, n);
+    return idxs.map(ci => {
+      const wrongs = shuffle(COUNTRIES.map((_, i) => i).filter(i => i !== ci)).slice(0, 3);
+      return { category: "Verdens Flag", gen: { type: 'flag', ci, wrongs } };
     });
   }
 
   function genMath(n = 20) {
     const out = [];
     for (let i = 0; i < n; i++) {
-      const t = Math.floor(Math.random() * 3);
-      let q, ans;
-      if (t === 0) {
-        const a = 12 + Math.floor(Math.random() * 85);
-        const b = 12 + Math.floor(Math.random() * 85);
-        q = `Hvad er ${a} + ${b}?`; ans = a + b;
-      } else if (t === 1) {
-        const a = 35 + Math.floor(Math.random() * 90);
-        const b = 10 + Math.floor(Math.random() * (a - 15));
-        q = `Hvad er ${a} − ${b}?`; ans = a - b;
+      const kind = Math.floor(Math.random() * 3);
+      let a, b, op, ans;
+      if (kind === 0) {
+        a = 12 + Math.floor(Math.random() * 85);
+        b = 12 + Math.floor(Math.random() * 85);
+        op = '+'; ans = a + b;
+      } else if (kind === 1) {
+        a = 35 + Math.floor(Math.random() * 90);
+        b = 10 + Math.floor(Math.random() * (a - 15));
+        op = '−'; ans = a - b;
       } else {
-        const a = 3 + Math.floor(Math.random() * 12);
-        const b = 3 + Math.floor(Math.random() * 12);
-        q = `Hvad er ${a} × ${b}?`; ans = a * b;
+        a = 3 + Math.floor(Math.random() * 12);
+        b = 3 + Math.floor(Math.random() * 12);
+        op = '×'; ans = a * b;
       }
       const wrongs = new Set();
       while (wrongs.size < 3) {
@@ -1849,7 +2298,13 @@
         if (w !== ans && w > 0) wrongs.add(w);
       }
       const opts = shuffle([String(ans), ...[...wrongs].map(String)]);
-      out.push({ category: "Hovedregning", q, options: opts, a: opts.indexOf(String(ans)) });
+      out.push({
+        category: "Hovedregning",
+        q: `Hvad er ${a} ${op} ${b}?`,
+        options: opts,
+        a: opts.indexOf(String(ans)),
+        gen: { type: 'math', a, b, op }
+      });
     }
     return out;
   }
@@ -1934,7 +2389,7 @@
     if (!b) return;
     const active = soundOn && musicEnabled;
     b.style.opacity = active ? '1' : '0.4';
-    b.title = active ? 'Spændingsmusik: TIL (klik for at slå fra)' : 'Spændingsmusik: FRA (klik for at slå til)';
+    b.title = active ? t('music_on') : t('music_off');
   }
 
   // Drivende quiz-bas & arpeggio i d-mol (hæves en halvtone ved panik <= 5 sek.)
@@ -2120,7 +2575,7 @@
     const staticCount = BUILTIN_QUESTIONS.length + externalQuestions.length + customQuestions.length;
     const total = staticCount + COUNTRIES.length * 2;
     const cats = Object.keys(getAllCategories()).length;
-    $('heroStats').textContent = `${total}+ spørgsmål + uendelig hovedregning • ${cats} kategorier`;
+    $('heroStats').textContent = t('hero_stats', { total, cats });
     renderCatChips();
   }
 
@@ -2154,7 +2609,7 @@
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'chip' + (selectedCats.has(name) ? ' active' : '');
-      b.textContent = `${name} (${counts[name]})`;
+      b.textContent = `${catLabel(name)} (${counts[name]})`;
       b.onclick = () => {
         if (selectedCats.has(name)) selectedCats.delete(name);
         else selectedCats.add(name);
@@ -2169,7 +2624,7 @@
     const list = Object.entries(players);
     box.innerHTML = '';
     if (list.length === 0) {
-      box.innerHTML = '<div class="muted" style="grid-column:1/-1;text-align:center;padding:8px;">Ingen spillere endnu</div>';
+      box.innerHTML = `<div class="muted" style="grid-column:1/-1;text-align:center;padding:8px;">${t('no_players')}</div>`;
       return;
     }
     list.forEach(([id, p]) => {
@@ -2188,11 +2643,9 @@
       b.classList.toggle('active', b.dataset.mode === mode);
     });
     if (mode === 'firebase') {
-      $('modeHint').textContent = ok
-        ? 'Firebase er klar — virker stabilt på tværs af 5G, 4G og Wi-Fi.'
-        : 'Firebase mangler konfiguration. Tryk på ⚙️ for at opsætte det.';
+      $('modeHint').textContent = ok ? t('hint_fb_ok') : t('hint_fb_missing');
     } else {
-      $('modeHint').textContent = 'PeerJS er bedst når alle er på samme Wi-Fi eller hotspot.';
+      $('modeHint').textContent = t('hint_peer');
     }
   }
 
@@ -2351,7 +2804,7 @@
   function updateHostLobbyPlayers() {
     const cnt = Object.keys(players).length;
     $('playerCount').textContent = cnt;
-    $('lobbyStatus').textContent = cnt === 0 ? 'Venter på spillere...' : `${cnt} klar til start`;
+    $('lobbyStatus').textContent = cnt === 0 ? t('waiting_players') : t('ready_start', { n: cnt });
     renderPlayerGrid('hostPlayerList');
   }
 
@@ -2369,17 +2822,18 @@
     $('hostErr').style.display = 'none';
     const cnt = Object.keys(players).length;
     if (cnt === 0) {
-      $('hostErr').textContent = 'Mindst én spiller skal være med (eller slå "Deltag selv" til).';
+      $('hostErr').textContent = t('err_min_player');
       $('hostErr').style.display = 'block';
       return;
     }
     if (selectedCats.size === 0) {
-      $('hostErr').textContent = 'Vælg mindst én kategori.';
+      $('hostErr').textContent = t('err_min_cat');
       $('hostErr').style.display = 'block';
       return;
     }
 
-    let pool = [...BUILTIN_QUESTIONS, ...externalQuestions, ...customQuestions].filter(q => selectedCats.has(q.category));
+    const taggedBuiltin = BUILTIN_QUESTIONS.map((q, _bi) => ({ ...q, _bi }));
+    let pool = [...taggedBuiltin, ...externalQuestions, ...customQuestions].filter(q => selectedCats.has(q.category));
     if (selectedCats.has('Hovedstæder')) pool = pool.concat(genCapitals(25));
     if (selectedCats.has('Verdens Flag')) pool = pool.concat(genFlags(25));
     if (selectedCats.has('Hovedregning')) pool = pool.concat(genMath(25));
@@ -2421,7 +2875,13 @@
       showOnMobile,
       duration,
       startTime: Date.now(),
-      question: { category: q.category, q: q.q, options: q.options }
+      question: {
+        category: q.category,
+        q: q.q,
+        options: q.options,
+        ...(q.bi !== undefined ? { bi: q.bi, slots: q.slots } : {}),
+        ...(q.gen ? { gen: q.gen } : {})
+      }
     });
   }
 
@@ -2474,7 +2934,7 @@
     if (role !== 'host' || !gameState || gameState.phase !== 'question') return;
     const total = Object.keys(players).length;
     const done = Object.keys(currentAnswers).filter(id => players[id]).length;
-    $('ansCountText').textContent = `${done} / ${total} har svaret`;
+    $('ansCountText').textContent = t('ans_count', { done, total });
     if (total > 0 && done >= total) {
       setTimeout(() => {
         if (role === 'host' && gameState && gameState.phase === 'question') revealAnswer();
@@ -2489,8 +2949,8 @@
     $('joinErr').style.display = 'none';
     const code = $('joinCode').value.trim().toUpperCase();
     const name = $('joinName').value.trim().slice(0, 18);
-    if (code.length < 4) { showJoinErr('Indtast en gyldig rumkode.'); return; }
-    if (!name) { showJoinErr('Skriv dit navn først.'); return; }
+    if (code.length < 4) { showJoinErr(t('err_code')); return; }
+    if (!name) { showJoinErr(t('err_name')); return; }
 
     localStorage.setItem(LS.name, name);
     localStorage.setItem(LS.avatar, selectedAvatar);
@@ -2506,7 +2966,7 @@
     updateMusicBtn();
     roomCode = code;
     $('btnJoin').disabled = true;
-    $('btnJoin').textContent = 'Forbinder...';
+    $('btnJoin').textContent = t('btn_joining');
 
     if (mode === 'firebase') {
       const roomRef = fbDb.ref(`quizlive/rooms/${roomCode}`);
@@ -2514,11 +2974,11 @@
         const snap = await roomRef.child('state').once('value');
         const st = snap.val();
         if (!st) {
-          showJoinErr(`Kunne ikke finde rum "${roomCode}". Tjek koden og netværk.`);
+          showJoinErr(t('err_not_found', { code: roomCode }));
           resetJoinBtn(); disconnectAll(); return;
         }
         if (st.phase !== 'lobby') {
-          showJoinErr('Spillet er allerede startet.');
+          showJoinErr(t('err_started'));
           resetJoinBtn(); disconnectAll(); return;
         }
         const me = { name, avatar: selectedAvatar, isHost: false, score: 0, streak: 0, lastPoints: 0, lastCorrect: null };
@@ -2533,7 +2993,7 @@
         fbOn(roomRef.child('state'), 'value', s => {
           const newSt = s.val();
           if (!newSt) {
-            toast('Værten lukkede rummet');
+            toast(t('host_closed'));
             disconnectAll(); showView('viewHome');
             return;
           }
@@ -2604,7 +3064,7 @@
   }
 
   function showJoinErr(m) { $('joinErr').textContent = m; $('joinErr').style.display = 'block'; }
-  function resetJoinBtn() { $('btnJoin').disabled = false; $('btnJoin').textContent = 'Deltag i quiz →'; }
+  function resetJoinBtn() { $('btnJoin').disabled = false; $('btnJoin').textContent = t('btn_join'); }
 
   function submitAnswer(idx) {
     if (myChoice !== null || !gameState || gameState.phase !== 'question') return;
@@ -2635,7 +3095,7 @@
       $('gamePlayerBar').style.display = 'flex';
       $('gpAvatar').textContent = me.avatar;
       $('gpName').textContent = me.name;
-      $('gpScore').textContent = `${me.score || 0} pt`;
+      $('gpScore').textContent = `${me.score || 0} ${t('pt')}`;
     } else {
       $('gamePlayerBar').style.display = 'none';
     }
@@ -2711,10 +3171,11 @@
     const isParticipant = role === 'player' || isPlayingHost;
     const showText = role === 'host' || st.showOnMobile;
 
+    const rq = resolveQuestion(st.question);
     updatePlayerBar();
     $('qCounter').textContent = `${st.qIndex + 1} / ${st.totalQ}`;
-    $('qCategory').textContent = st.question.category;
-    $('qText').textContent = showText ? st.question.q : 'Kig på værtens skærm og vælg farve!';
+    $('qCategory').textContent = rq.category;
+    $('qText').textContent = showText ? rq.q : t('look_host');
 
     const banner = $('gameBanner');
     banner.style.display = 'none';
@@ -2722,28 +3183,28 @@
       const me = players[myId];
       if (me && me.lastCorrect) {
         banner.className = 'banner banner-ok';
-        banner.textContent = `✅ Rigtigt! +${me.lastPoints} point` + (me.streak >= 2 ? ` 🔥 ${me.streak} i træk!` : '');
+        banner.textContent = t('ans_ok', { pts: me.lastPoints }) + (me.streak >= 2 ? t('ans_streak', { n: me.streak }) : '');
         banner.style.display = 'block';
         sfxOk();
       } else {
         banner.className = 'banner banner-err';
-        banner.textContent = myChoice === null ? '⏰ Tiden løb ud! +0 point' : '❌ Forkert svar! +0 point';
+        banner.textContent = myChoice === null ? t('ans_timeout') : t('ans_err');
         banner.style.display = 'block';
         sfxErr();
       }
     } else if (!isReveal && isParticipant && myChoice !== null) {
       banner.className = 'banner banner-info';
-      banner.textContent = '🔒 Svar registreret — venter på de andre...';
+      banner.textContent = t('ans_locked');
       banner.style.display = 'block';
     }
 
     const grid = $('ansGrid');
     grid.innerHTML = '';
-    st.question.options.forEach((opt, i) => {
+    rq.options.forEach((opt, i) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = `ans-btn ans-${i}`;
-      const label = showText ? opt : ['Rød','Blå','Gul','Grøn'][i];
+      const label = showText ? opt : t('colors')[i];
       b.innerHTML = `<span class="ans-shape">${SHAPES[i]}</span><span class="ans-txt"></span>`;
       b.querySelector('.ans-txt').textContent = label;
 
@@ -2764,12 +3225,12 @@
     if (role === 'host') {
       $('hostControls').style.display = 'block';
       if (isReveal) {
-        $('ansCountText').textContent = `Rigtigt svar: ${st.question.options[st.correctIndex]}`;
-        $('btnHostNext').textContent = (st.qIndex + 1 >= st.totalQ) ? '🏆 Se vinderpodie' : 'Se stilling →';
+        $('ansCountText').textContent = t('correct_was', { ans: rq.options[st.correctIndex] });
+        $('btnHostNext').textContent = (st.qIndex + 1 >= st.totalQ) ? t('btn_podium') : t('btn_leaderboard');
         $('btnHostNext').onclick = nextAfterReveal;
       } else {
         updateAnswerCounter();
-        $('btnHostNext').textContent = 'Vis svar nu';
+        $('btnHostNext').textContent = t('btn_show_ans');
         $('btnHostNext').onclick = revealAnswer;
       }
     } else {
@@ -2874,6 +3335,88 @@
   // =========================================================
   // INIT & EVENTS
   // =========================================================
+
+  function loadTranslationFile(l) {
+    if (l === 'da' || (qTranslations[l] && Object.keys(qTranslations[l]).length > 0)) return;
+    fetch(`./q-${l}.json`)
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (data && typeof data === 'object') {
+          qTranslations[l] = data;
+          if (gameState && (gameState.phase === 'question' || gameState.phase === 'reveal')) renderQuestionScreen();
+        }
+      }).catch(() => {});
+  }
+
+  function applyTranslations() {
+    document.documentElement.lang = lang;
+    const sel = $('langSelect');
+    if (sel) sel.value = lang;
+
+    const h1 = document.querySelector('#viewHome .hero h1');
+    if (h1) h1.textContent = t('hero_title');
+    const netLbl = document.querySelector('#viewHome .card .label');
+    if (netLbl) netLbl.textContent = t('net_label');
+    const jh2 = document.querySelectorAll('#viewHome .card h2')[0];
+    if (jh2) jh2.textContent = t('join_title');
+    const setLbl = (f, txt) => { const e = document.querySelector(`label[for="${f}"]`); if (e) e.textContent = txt; };
+    setLbl('joinCode', t('room_code'));
+    setLbl('joinName', t('your_name'));
+    $('joinName').placeholder = t('name_ph');
+    const avLbl = $('joinAvatars')?.previousElementSibling;
+    if (avLbl) avLbl.textContent = t('pick_animal');
+    if (!$('btnJoin').disabled) $('btnJoin').textContent = t('btn_join');
+    const div = document.querySelector('#viewHome .divider');
+    if (div) div.textContent = t('or');
+    $('btnCreate').textContent = t('btn_create');
+
+    $('btnCopyLink').textContent = t('btn_copy_link');
+    $('btnCatAll').textContent = t('cat_all');
+    $('btnCatIntl').textContent = t('cat_intl');
+    $('btnCatNone').textContent = t('cat_none');
+    setLbl('hostName', t('host_name'));
+    setLbl('selCount', t('q_count'));
+    setLbl('selTime', t('q_time'));
+    $('btnLeaveHost').textContent = t('btn_leave_host');
+    $('btnStartGame').textContent = t('btn_start');
+    $('btnLeavePlayer').textContent = t('btn_leave_player');
+    $('btnLbNext').textContent = t('btn_next_q');
+    $('btnPodiumHome').textContent = t('btn_home');
+    $('btnPlayAgain').textContent = t('btn_again');
+
+    const lbH2 = document.querySelector('#viewLeaderboard h2');
+    if (lbH2) lbH2.textContent = t('lb_title');
+    const podH1 = document.querySelector('#viewPodium h1');
+    if (podH1) podH1.textContent = t('pod_title');
+    const podP = document.querySelector('#viewPodium p');
+    if (podP) podP.textContent = t('pod_sub');
+    const waitBan = document.querySelector('#viewPlayerLobby .banner-info');
+    if (waitBan) waitBan.textContent = t('waiting_host');
+
+    const toggles = document.querySelectorAll('#viewHostLobby .toggle-row');
+    if (toggles[0]) {
+      const ds = toggles[0].querySelectorAll('div > div');
+      if (ds[0]) ds[0].textContent = t('host_play');
+      if (ds[1]) ds[1].textContent = t('host_play_sub');
+    }
+    if (toggles[1]) {
+      const ds = toggles[1].querySelectorAll('div > div');
+      if (ds[0]) ds[0].textContent = t('show_mobile');
+      if (ds[1]) ds[1].textContent = t('show_mobile_sub');
+    }
+
+    Array.from($('selCount').options).forEach(o => { o.textContent = `${o.value} ${t('q_unit')}`; });
+    Array.from($('selTime').options).forEach(o => { o.textContent = `${o.value} ${t('sec_unit')}`; });
+
+    updateModeUI();
+    updateMusicBtn();
+    refreshStats();
+    if (role === 'host') updateHostLobbyPlayers();
+    if (gameState && (gameState.phase === 'question' || gameState.phase === 'reveal')) renderQuestionScreen();
+    if (gameState && gameState.phase === 'leaderboard') renderLeaderboard();
+    if (gameState && gameState.phase === 'podium') renderPodium();
+  }
+
   function init() {
     loadCustom();
     initFirebase();
@@ -2890,8 +3433,22 @@
     if (pMode === 'peer' || pMode === 'firebase') mode = pMode;
     else mode = hasFbConfig() ? 'firebase' : 'peer';
     if (pCode) $('joinCode').value = pCode.toUpperCase();
+    try {
+      const savedLang = localStorage.getItem(LS.lang);
+      if (savedLang && I18N[savedLang]) lang = savedLang;
+    } catch {}
+    const pLang = params.get('lang');
+    if (pLang && I18N[pLang]) lang = pLang;
+    loadTranslationFile(lang);
 
-    updateModeUI();
+    $('langSelect').onchange = (e) => {
+      lang = e.target.value;
+      try { localStorage.setItem(LS.lang, lang); } catch {}
+      loadTranslationFile(lang);
+      applyTranslations();
+    };
+
+    applyTranslations();
     refreshStats();
     renderEditorList();
 
@@ -2907,7 +3464,7 @@
 
     // Topbar
     $('btnHome').onclick = () => {
-      if (role && !confirm('Vil du forlade det nuværende rum?')) return;
+      if (role && !confirm(t('confirm_leave'))) return;
       disconnectAll(); showView('viewHome');
     };
     $('btnSound').onclick = () => {
@@ -2932,11 +3489,11 @@
           $('btnSound').textContent = '🔊';
           updateMusicBtn();
         }
-        toast('🎵 Spændingsmusik slået til');
+        toast(t('music_toast_on'));
         if (gameState && gameState.phase === 'question') startMusic();
       } else {
         stopMusic();
-        toast('🎵 Spændingsmusik slået fra');
+        toast(t('music_toast_off'));
       }
     };
     $('btnSettings').onclick = () => {
@@ -2971,7 +3528,7 @@
     // Host lobby
     $('btnCopyLink').onclick = () => {
       const url = `${location.origin}${location.pathname}?code=${roomCode}&mode=${mode}`;
-      navigator.clipboard?.writeText(url).then(() => toast('Link kopieret!')).catch(() => toast(url));
+      navigator.clipboard?.writeText(url).then(() => toast(t('link_copied'))).catch(() => toast(url));
     };
     $('chkHostPlay').onchange = () => {
       $('hostPlaySetup').style.display = $('chkHostPlay').checked ? 'block' : 'none';
@@ -2979,6 +3536,12 @@
     };
     $('hostName').oninput = syncHostPlayer;
     $('btnCatAll').onclick = () => { Object.keys(getAllCategories()).forEach(c => selectedCats.add(c)); renderCatChips(); };
+    $('btnCatIntl').onclick = () => {
+      selectedCats.clear();
+      Object.keys(getAllCategories()).forEach(c => { if (!DANISH_ONLY_CATS.has(c)) selectedCats.add(c); });
+      renderCatChips();
+      toast(t('toast_intl'));
+    };
     $('btnCatNone').onclick = () => { selectedCats.clear(); renderCatChips(); };
     $('btnStartGame').onclick = startGame;
     $('btnLeaveHost').onclick = () => { disconnectAll(); showView('viewHome'); };
