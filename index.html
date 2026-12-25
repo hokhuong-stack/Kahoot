@@ -604,6 +604,17 @@
           </label>
         </div>
 
+        <div class="toggle-row mt-12">
+          <div>
+            <div style="font-weight:700;">Kun oversatte spørgsmål (DA/EN/VI)</div>
+            <div class="muted" style="font-size:0.82rem;">Sikrer at ingen får uoversatte danske spørgsmål</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="chkOnlyTranslated" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
         <div id="hostErr" class="banner banner-err mt-12" style="display:none;margin-bottom:0;"></div>
         <div class="row mt-16">
           <button class="btn btn-danger" id="btnLeaveHost" style="flex:0 0 auto;">Luk rum</button>
@@ -855,7 +866,10 @@
       err_started: 'Spillet er allerede startet.',
       err_min_player: 'Mindst én spiller skal være med (eller slå "Deltag selv" til).',
       err_min_cat: 'Vælg mindst én kategori.',
-      toast_intl: '🌍 Valgte kun internationale kategorier'
+      toast_intl: '🌍 Valgte kun internationale kategorier',
+      only_tr: 'Kun oversatte spørgsmål (DA/EN/VI)',
+      only_tr_sub: 'Sikrer at ingen får uoversatte danske spørgsmål',
+      err_no_tr: 'Ingen oversatte spørgsmål fundet i de valgte kategorier. Tjek at q-en.json og q-vi.json ligger i samme mappe.'
     },
     en: {
       hero_title: 'Ready for a quiz?',
@@ -934,7 +948,10 @@
       err_started: 'The game has already started.',
       err_min_player: 'At least one player is required (or enable "Join yourself").',
       err_min_cat: 'Select at least one category.',
-      toast_intl: '🌍 Selected international categories only'
+      toast_intl: '🌍 Selected international categories only',
+      only_tr: 'Translated questions only (DA/EN/VI)',
+      only_tr_sub: 'Ensures nobody gets untranslated Danish questions',
+      err_no_tr: 'No translated questions found in the selected categories. Make sure q-en.json and q-vi.json are uploaded.'
     },
     vi: {
       hero_title: 'Sẵn sàng đố vui?',
@@ -1013,7 +1030,10 @@
       err_started: 'Trò chơi đã bắt đầu rồi.',
       err_min_player: 'Cần ít nhất 1 người chơi (hoặc bật "Chủ phòng cùng chơi").',
       err_min_cat: 'Chọn ít nhất một chủ đề.',
-      toast_intl: '🌍 Đã chọn các chủ đề quốc tế'
+      toast_intl: '🌍 Đã chọn các chủ đề quốc tế',
+      only_tr: 'Chỉ câu hỏi đã dịch (DA/EN/VI)',
+      only_tr_sub: 'Đảm bảo không ai gặp câu hỏi tiếng Đan Mạch chưa dịch',
+      err_no_tr: 'Không tìm thấy câu hỏi đã dịch trong các chủ đề đã chọn. Kiểm tra q-en.json và q-vi.json.'
     }
   };
 
@@ -2818,7 +2838,7 @@
     renderState();
   }
 
-  function startGame() {
+  async function startGame() {
     $('hostErr').style.display = 'none';
     const cnt = Object.keys(players).length;
     if (cnt === 0) {
@@ -2832,8 +2852,20 @@
       return;
     }
 
+    const onlyTr = $('chkOnlyTranslated') && $('chkOnlyTranslated').checked;
+    if (onlyTr) {
+      await Promise.all([loadTranslationFile('en'), loadTranslationFile('vi')]);
+    }
     const taggedBuiltin = BUILTIN_QUESTIONS.map((q, _bi) => ({ ...q, _bi }));
-    let pool = [...taggedBuiltin, ...externalQuestions, ...customQuestions].filter(q => selectedCats.has(q.category));
+    let pool = [...taggedBuiltin, ...externalQuestions, ...customQuestions].filter(q => {
+      if (!selectedCats.has(q.category)) return false;
+      if (onlyTr) {
+        if (q._bi === undefined) return false;
+        const k = String(q._bi);
+        return !!(qTranslations.en && qTranslations.en[k] && qTranslations.vi && qTranslations.vi[k]);
+      }
+      return true;
+    });
     if (selectedCats.has('Hovedstæder')) pool = pool.concat(genCapitals(25));
     if (selectedCats.has('Verdens Flag')) pool = pool.concat(genFlags(25));
     if (selectedCats.has('Hovedregning')) pool = pool.concat(genMath(25));
@@ -2841,7 +2873,7 @@
     const want = parseInt($('selCount').value, 10) || 10;
     deck = shuffle(pool).slice(0, want).map(prepareQuestion);
     if (deck.length === 0) {
-      $('hostErr').textContent = 'Ingen spørgsmål i de valgte kategorier.';
+      $('hostErr').textContent = onlyTr ? t('err_no_tr') : 'Ingen spørgsmål i de valgte kategorier.';
       $('hostErr').style.display = 'block';
       return;
     }
@@ -3337,8 +3369,8 @@
   // =========================================================
 
   function loadTranslationFile(l) {
-    if (l === 'da' || (qTranslations[l] && Object.keys(qTranslations[l]).length > 0)) return;
-    fetch(`./q-${l}.json`)
+    if (l === 'da' || (qTranslations[l] && Object.keys(qTranslations[l]).length > 0)) return Promise.resolve();
+    return fetch(`./q-${l}.json`)
       .then(r => r.ok ? r.json() : null)
       .then(data => {
         if (data && typeof data === 'object') {
@@ -3403,6 +3435,11 @@
       const ds = toggles[1].querySelectorAll('div > div');
       if (ds[0]) ds[0].textContent = t('show_mobile');
       if (ds[1]) ds[1].textContent = t('show_mobile_sub');
+    }
+    if (toggles[2]) {
+      const ds = toggles[2].querySelectorAll('div > div');
+      if (ds[0]) ds[0].textContent = t('only_tr');
+      if (ds[1]) ds[1].textContent = t('only_tr_sub');
     }
 
     Array.from($('selCount').options).forEach(o => { o.textContent = `${o.value} ${t('q_unit')}`; });
@@ -3543,6 +3580,12 @@
       toast(t('toast_intl'));
     };
     $('btnCatNone').onclick = () => { selectedCats.clear(); renderCatChips(); };
+    $('chkOnlyTranslated').onchange = () => {
+      if ($('chkOnlyTranslated').checked) {
+        loadTranslationFile('en');
+        loadTranslationFile('vi');
+      }
+    };
     $('btnStartGame').onclick = startGame;
     $('btnLeaveHost').onclick = () => { disconnectAll(); showView('viewHome'); };
     $('btnLeavePlayer').onclick = () => { disconnectAll(); showView('viewHome'); };

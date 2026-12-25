@@ -1655,6 +1655,1422 @@
       "36"
     ]
   },
+  "160": {
+    "q": "Tuyến lớn nhất trong cơ thể người gọi là gì?",
+    "ans": "Gan",
+    "wrongs": [
+      "Tuyến tụy",
+      "Tuyến giáp",
+      "Lá lách",
+      "Thận",
+      "Tuyến thượng thận",
+      "Tuyến nước bọt"
+    ]
+  },
+  "161": {
+    "q": "Một hình lục giác cổ điển có bao nhiêu cạnh?",
+    "ans": "6",
+    "wrongs": [
+      "5",
+      "7",
+      "8",
+      "9",
+      "4",
+      "10"
+    ]
+  },
+  "162": {
+    "q": "Khi trộn màu đỏ và màu xanh dương sẽ ra màu gì?",
+    "ans": "Tím",
+    "wrongs": [
+      "Xanh lá",
+      "Cam",
+      "Nâu",
+      "Xanh ngọc",
+      "Hồng",
+      "Xám"
+    ]
+  },
+  "163": {
+    "q": "Một năm thường (không phải năm nhuận) có bao nhiêu ngày?",
+    "ans": "365",
+    "wrongs": [
+      "364",
+      "366",
+      "360",
+      "356",
+      "362",
+      "368"
+    ]
+  },
+  "164": {
+    "q": "Đơn vị tiền tệ của Vương quốc Anh là gì?",
+    "ans": "Bảng Anh",
+    "wrongs": [
+      "Euro",
+      "Đô la",
+      "Franc",
+      "Krone",
+      "Peso",
+      "Shilling"
+    ]
+  },
+  "165": {
+    "q": "Chữ số La Mã nào biểu thị cho số 50?",
+    "ans": "L",
+    "wrongs": [
+      "V",
+      "X",
+      "C",
+      "D",
+      "M",
+      "XL"
+    ]
+  },
+  "166": {
+    "q": "Bảng chữ cái tiếng Đan Mạch có bao nhiêu chữ cái?",
+    "ans": "29",
+    "wrongs": [
+      "26",
+      "27",
+      "28",
+      "30",
+      "31",
+      "32"
+    ]
+  },
+  "167": {
+    "q": "Khoa học nghiên cứu về các ngôi sao và hành tinh gọi là gì?",
+    "ans": "Thiên văn học",
+    "wrongs": [
+      "Chiêm tinh học",
+      "Địa chất học",
+      "Sinh học",
+      "Khí tượng học",
+      "Khảo cổ học",
+      "Vật lý học"
+    ]
+  },
+  "168": {
+    "q": "Một giờ có bao nhiêu giây?",
+    "ans": "3.600",
+    "wrongs": [
+      "1.800",
+      "2.400",
+      "3.000",
+      "4.200",
+      "6.000",
+      "1.200"
+    ]
+  },
+  "169": {
+    "q": "Thủy tinh chủ yếu được làm từ nguyên liệu gì?",
+    "ans": "Cát (thạch anh)",
+    "wrongs": [
+      "Đất sét",
+      "Vôi",
+      "Nhựa",
+      "Muối",
+      "Bột gỗ",
+      "Phấn"
+    ]
+  },
+  "170": {
+    "q": "Chú người tuyết trong phim 'Nữ hoàng băng giá' (Frozen) của Disney tên là gì?",
+    "ans": "Olaf",
+    "wrongs": [
+      "Sven",
+      "Kristoff",
+      "Hans",
+      "Pabbie",
+      "Marshmallow",
+      "Elsa"
+    ]
+  },
+  "171": {
+    "q": "Kèn saxophone thuộc nhóm nhạc cụ nào?",
+    "ans": "Bộ hơi gỗ",
+    "wrongs": [
+      "Bộ hơi đồng",
+      "Bộ dây kéo",
+      "Bộ gõ",
+      "Bộ phím",
+      "Bộ dây gảy",
+      "Nhạc cụ điện tử"
+    ]
+  },
+  "172": {
+    "q": "Ai là người hát bản hit đình đám 'Thriller' năm 1982?",
+    "ans": "Michael Jackson",
+    "wrongs": [
+      "Prince",
+      "Madonna",
+      "Elton John",
+      "Stevie Wonder",
+      "George Michael",
+      "David Bowie"
+    ]
+  },
+  "173": {
+    "q": "Nhân vật chính trong 'Vua sư tử' (The Lion King) tên là gì?",
+    "ans": "Simba",
+    "wrongs": [
+      "Mufasa",
+      "Scar",
+      "Timon",
+      "Pumbaa",
+      "Rafiki",
+      "Zazu"
+    ]
+  },
+  "174": {
+    "q": "Bộ phim 'Chiến tranh giữa các vì sao' (Star Wars) đầu tiên ra mắt năm nào?",
+    "ans": "1977",
+    "wrongs": [
+      "1975",
+      "1979",
+      "1980",
+      "1973",
+      "1982",
+      "1983"
+    ]
+  },
+  "175": {
+    "q": "Ai là đạo diễn của 'Avatar' và 'Titanic'?",
+    "ans": "James Cameron",
+    "wrongs": [
+      "Steven Spielberg",
+      "Christopher Nolan",
+      "Peter Jackson",
+      "Ridley Scott",
+      "Martin Scorsese",
+      "Denis Villeneuve"
+    ]
+  },
+  "176": {
+    "q": "Bộ phim Đan Mạch nào giành giải Oscar cho Phim quốc tế xuất sắc nhất năm 2021?",
+    "ans": "Druk (Another Round)",
+    "wrongs": [
+      "The Hunt (Jagten)",
+      "Babettes gæstebud",
+      "Pelle Erobreren",
+      "Hævnen",
+      "Flugt",
+      "Festen"
+    ]
+  },
+  "177": {
+    "q": "Gã chằn tinh màu xanh sống trong đầm lầy của hãng DreamWorks tên là gì?",
+    "ans": "Shrek",
+    "wrongs": [
+      "Fiona",
+      "Lừa (Donkey)",
+      "Grinch",
+      "Hulk",
+      "Mike Wazowski",
+      "Sulley"
+    ]
+  },
+  "178": {
+    "q": "Ban nhạc nào gồm John Lennon, Paul McCartney, George Harrison và Ringo Starr?",
+    "ans": "The Beatles",
+    "wrongs": [
+      "The Rolling Stones",
+      "The Who",
+      "Pink Floyd",
+      "Queen",
+      "The Kinks",
+      "Oasis"
+    ]
+  },
+  "179": {
+    "q": "Bộ phim kinh dị về cá mập năm 1975 do Steven Spielberg đạo diễn tên là gì?",
+    "ans": "Hàm cá mập (Jaws)",
+    "wrongs": [
+      "Deep Blue Sea",
+      "The Meg",
+      "Cá mập tấn công",
+      "Poseidon",
+      "Alien",
+      "Psycho"
+    ]
+  },
+  "180": {
+    "q": "Dãy núi trên cạn dài nhất thế giới tên là gì?",
+    "ans": "Dãy Andes",
+    "wrongs": [
+      "Himalaya",
+      "Dãy Alps",
+      "Dãy Rocky",
+      "Dãy Ural",
+      "Dãy Pyrenees",
+      "Dãy Caucasus"
+    ]
+  },
+  "181": {
+    "q": "Con sông nào chảy qua thủ đô Paris?",
+    "ans": "Sông Seine",
+    "wrongs": [
+      "Sông Thames",
+      "Sông Rhine",
+      "Sông Loire",
+      "Sông Rhône",
+      "Sông Danube",
+      "Sông Garonne"
+    ]
+  },
+  "182": {
+    "q": "Sa mạc lớn nhất châu Á tên là gì?",
+    "ans": "Sa mạc Gobi",
+    "wrongs": [
+      "Sahara",
+      "Kalahari",
+      "Atacama",
+      "Mojave",
+      "Sa mạc Thar",
+      "Taklamakan"
+    ]
+  },
+  "183": {
+    "q": "Biển nào nằm giữa châu Âu và châu Phi?",
+    "ans": "Biển Địa Trung Hải",
+    "wrongs": [
+      "Biển Đỏ",
+      "Biển Đen",
+      "Biển Baltic",
+      "Biển Bắc",
+      "Biển Adriatic",
+      "Biển Caspi"
+    ]
+  },
+  "184": {
+    "q": "Thành phố Rio de Janeiro nằm ở quốc gia nào?",
+    "ans": "Brazil",
+    "wrongs": [
+      "Argentina",
+      "Bồ Đào Nha",
+      "Colombia",
+      "Chile",
+      "Mexico",
+      "Uruguay"
+    ]
+  },
+  "185": {
+    "q": "Hồ lớn nhất thế giới tính theo diện tích là gì?",
+    "ans": "Biển Caspi",
+    "wrongs": [
+      "Hồ Thượng (Superior)",
+      "Hồ Victoria",
+      "Hồ Baikal",
+      "Biển Aral",
+      "Hồ Michigan",
+      "Hồ Tanganyika"
+    ]
+  },
+  "186": {
+    "q": "Tiểu bang nào của Mỹ được mệnh danh là 'Bang Nắng Ấm' (The Sunshine State)?",
+    "ans": "Florida",
+    "wrongs": [
+      "California",
+      "Texas",
+      "Hawaii",
+      "Arizona",
+      "Nevada",
+      "Georgia"
+    ]
+  },
+  "187": {
+    "q": "Quốc gia nào giáp cả Tây Ban Nha và Đại Tây Dương ở phía tây?",
+    "ans": "Bồ Đào Nha",
+    "wrongs": [
+      "Pháp",
+      "Andorra",
+      "Ý",
+      "Ma-rốc",
+      "Bỉ",
+      "Ireland"
+    ]
+  },
+  "188": {
+    "q": "Hồ sâu nhất thế giới là hồ nào?",
+    "ans": "Hồ Baikal",
+    "wrongs": [
+      "Hồ Victoria",
+      "Hồ Tanganyika",
+      "Hồ Thượng",
+      "Hồ Loch Ness",
+      "Hồ Geneva",
+      "Biển Chết"
+    ]
+  },
+  "189": {
+    "q": "Kênh đào nào nối Biển Địa Trung Hải với Biển Đỏ?",
+    "ans": "Kênh đào Suez",
+    "wrongs": [
+      "Kênh đào Panama",
+      "Kênh đào Kiel",
+      "Kênh đào Corinth",
+      "Kênh đào Erie",
+      "Kênh đào Göta",
+      "Eo biển Anh"
+    ]
+  },
+  "190": {
+    "q": "Trong cầu lông, thông thường cần đạt bao nhiêu điểm để thắng một ván?",
+    "ans": "21",
+    "wrongs": [
+      "15",
+      "18",
+      "25",
+      "11",
+      "30",
+      "20"
+    ]
+  },
+  "191": {
+    "q": "Tay vợt cầu lông Đan Mạch nào giành HCV Olympic đơn nam cả năm 2021 và 2024?",
+    "ans": "Viktor Axelsen",
+    "wrongs": [
+      "Anders Antonsen",
+      "Peter Gade",
+      "Poul-Erik Høyer",
+      "Jan Ø. Jørgensen",
+      "Rasmus Gemke",
+      "Kenneth Jonassen"
+    ]
+  },
+  "192": {
+    "q": "Cần thắng bao nhiêu set để thắng một trận đơn nam tại giải Grand Slam quần vợt?",
+    "ans": "3",
+    "wrongs": [
+      "2",
+      "4",
+      "5",
+      "1",
+      "6",
+      "7"
+    ]
+  },
+  "193": {
+    "q": "Quốc gia nào phát minh ra môn khúc côn cầu trên băng hiện đại?",
+    "ans": "Canada",
+    "wrongs": [
+      "Mỹ",
+      "Thụy Điển",
+      "Nga",
+      "Phần Lan",
+      "Na Uy",
+      "Séc"
+    ]
+  },
+  "194": {
+    "q": "Khi một cầu thủ bóng đá ghi ba bàn trong cùng một trận đấu thì gọi là gì?",
+    "ans": "Hattrick",
+    "wrongs": [
+      "Triple",
+      "Grand slam",
+      "Birdie",
+      "Eagle",
+      "Double",
+      "Strike"
+    ]
+  },
+  "195": {
+    "q": "Trong môn golf, đánh bóng vào lỗ chỉ bằng một gậy duy nhất gọi là gì?",
+    "ans": "Hole-in-one",
+    "wrongs": [
+      "Birdie",
+      "Eagle",
+      "Albatross",
+      "Bogey",
+      "Par",
+      "Condor"
+    ]
+  },
+  "196": {
+    "q": "Áo của người dẫn đầu giải đua xe đạp Tour de France có màu gì?",
+    "ans": "Vàng",
+    "wrongs": [
+      "Xanh lá",
+      "Đỏ",
+      "Hồng",
+      "Trắng",
+      "Xanh dương",
+      "Cam"
+    ]
+  },
+  "197": {
+    "q": "Môn thể thao nào sử dụng 'puck' (đĩa cao su)?",
+    "ans": "Khúc côn cầu trên băng",
+    "wrongs": [
+      "Curling",
+      "Lacrosse",
+      "Floorball",
+      "Bandy",
+      "Bóng ném",
+      "Bóng bầu dục"
+    ]
+  },
+  "198": {
+    "q": "Bể bơi tiêu chuẩn Olympic dài bao nhiêu mét?",
+    "ans": "50 mét",
+    "wrongs": [
+      "25 mét",
+      "40 mét",
+      "75 mét",
+      "100 mét",
+      "33 mét",
+      "60 mét"
+    ]
+  },
+  "199": {
+    "q": "Đội tuyển nam Đan Mạch đã vô địch thế giới nhiều lần liên tiếp ở môn thể thao nào?",
+    "ans": "Bóng ném",
+    "wrongs": [
+      "Bóng đá",
+      "Khúc côn cầu trên băng",
+      "Bóng chuyền",
+      "Bóng rổ",
+      "Cầu lông",
+      "Bóng bầu dục"
+    ]
+  },
+  "210": {
+    "q": "Pizza Margherita có nguồn gốc từ quốc gia nào?",
+    "ans": "Ý",
+    "wrongs": [
+      "Mỹ",
+      "Pháp",
+      "Tây Ban Nha",
+      "Hy Lạp",
+      "Thổ Nhĩ Kỳ",
+      "Bồ Đào Nha"
+    ]
+  },
+  "211": {
+    "q": "Nguyên liệu chính trong xốt pesto đỏ cổ điển là gì?",
+    "ans": "Cà chua phơi khô",
+    "wrongs": [
+      "Húng quế",
+      "Củ dền",
+      "Ớt",
+      "Dâu tây",
+      "Ớt chuông đỏ",
+      "Cà rốt"
+    ]
+  },
+  "212": {
+    "q": "Sữa để làm phô mai mozzarella di bufala chính gốc lấy từ con vật nào?",
+    "ans": "Trâu nước",
+    "wrongs": [
+      "Bò",
+      "Dê",
+      "Cừu",
+      "Lạc đà",
+      "Bò Tây Tạng",
+      "Bò rừng"
+    ]
+  },
+  "213": {
+    "q": "Món tráng miệng nổi tiếng của Pháp có lớp đường caramel giòn trên mặt gọi là gì?",
+    "ans": "Crème brûlée",
+    "wrongs": [
+      "Tiramisu",
+      "Panna cotta",
+      "Profiteroles",
+      "Mousse sô cô la",
+      "Éclair",
+      "Tarte Tatin"
+    ]
+  },
+  "214": {
+    "q": "Loại ngũ cốc nào được dùng chủ yếu để ủ bia truyền thống?",
+    "ans": "Lúa mạch",
+    "wrongs": [
+      "Yến mạch",
+      "Lúa mạch đen",
+      "Hạt kê",
+      "Ngô",
+      "Gạo",
+      "Lúa mì spelt"
+    ]
+  },
+  "215": {
+    "q": "Loại mù tạt xanh cay nồng thường ăn kèm với sushi gọi là gì?",
+    "ans": "Wasabi",
+    "wrongs": [
+      "Gừng",
+      "Nước tương",
+      "Miso",
+      "Tahini",
+      "Guacamole",
+      "Sriracha"
+    ]
+  },
+  "216": {
+    "q": "Món cơm truyền thống 'paella' có nguồn gốc từ quốc gia nào?",
+    "ans": "Tây Ban Nha",
+    "wrongs": [
+      "Ý",
+      "Bồ Đào Nha",
+      "Mexico",
+      "Hy Lạp",
+      "Pháp",
+      "Ma-rốc"
+    ]
+  },
+  "217": {
+    "q": "Nho khô được làm từ gì?",
+    "ans": "Quả nho sấy khô",
+    "wrongs": [
+      "Mận sấy khô",
+      "Việt quất sấy khô",
+      "Nam việt quất sấy khô",
+      "Anh đào sấy khô",
+      "Sung sấy khô",
+      "Lý chua sấy khô"
+    ]
+  },
+  "218": {
+    "q": "'Granny Smith' là giống nổi tiếng của loại trái cây nào?",
+    "ans": "Táo",
+    "wrongs": [
+      "Lê",
+      "Mận",
+      "Cam",
+      "Nho",
+      "Đào",
+      "Kiwi"
+    ]
+  },
+  "219": {
+    "q": "Món ăn quốc gia của Đan Mạch được bình chọn năm 2014 là gì?",
+    "ans": "Thịt ba chỉ chiên giòn xốt mùi tây",
+    "wrongs": [
+      "Thịt viên với khoai tây",
+      "Thịt heo quay bắp cải đỏ",
+      "Smørrebrød",
+      "Tarteletter",
+      "Bò băm hành tây",
+      "Khoai tây nghiền thịt xông khói"
+    ]
+  },
+  "220": {
+    "q": "Nhiệt độ sôi của nước ở áp suất khí quyển bình thường là bao nhiêu?",
+    "ans": "100 °C",
+    "wrongs": [
+      "90 °C",
+      "95 °C",
+      "105 °C",
+      "110 °C",
+      "80 °C",
+      "120 °C"
+    ]
+  },
+  "221": {
+    "q": "Ký hiệu hóa học của sắt là gì?",
+    "ans": "Fe",
+    "wrongs": [
+      "Ir",
+      "Je",
+      "In",
+      "Fr",
+      "Fn",
+      "Zn"
+    ]
+  },
+  "222": {
+    "q": "Lực nào giữ các hành tinh quay theo quỹ đạo quanh Mặt Trời?",
+    "ans": "Trọng lực (lực hấp dẫn)",
+    "wrongs": [
+      "Từ trường",
+      "Lực ma sát",
+      "Lực ly tâm",
+      "Lực hạt nhân",
+      "Áp suất không khí",
+      "Điện năng"
+    ]
+  },
+  "223": {
+    "q": "Đơn vị vôn (volt) dùng để đo đại lượng nào?",
+    "ans": "Hiệu điện thế (điện áp)",
+    "wrongs": [
+      "Cường độ dòng điện",
+      "Điện trở",
+      "Công suất",
+      "Năng lượng",
+      "Tần số",
+      "Điện dung"
+    ]
+  },
+  "224": {
+    "q": "Công thức hóa học của khí cacbonic (carbon dioxide) là gì?",
+    "ans": "CO2",
+    "wrongs": [
+      "H2O",
+      "O2",
+      "CH4",
+      "N2",
+      "NaCl",
+      "CO"
+    ]
+  },
+  "225": {
+    "q": "Kim loại nào ở thể lỏng tại nhiệt độ phòng bình thường?",
+    "ans": "Thủy ngân",
+    "wrongs": [
+      "Chì",
+      "Thiếc",
+      "Nhôm",
+      "Kẽm",
+      "Đồng",
+      "Bạc"
+    ]
+  },
+  "226": {
+    "q": "Ai là người xây dựng thuyết tương đối (E = mc²)?",
+    "ans": "Albert Einstein",
+    "wrongs": [
+      "Isaac Newton",
+      "Nikola Tesla",
+      "Marie Curie",
+      "Stephen Hawking",
+      "Galileo Galilei",
+      "Niels Bohr"
+    ]
+  },
+  "227": {
+    "q": "Quá trình thực vật chuyển hóa ánh sáng mặt trời, nước và CO2 thành oxy và đường gọi là gì?",
+    "ans": "Quang hợp",
+    "wrongs": [
+      "Hô hấp",
+      "Thẩm thấu",
+      "Lên men",
+      "Bay hơi",
+      "Chưng cất",
+      "Đốt cháy"
+    ]
+  },
+  "228": {
+    "q": "Từ viết tắt 'DNA' (ADN) có nghĩa là gì?",
+    "ans": "Axit deoxyribonucleic",
+    "wrongs": [
+      "Hoạt động hạt nhân động",
+      "Kiến trúc mạng kỹ thuật số",
+      "Nguyên tử nitơ kép",
+      "Phân tích thần kinh sâu",
+      "Di-Natri Axetat",
+      "Trục thần kinh trực tiếp"
+    ]
+  },
+  "229": {
+    "q": "Âm thanh truyền trong không khí (ở 20 °C) với tốc độ khoảng bao nhiêu?",
+    "ans": "343 m/s",
+    "wrongs": [
+      "120 m/s",
+      "500 m/s",
+      "1.000 m/s",
+      "100 m/s",
+      "750 m/s",
+      "300.000 m/s"
+    ]
+  },
+  "230": {
+    "q": "Một con nhện thông thường có bao nhiêu chân?",
+    "ans": "8",
+    "wrongs": [
+      "6",
+      "10",
+      "12",
+      "4",
+      "14",
+      "16"
+    ]
+  },
+  "231": {
+    "q": "Từ tiếng Anh nào chỉ con cáo cái?",
+    "ans": "Vixen",
+    "wrongs": [
+      "Sow",
+      "Cow",
+      "Mare",
+      "Hen",
+      "Goose",
+      "Gilt"
+    ]
+  },
+  "232": {
+    "q": "Loài vật nào được mệnh danh là 'vua của khu rừng' ở vùng Scandinavia?",
+    "ans": "Nai sừng tấm (Elg)",
+    "wrongs": [
+      "Chó sói",
+      "Gấu",
+      "Hươu đỏ",
+      "Cáo",
+      "Linh miêu",
+      "Lợn rừng"
+    ]
+  },
+  "233": {
+    "q": "Loài chim nào không biết bay nhưng bơi cực giỏi ở Nam Cực?",
+    "ans": "Chim cánh cụt",
+    "wrongs": [
+      "Hải âu lớn",
+      "Mòng biển",
+      "Bồ nông",
+      "Chim hải âu cổ rụt",
+      "Chim cốc",
+      "Thiên nga"
+    ]
+  },
+  "234": {
+    "q": "Gấu trúc lớn ăn gì là chủ yếu?",
+    "ans": "Tre (trúc)",
+    "wrongs": [
+      "Lá bạch đàn",
+      "Quả mọng và hạt",
+      "Cá",
+      "Côn trùng",
+      "Cỏ",
+      "Rễ cây"
+    ]
+  },
+  "235": {
+    "q": "Một con bò có bao nhiêu ngăn dạ dày?",
+    "ans": "4",
+    "wrongs": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "6",
+      "8"
+    ]
+  },
+  "236": {
+    "q": "Loài côn trùng nào tạo ra mật ong?",
+    "ans": "Ong mật",
+    "wrongs": [
+      "Ong bắp cày",
+      "Kiến",
+      "Bọ cánh cứng",
+      "Bướm",
+      "Chuồn chuồn",
+      "Châu chấu"
+    ]
+  },
+  "237": {
+    "q": "Ngựa con được gọi là gì?",
+    "ans": "Ngựa non (Føl)",
+    "wrongs": [
+      "Bê",
+      "Cừu non",
+      "Dê non",
+      "Cún con",
+      "Mèo con",
+      "Lợn con"
+    ]
+  },
+  "238": {
+    "q": "Loài động vật trên cạn nào có chiếc cổ dài nhất?",
+    "ans": "Hươu cao cổ",
+    "wrongs": [
+      "Đà điểu",
+      "Lạc đà",
+      "Voi",
+      "Lạc đà không bướu",
+      "Linh dương",
+      "Ngựa vằn"
+    ]
+  },
+  "239": {
+    "q": "Làn da của gấu Bắc Cực bên dưới lớp lông trắng có màu gì?",
+    "ans": "Đen",
+    "wrongs": [
+      "Hồng",
+      "Trắng",
+      "Xám",
+      "Nâu",
+      "Xanh nhạt",
+      "Màu be"
+    ]
+  },
+  "250": {
+    "q": "Nước Mỹ tuyên bố độc lập vào năm nào?",
+    "ans": "1776",
+    "wrongs": [
+      "1774",
+      "1780",
+      "1789",
+      "1812",
+      "1765",
+      "1792"
+    ]
+  },
+  "251": {
+    "q": "Ai là vị nữ hoàng cuối cùng của vương quốc Ptolemaic ở Ai Cập?",
+    "ans": "Cleopatra",
+    "wrongs": [
+      "Nefertiti",
+      "Hatshepsut",
+      "Tutankhamun",
+      "Ramesses II",
+      "Julius Caesar",
+      "Boudicca"
+    ]
+  },
+  "252": {
+    "q": "Chiến tranh thế giới thứ nhất bắt đầu vào năm nào?",
+    "ans": "1914",
+    "wrongs": [
+      "1912",
+      "1916",
+      "1918",
+      "1909",
+      "1911",
+      "1915"
+    ]
+  },
+  "253": {
+    "q": "Bảo tàng tàu Viking nổi tiếng ở Đan Mạch trưng bày 5 con tàu Skuldelev tên là gì?",
+    "ans": "Bảo tàng Tàu Viking ở Roskilde",
+    "wrongs": [
+      "Bảo tàng Moesgaard",
+      "Bảo tàng Quốc gia",
+      "Trung tâm Viking Ribe",
+      "Cảng Viking Bork",
+      "Lindholm Høje",
+      "Trelleborg"
+    ]
+  },
+  "254": {
+    "q": "Ai đã phát hiện ra thuốc kháng sinh penicillin vào năm 1928?",
+    "ans": "Alexander Fleming",
+    "wrongs": [
+      "Louis Pasteur",
+      "Marie Curie",
+      "Robert Koch",
+      "Edward Jenner",
+      "Charles Darwin",
+      "Gregor Mendel"
+    ]
+  },
+  "255": {
+    "q": "Nhà thám hiểm nổi tiếng nào đã đặt chân đến châu Mỹ năm 1492?",
+    "ans": "Christopher Columbus",
+    "wrongs": [
+      "Vasco da Gama",
+      "Ferdinand Magellan",
+      "Marco Polo",
+      "James Cook",
+      "Amerigo Vespucci",
+      "Leif Erikson"
+    ]
+  },
+  "256": {
+    "q": "Đan Mạch bị Đức chiếm đóng trong Thế chiến II vào năm nào?",
+    "ans": "1940",
+    "wrongs": [
+      "1939",
+      "1941",
+      "1942",
+      "1943",
+      "1944",
+      "1938"
+    ]
+  },
+  "257": {
+    "q": "Vị tướng La Mã nào bị ám sát tại Viện Nguyên lão năm 44 TCN?",
+    "ans": "Julius Caesar",
+    "wrongs": [
+      "Augustus",
+      "Nero",
+      "Caligula",
+      "Mark Antony",
+      "Brutus",
+      "Constantine"
+    ]
+  },
+  "258": {
+    "q": "Bức tường nổi tiếng chia cắt Đông và Tây Đức nằm ở thành phố nào?",
+    "ans": "Berlin",
+    "wrongs": [
+      "Munich",
+      "Hamburg",
+      "Frankfurt",
+      "Viên",
+      "Praha",
+      "Cologne"
+    ]
+  },
+  "259": {
+    "q": "Vị vua Đan Mạch nào đã đưa Cơ đốc giáo vào Đan Mạch theo bia đá Jelling?",
+    "ans": "Harald Blåtand (Bluetooth)",
+    "wrongs": [
+      "Gorm Già",
+      "Svend Tveskæg",
+      "Knud Đại đế",
+      "Valdemar Sejr",
+      "Christian 4.",
+      "Frederik 2."
+    ]
+  },
+  "260": {
+    "q": "Hãng xe Toyota có nguồn gốc từ quốc gia nào?",
+    "ans": "Nhật Bản",
+    "wrongs": [
+      "Hàn Quốc",
+      "Trung Quốc",
+      "Mỹ",
+      "Đức",
+      "Thái Lan",
+      "Đài Loan"
+    ]
+  },
+  "261": {
+    "q": "Tàu cao tốc nổi tiếng của Nhật Bản tên là gì?",
+    "ans": "Shinkansen",
+    "wrongs": [
+      "TGV",
+      "ICE",
+      "Eurostar",
+      "Maglev-X",
+      "X2000",
+      "Orient Express"
+    ]
+  },
+  "262": {
+    "q": "Đèn hậu của ô tô sáng màu gì khi bạn đạp phanh?",
+    "ans": "Đỏ",
+    "wrongs": [
+      "Trắng",
+      "Vàng",
+      "Cam",
+      "Xanh dương",
+      "Xanh lá",
+      "Tím"
+    ]
+  },
+  "263": {
+    "q": "Từ viết tắt 'EV' trong ngành ô tô có nghĩa là gì?",
+    "ans": "Xe điện (Electric Vehicle)",
+    "wrongs": [
+      "Engine Velocity",
+      "Eco Vision",
+      "Extra Voltage",
+      "Euro Van",
+      "Exhaust Valve",
+      "Energy Vehicle"
+    ]
+  },
+  "264": {
+    "q": "Con vật nào xuất hiện trên logo của Lamborghini?",
+    "ans": "Một con bò tót",
+    "wrongs": [
+      "Một con ngựa",
+      "Một con sư tử",
+      "Một con đại bàng",
+      "Một con rắn",
+      "Một con báo đen",
+      "Một con cừu đực"
+    ]
+  },
+  "265": {
+    "q": "Một chiếc ô tô con tiêu chuẩn có bao nhiêu bánh tiếp xúc với mặt đường khi chạy?",
+    "ans": "4",
+    "wrongs": [
+      "2",
+      "3",
+      "5",
+      "6",
+      "8",
+      "10"
+    ]
+  },
+  "266": {
+    "q": "Hãng xe hơi nổi tiếng của Pháp có biểu tượng con sư tử là gì?",
+    "ans": "Peugeot",
+    "wrongs": [
+      "Renault",
+      "Citroën",
+      "DS",
+      "Bugatti",
+      "Alpine",
+      "Dacia"
+    ]
+  },
+  "267": {
+    "q": "Đơn vị 'kWh' trên xe điện dùng để đo gì?",
+    "ans": "Dung lượng năng lượng của pin",
+    "wrongs": [
+      "Tốc độ tối đa",
+      "Mã lực",
+      "Áp suất lốp",
+      "Trọng lượng",
+      "Thời gian sạc",
+      "Dung tích động cơ"
+    ]
+  },
+  "268": {
+    "q": "Ở Vương quốc Anh, người ta lái xe ở bên nào của đường?",
+    "ans": "Bên trái",
+    "wrongs": [
+      "Bên phải",
+      "Ở giữa",
+      "Cả hai bên",
+      "Chỉ bên trái trên cao tốc",
+      "Chỉ bên phải trong phố",
+      "Đổi mỗi tháng"
+    ]
+  },
+  "269": {
+    "q": "Sân bay lớn nhất của Đan Mạch tên là gì?",
+    "ans": "Sân bay Copenhagen (Kastrup)",
+    "wrongs": [
+      "Sân bay Billund",
+      "Sân bay Aalborg",
+      "Sân bay Aarhus",
+      "Sân bay Bornholm",
+      "Sân bay Midtjyllands",
+      "Sân bay Esbjerg"
+    ]
+  },
+  "270": {
+    "q": "Công ty nào sản xuất máy chơi game Xbox?",
+    "ans": "Microsoft",
+    "wrongs": [
+      "Sony",
+      "Nintendo",
+      "Apple",
+      "Google",
+      "Valve",
+      "Sega"
+    ]
+  },
+  "271": {
+    "q": "Nhân vật chú nhím màu xanh chạy cực nhanh của hãng Sega tên là gì?",
+    "ans": "Sonic",
+    "wrongs": [
+      "Tails",
+      "Knuckles",
+      "Shadow",
+      "Mario",
+      "Crash",
+      "Spyro"
+    ]
+  },
+  "272": {
+    "q": "Trong trò chơi sinh tồn nổi tiếng nào 100 người chơi nhảy xuống từ chiếc 'Battle Bus' bay?",
+    "ans": "Fortnite",
+    "wrongs": [
+      "PUBG",
+      "Apex Legends",
+      "Call of Duty: Warzone",
+      "Minecraft",
+      "Valorant",
+      "Overwatch"
+    ]
+  },
+  "273": {
+    "q": "Từ viết tắt 'RAM' trong máy tính là gì?",
+    "ans": "Random Access Memory",
+    "wrongs": [
+      "Read All Memory",
+      "Rapid Action Module",
+      "Remote Access Machine",
+      "Real Array Memory",
+      "Run Application Mode",
+      "Ready Access Main"
+    ]
+  },
+  "274": {
+    "q": "Công ty nào sản xuất điện thoại iPhone?",
+    "ans": "Apple",
+    "wrongs": [
+      "Samsung",
+      "Google",
+      "OnePlus",
+      "Sony",
+      "Xiaomi",
+      "Nokia"
+    ]
+  },
+  "275": {
+    "q": "Trò chơi xếp hình cổ điển năm 1984 với các khối rơi xuống tên là gì?",
+    "ans": "Tetris (Xếp gạch)",
+    "wrongs": [
+      "Pac-Man",
+      "Breakout",
+      "Pong",
+      "Snake",
+      "Minesweeper",
+      "Arkanoid"
+    ]
+  },
+  "276": {
+    "q": "'PDF' là viết tắt của cụm từ nào?",
+    "ans": "Portable Document Format",
+    "wrongs": [
+      "Public Data File",
+      "Print Document Form",
+      "Personal Digital File",
+      "Programmed Data Format",
+      "Primary Doc File",
+      "Protected Data Folder"
+    ]
+  },
+  "277": {
+    "q": "Mũ và áo của Luigi (em trai Mario) có màu gì?",
+    "ans": "Xanh lá",
+    "wrongs": [
+      "Đỏ",
+      "Xanh dương",
+      "Vàng",
+      "Tím",
+      "Cam",
+      "Trắng"
+    ]
+  },
+  "278": {
+    "q": "Thiết bị nhỏ kết nối không dây máy tính hoặc điện thoại với internet trong nhà gọi là gì?",
+    "ans": "Router (bộ định tuyến)",
+    "wrongs": [
+      "Máy in",
+      "Máy quét",
+      "Màn hình",
+      "CPU",
+      "Ổ cứng",
+      "Tổng đài"
+    ]
+  },
+  "279": {
+    "q": "Nền tảng chia sẻ video lớn nhất thế giới thuộc sở hữu của Google là gì?",
+    "ans": "YouTube",
+    "wrongs": [
+      "Vimeo",
+      "Twitch",
+      "TikTok",
+      "Dailymotion",
+      "Netflix",
+      "Rumble"
+    ]
+  },
+  "280": {
+    "q": "Hành tinh nào trung bình gần Trái Đất nhất — và được gọi là 'hành tinh sinh đôi' về kích thước?",
+    "ans": "Sao Kim",
+    "wrongs": [
+      "Sao Hỏa",
+      "Sao Thủy",
+      "Sao Mộc",
+      "Sao Thổ",
+      "Sao Thiên Vương",
+      "Sao Hải Vương"
+    ]
+  },
+  "281": {
+    "q": "Hệ Mặt Trời có bao nhiêu hành tinh (kể từ năm 2006)?",
+    "ans": "8",
+    "wrongs": [
+      "7",
+      "9",
+      "10",
+      "6",
+      "11",
+      "12"
+    ]
+  },
+  "282": {
+    "q": "Ngôi sao gần Trái Đất nhất tên là gì?",
+    "ans": "Mặt Trời",
+    "wrongs": [
+      "Proxima Centauri",
+      "Sao Thiên Lang (Sirius)",
+      "Sao Bắc Đẩu",
+      "Betelgeuse",
+      "Vega",
+      "Alpha Centauri"
+    ]
+  },
+  "283": {
+    "q": "Sứ mệnh nào đã đưa những con người đầu tiên đặt chân lên Mặt Trăng năm 1969?",
+    "ans": "Apollo 11",
+    "wrongs": [
+      "Apollo 13",
+      "Apollo 1",
+      "Voyager 1",
+      "Sputnik 1",
+      "Gemini 4",
+      "Artemis 1"
+    ]
+  },
+  "284": {
+    "q": "Khối băng bụi trong không gian có đuôi phát sáng khi tiến gần Mặt Trời gọi là gì?",
+    "ans": "Sao chổi",
+    "wrongs": [
+      "Tiểu hành tinh",
+      "Thiên thạch",
+      "Hành tinh",
+      "Vệ tinh",
+      "Tinh vân",
+      "Sao xung"
+    ]
+  },
+  "285": {
+    "q": "Hành tinh nào nổi tiếng với 'Vết Đỏ Lớn' — một cơn bão khổng lồ?",
+    "ans": "Sao Mộc",
+    "wrongs": [
+      "Sao Hỏa",
+      "Sao Thổ",
+      "Sao Hải Vương",
+      "Sao Thiên Vương",
+      "Sao Kim",
+      "Sao Thủy"
+    ]
+  },
+  "286": {
+    "q": "Hiện tượng nguyệt thực toàn phần khi Mặt Trăng đi vào bóng Trái Đất và có màu đỏ gọi là gì?",
+    "ans": "Trăng máu",
+    "wrongs": [
+      "Trăng non",
+      "Siêu trăng",
+      "Trăng bán nguyệt",
+      "Trăng xanh",
+      "Nhật thực",
+      "Trăng đen"
+    ]
+  },
+  "287": {
+    "q": "Hành tinh nào tự quay 'nằm ngang' so với các hành tinh khác trong Hệ Mặt Trời?",
+    "ans": "Sao Thiên Vương",
+    "wrongs": [
+      "Sao Hải Vương",
+      "Sao Thổ",
+      "Sao Kim",
+      "Sao Mộc",
+      "Sao Hỏa",
+      "Sao Thủy"
+    ]
+  },
+  "288": {
+    "q": "Kính viễn vọng không gian nổi tiếng phóng năm 1990 vẫn đang chụp ảnh vũ trụ tên là gì?",
+    "ans": "Hubble",
+    "wrongs": [
+      "James Webb",
+      "Kepler",
+      "Chandra",
+      "Spitzer",
+      "Galileo",
+      "Cassini"
+    ]
+  },
+  "289": {
+    "q": "Quốc gia nào phóng vệ tinh nhân tạo đầu tiên 'Sputnik 1' vào năm 1957?",
+    "ans": "Liên Xô",
+    "wrongs": [
+      "Mỹ",
+      "Trung Quốc",
+      "Pháp",
+      "Anh",
+      "Đức",
+      "Nhật Bản"
+    ]
+  },
+  "290": {
+    "q": "Cơ quan nào điều khiển hệ thần kinh, suy nghĩ và trí nhớ của cơ thể?",
+    "ans": "Não",
+    "wrongs": [
+      "Tim",
+      "Gan",
+      "Phổi",
+      "Tủy sống",
+      "Dạ dày",
+      "Thận"
+    ]
+  },
+  "291": {
+    "q": "Theo truyền thống, con người có bao nhiêu giác quan?",
+    "ans": "5",
+    "wrongs": [
+      "4",
+      "6",
+      "7",
+      "3",
+      "8",
+      "9"
+    ]
+  },
+  "292": {
+    "q": "Loại răng nào ở phía trước miệng được dùng chủ yếu để cắn thức ăn?",
+    "ans": "Răng cửa",
+    "wrongs": [
+      "Răng hàm",
+      "Răng nanh",
+      "Răng khôn",
+      "Răng sữa",
+      "Răng tiền hàm",
+      "Răng trong"
+    ]
+  },
+  "293": {
+    "q": "Sắc tố màu đỏ trong máu có chức năng vận chuyển oxy gọi là gì?",
+    "ans": "Hemoglobin",
+    "wrongs": [
+      "Diệp lục",
+      "Melanin",
+      "Insulin",
+      "Adrenaline",
+      "Keratin",
+      "Collagen"
+    ]
+  },
+  "294": {
+    "q": "Con người có bao nhiêu lá phổi?",
+    "ans": "2",
+    "wrongs": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "0"
+    ]
+  },
+  "295": {
+    "q": "Loại vitamin nào có rất nhiều trong cam và chanh?",
+    "ans": "Vitamin C",
+    "wrongs": [
+      "Vitamin A",
+      "Vitamin B12",
+      "Vitamin D",
+      "Vitamin E",
+      "Vitamin K",
+      "Sắt"
+    ]
+  },
+  "296": {
+    "q": "Cơ lớn nhất trong cơ thể người (tính theo thể tích) tên là gì?",
+    "ans": "Cơ mông lớn",
+    "wrongs": [
+      "Cơ đùi",
+      "Cơ tim",
+      "Cơ bắp tay (biceps)",
+      "Cơ bắp chân",
+      "Lưỡi",
+      "Cơ lưng"
+    ]
+  },
+  "297": {
+    "q": "Chức năng chính của tế bào bạch cầu là gì?",
+    "ans": "Chống nhiễm trùng (hệ miễn dịch)",
+    "wrongs": [
+      "Vận chuyển oxy",
+      "Làm đông máu",
+      "Tiêu hóa thức ăn",
+      "Tạo hormone",
+      "Dự trữ mỡ",
+      "Tạo dịch mật"
+    ]
+  },
   "975": {
     "q": "Thành phố lớn nhất Việt Nam (trước đây là Sài Gòn) tên là gì?",
     "ans": "Thành phố Hồ Chí Minh",

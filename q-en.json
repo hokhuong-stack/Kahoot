@@ -1655,6 +1655,1422 @@
       "36"
     ]
   },
+  "160": {
+    "q": "What is the largest gland in the human body called?",
+    "ans": "The liver",
+    "wrongs": [
+      "The pancreas",
+      "The thyroid gland",
+      "The spleen",
+      "The kidney",
+      "The adrenal gland",
+      "The salivary gland"
+    ]
+  },
+  "161": {
+    "q": "How many sides does a classic hexagon have?",
+    "ans": "6",
+    "wrongs": [
+      "5",
+      "7",
+      "8",
+      "9",
+      "4",
+      "10"
+    ]
+  },
+  "162": {
+    "q": "What color do you get by mixing red and blue paint?",
+    "ans": "Purple",
+    "wrongs": [
+      "Green",
+      "Orange",
+      "Brown",
+      "Turquoise",
+      "Pink",
+      "Gray"
+    ]
+  },
+  "163": {
+    "q": "How many days are in a regular (non-leap) year?",
+    "ans": "365",
+    "wrongs": [
+      "364",
+      "366",
+      "360",
+      "356",
+      "362",
+      "368"
+    ]
+  },
+  "164": {
+    "q": "What is the currency of the United Kingdom?",
+    "ans": "Pound sterling",
+    "wrongs": [
+      "Euro",
+      "Dollar",
+      "Franc",
+      "Krone",
+      "Peso",
+      "Shilling"
+    ]
+  },
+  "165": {
+    "q": "Which Roman numeral stands for the number 50?",
+    "ans": "L",
+    "wrongs": [
+      "V",
+      "X",
+      "C",
+      "D",
+      "M",
+      "XL"
+    ]
+  },
+  "166": {
+    "q": "How many letters are in the Danish alphabet?",
+    "ans": "29",
+    "wrongs": [
+      "26",
+      "27",
+      "28",
+      "30",
+      "31",
+      "32"
+    ]
+  },
+  "167": {
+    "q": "What is the study of stars and planets called?",
+    "ans": "Astronomy",
+    "wrongs": [
+      "Astrology",
+      "Geology",
+      "Biology",
+      "Meteorology",
+      "Archaeology",
+      "Physics"
+    ]
+  },
+  "168": {
+    "q": "How many seconds are in one hour?",
+    "ans": "3,600",
+    "wrongs": [
+      "1,800",
+      "2,400",
+      "3,000",
+      "4,200",
+      "6,000",
+      "1,200"
+    ]
+  },
+  "169": {
+    "q": "What material is glass primarily made from?",
+    "ans": "Sand (quartz)",
+    "wrongs": [
+      "Clay",
+      "Lime",
+      "Plastic",
+      "Salt",
+      "Wood pulp",
+      "Chalk"
+    ]
+  },
+  "170": {
+    "q": "What is the name of the snowman in Disney's 'Frozen'?",
+    "ans": "Olaf",
+    "wrongs": [
+      "Sven",
+      "Kristoff",
+      "Hans",
+      "Pabbie",
+      "Marshmallow",
+      "Elsa"
+    ]
+  },
+  "171": {
+    "q": "Which instrument family does a saxophone belong to?",
+    "ans": "Woodwinds",
+    "wrongs": [
+      "Brass",
+      "Strings",
+      "Percussion",
+      "Keyboard instruments",
+      "Plucked strings",
+      "Electronic"
+    ]
+  },
+  "172": {
+    "q": "Who sang the 1982 mega-hit 'Thriller'?",
+    "ans": "Michael Jackson",
+    "wrongs": [
+      "Prince",
+      "Madonna",
+      "Elton John",
+      "Stevie Wonder",
+      "George Michael",
+      "David Bowie"
+    ]
+  },
+  "173": {
+    "q": "What is the name of the main character in 'The Lion King'?",
+    "ans": "Simba",
+    "wrongs": [
+      "Mufasa",
+      "Scar",
+      "Timon",
+      "Pumbaa",
+      "Rafiki",
+      "Zazu"
+    ]
+  },
+  "174": {
+    "q": "In which year was the first 'Star Wars' movie (A New Hope) released?",
+    "ans": "1977",
+    "wrongs": [
+      "1975",
+      "1979",
+      "1980",
+      "1973",
+      "1982",
+      "1983"
+    ]
+  },
+  "175": {
+    "q": "Who directed 'Avatar' and 'Titanic'?",
+    "ans": "James Cameron",
+    "wrongs": [
+      "Steven Spielberg",
+      "Christopher Nolan",
+      "Peter Jackson",
+      "Ridley Scott",
+      "Martin Scorsese",
+      "Denis Villeneuve"
+    ]
+  },
+  "176": {
+    "q": "Which Danish film won the Oscar for Best International Feature Film in 2021?",
+    "ans": "Another Round (Druk)",
+    "wrongs": [
+      "The Hunt",
+      "Babette's Feast",
+      "Pelle the Conqueror",
+      "In a Better World",
+      "Flee",
+      "The Celebration"
+    ]
+  },
+  "177": {
+    "q": "What is the name of the green ogre from DreamWorks who lives in a swamp?",
+    "ans": "Shrek",
+    "wrongs": [
+      "Fiona",
+      "Donkey",
+      "The Grinch",
+      "Hulk",
+      "Mike Wazowski",
+      "Sulley"
+    ]
+  },
+  "178": {
+    "q": "Which band consisted of John Lennon, Paul McCartney, George Harrison, and Ringo Starr?",
+    "ans": "The Beatles",
+    "wrongs": [
+      "The Rolling Stones",
+      "The Who",
+      "Pink Floyd",
+      "Queen",
+      "The Kinks",
+      "Oasis"
+    ]
+  },
+  "179": {
+    "q": "What is the name of the 1975 shark thriller directed by Steven Spielberg?",
+    "ans": "Jaws",
+    "wrongs": [
+      "Deep Blue Sea",
+      "The Meg",
+      "Shark Attack",
+      "Poseidon",
+      "Alien",
+      "Psycho"
+    ]
+  },
+  "180": {
+    "q": "What is the longest mountain range on land in the world?",
+    "ans": "The Andes",
+    "wrongs": [
+      "The Himalayas",
+      "The Alps",
+      "The Rocky Mountains",
+      "The Ural Mountains",
+      "The Pyrenees",
+      "The Caucasus"
+    ]
+  },
+  "181": {
+    "q": "Which river flows through Paris?",
+    "ans": "The Seine",
+    "wrongs": [
+      "The Thames",
+      "The Rhine",
+      "The Loire",
+      "The Rhône",
+      "The Danube",
+      "The Garonne"
+    ]
+  },
+  "182": {
+    "q": "What is the largest desert in Asia called?",
+    "ans": "Gobi Desert",
+    "wrongs": [
+      "Sahara",
+      "Kalahari",
+      "Atacama",
+      "Mojave",
+      "Thar Desert",
+      "Taklamakan"
+    ]
+  },
+  "183": {
+    "q": "Which sea lies between Europe and Africa?",
+    "ans": "Mediterranean Sea",
+    "wrongs": [
+      "Red Sea",
+      "Black Sea",
+      "Baltic Sea",
+      "North Sea",
+      "Adriatic Sea",
+      "Caspian Sea"
+    ]
+  },
+  "184": {
+    "q": "In which country is the city of Rio de Janeiro located?",
+    "ans": "Brazil",
+    "wrongs": [
+      "Argentina",
+      "Portugal",
+      "Colombia",
+      "Chile",
+      "Mexico",
+      "Uruguay"
+    ]
+  },
+  "185": {
+    "q": "What is the world's largest lake by surface area?",
+    "ans": "The Caspian Sea",
+    "wrongs": [
+      "Lake Superior",
+      "Lake Victoria",
+      "Lake Baikal",
+      "Aral Sea",
+      "Lake Michigan",
+      "Lake Tanganyika"
+    ]
+  },
+  "186": {
+    "q": "Which US state is known as 'The Sunshine State'?",
+    "ans": "Florida",
+    "wrongs": [
+      "California",
+      "Texas",
+      "Hawaii",
+      "Arizona",
+      "Nevada",
+      "Georgia"
+    ]
+  },
+  "187": {
+    "q": "Which country borders both Spain and the Atlantic Ocean to the west?",
+    "ans": "Portugal",
+    "wrongs": [
+      "France",
+      "Andorra",
+      "Italy",
+      "Morocco",
+      "Belgium",
+      "Ireland"
+    ]
+  },
+  "188": {
+    "q": "What is the world's deepest lake?",
+    "ans": "Lake Baikal",
+    "wrongs": [
+      "Lake Victoria",
+      "Lake Tanganyika",
+      "Lake Superior",
+      "Loch Ness",
+      "Lake Geneva",
+      "Dead Sea"
+    ]
+  },
+  "189": {
+    "q": "Which canal connects the Mediterranean Sea to the Red Sea?",
+    "ans": "Suez Canal",
+    "wrongs": [
+      "Panama Canal",
+      "Kiel Canal",
+      "Corinth Canal",
+      "Erie Canal",
+      "Göta Canal",
+      "English Channel"
+    ]
+  },
+  "190": {
+    "q": "How many points do you normally need to win a game (set) in badminton?",
+    "ans": "21",
+    "wrongs": [
+      "15",
+      "18",
+      "25",
+      "11",
+      "30",
+      "20"
+    ]
+  },
+  "191": {
+    "q": "Which Danish badminton player won Olympic gold in men's singles in both 2021 and 2024?",
+    "ans": "Viktor Axelsen",
+    "wrongs": [
+      "Anders Antonsen",
+      "Peter Gade",
+      "Poul-Erik Høyer",
+      "Jan Ø. Jørgensen",
+      "Rasmus Gemke",
+      "Kenneth Jonassen"
+    ]
+  },
+  "192": {
+    "q": "How many sets must a player win to win a men's singles match in a Grand Slam in tennis?",
+    "ans": "3",
+    "wrongs": [
+      "2",
+      "4",
+      "5",
+      "1",
+      "6",
+      "7"
+    ]
+  },
+  "193": {
+    "q": "Which country invented the modern form of ice hockey?",
+    "ans": "Canada",
+    "wrongs": [
+      "USA",
+      "Sweden",
+      "Russia",
+      "Finland",
+      "Norway",
+      "Czechia"
+    ]
+  },
+  "194": {
+    "q": "What is it called when a soccer player scores three goals in the same match?",
+    "ans": "Hat-trick",
+    "wrongs": [
+      "Triple",
+      "Grand slam",
+      "Birdie",
+      "Eagle",
+      "Double",
+      "Strike"
+    ]
+  },
+  "195": {
+    "q": "What is it called in golf when you hit the ball into the hole in a single stroke?",
+    "ans": "Hole-in-one",
+    "wrongs": [
+      "Birdie",
+      "Eagle",
+      "Albatross",
+      "Bogey",
+      "Par",
+      "Condor"
+    ]
+  },
+  "196": {
+    "q": "What color is the leader's jersey in the Tour de France?",
+    "ans": "Yellow",
+    "wrongs": [
+      "Green",
+      "Red",
+      "Pink",
+      "White",
+      "Blue",
+      "Orange"
+    ]
+  },
+  "197": {
+    "q": "In which sport is a 'puck' used?",
+    "ans": "Ice hockey",
+    "wrongs": [
+      "Curling",
+      "Lacrosse",
+      "Floorball",
+      "Bandy",
+      "Handball",
+      "Rugby"
+    ]
+  },
+  "198": {
+    "q": "How many meters long is an Olympic-size swimming pool?",
+    "ans": "50 meters",
+    "wrongs": [
+      "25 meters",
+      "40 meters",
+      "75 meters",
+      "100 meters",
+      "33 meters",
+      "60 meters"
+    ]
+  },
+  "199": {
+    "q": "In which sport has the Danish men's national team won several consecutive World Championships?",
+    "ans": "Handball",
+    "wrongs": [
+      "Soccer",
+      "Ice hockey",
+      "Volleyball",
+      "Basketball",
+      "Badminton",
+      "Rugby"
+    ]
+  },
+  "210": {
+    "q": "Which country does pizza Margherita originate from?",
+    "ans": "Italy",
+    "wrongs": [
+      "USA",
+      "France",
+      "Spain",
+      "Greece",
+      "Turkey",
+      "Portugal"
+    ]
+  },
+  "211": {
+    "q": "What is the main ingredient in classic red pesto?",
+    "ans": "Sun-dried tomatoes",
+    "wrongs": [
+      "Basil",
+      "Beetroot",
+      "Chili",
+      "Strawberry",
+      "Red bell pepper",
+      "Carrot"
+    ]
+  },
+  "212": {
+    "q": "Which animal does the milk for authentic mozzarella di bufala come from?",
+    "ans": "Water buffalo",
+    "wrongs": [
+      "Cow",
+      "Goat",
+      "Sheep",
+      "Camel",
+      "Yak",
+      "Bison"
+    ]
+  },
+  "213": {
+    "q": "What is the famous French dessert with a crispy caramelized sugar topping called?",
+    "ans": "Crème brûlée",
+    "wrongs": [
+      "Tiramisu",
+      "Panna cotta",
+      "Profiteroles",
+      "Chocolate mousse",
+      "Éclair",
+      "Tarte Tatin"
+    ]
+  },
+  "214": {
+    "q": "Which grain is primarily used to brew traditional beer?",
+    "ans": "Barley",
+    "wrongs": [
+      "Oats",
+      "Rye",
+      "Millet",
+      "Corn",
+      "Rice",
+      "Spelt"
+    ]
+  },
+  "215": {
+    "q": "What is the spicy green paste often served with sushi called?",
+    "ans": "Wasabi",
+    "wrongs": [
+      "Ginger",
+      "Soy",
+      "Miso",
+      "Tahini",
+      "Guacamole",
+      "Sriracha"
+    ]
+  },
+  "216": {
+    "q": "Which country does the traditional dish 'paella' originate from?",
+    "ans": "Spain",
+    "wrongs": [
+      "Italy",
+      "Portugal",
+      "Mexico",
+      "Greece",
+      "France",
+      "Morocco"
+    ]
+  },
+  "217": {
+    "q": "What are raisins made from?",
+    "ans": "Dried grapes",
+    "wrongs": [
+      "Dried plums",
+      "Dried blueberries",
+      "Dried cranberries",
+      "Dried cherries",
+      "Dried figs",
+      "Dried currants"
+    ]
+  },
+  "218": {
+    "q": "Which fruit is 'Granny Smith' a famous variety of?",
+    "ans": "Apple",
+    "wrongs": [
+      "Pear",
+      "Plum",
+      "Orange",
+      "Grape",
+      "Peach",
+      "Kiwi"
+    ]
+  },
+  "219": {
+    "q": "What is Denmark's national dish, voted in 2014?",
+    "ans": "Crispy pork with parsley sauce",
+    "wrongs": [
+      "Meatballs with potatoes",
+      "Roast pork with red cabbage",
+      "Smørrebrød",
+      "Tarteletter",
+      "Beef patty with onions",
+      "Mashed potatoes with bacon"
+    ]
+  },
+  "220": {
+    "q": "What is the boiling point of water at normal air pressure?",
+    "ans": "100 °C",
+    "wrongs": [
+      "90 °C",
+      "95 °C",
+      "105 °C",
+      "110 °C",
+      "80 °C",
+      "120 °C"
+    ]
+  },
+  "221": {
+    "q": "What is the chemical symbol for iron?",
+    "ans": "Fe",
+    "wrongs": [
+      "Ir",
+      "Je",
+      "In",
+      "Fr",
+      "Fn",
+      "Zn"
+    ]
+  },
+  "222": {
+    "q": "Which force keeps the planets in orbit around the Sun?",
+    "ans": "Gravity",
+    "wrongs": [
+      "Magnetism",
+      "Friction",
+      "Centrifugal force",
+      "Nuclear force",
+      "Air pressure",
+      "Electricity"
+    ]
+  },
+  "223": {
+    "q": "What is measured in the unit volt?",
+    "ans": "Electric voltage",
+    "wrongs": [
+      "Current",
+      "Resistance",
+      "Power",
+      "Energy",
+      "Frequency",
+      "Capacitance"
+    ]
+  },
+  "224": {
+    "q": "What is the chemical formula for carbon dioxide?",
+    "ans": "CO2",
+    "wrongs": [
+      "H2O",
+      "O2",
+      "CH4",
+      "N2",
+      "NaCl",
+      "CO"
+    ]
+  },
+  "225": {
+    "q": "Which metal is liquid at normal room temperature?",
+    "ans": "Mercury",
+    "wrongs": [
+      "Lead",
+      "Tin",
+      "Aluminum",
+      "Zinc",
+      "Copper",
+      "Silver"
+    ]
+  },
+  "226": {
+    "q": "Who formulated the theory of relativity (E = mc²)?",
+    "ans": "Albert Einstein",
+    "wrongs": [
+      "Isaac Newton",
+      "Nikola Tesla",
+      "Marie Curie",
+      "Stephen Hawking",
+      "Galileo Galilei",
+      "Niels Bohr"
+    ]
+  },
+  "227": {
+    "q": "What is the process where plants convert sunlight, water, and CO2 into oxygen and sugar called?",
+    "ans": "Photosynthesis",
+    "wrongs": [
+      "Respiration",
+      "Osmosis",
+      "Fermentation",
+      "Evaporation",
+      "Distillation",
+      "Combustion"
+    ]
+  },
+  "228": {
+    "q": "What does the abbreviation 'DNA' stand for?",
+    "ans": "Deoxyribonucleic acid",
+    "wrongs": [
+      "Dynamic Nuclear Activity",
+      "Digital Network Architecture",
+      "Double Nitrogen Atom",
+      "Deep Neural Analysis",
+      "Di-Sodium Acetate",
+      "Direct Nerve Axis"
+    ]
+  },
+  "229": {
+    "q": "About how fast does sound travel in air (at 20 °C)?",
+    "ans": "343 m/s",
+    "wrongs": [
+      "120 m/s",
+      "500 m/s",
+      "1,000 m/s",
+      "100 m/s",
+      "750 m/s",
+      "300,000 m/s"
+    ]
+  },
+  "230": {
+    "q": "How many legs does a regular spider have?",
+    "ans": "8",
+    "wrongs": [
+      "6",
+      "10",
+      "12",
+      "4",
+      "14",
+      "16"
+    ]
+  },
+  "231": {
+    "q": "What is a female fox called?",
+    "ans": "Vixen",
+    "wrongs": [
+      "Sow",
+      "Cow",
+      "Mare",
+      "Hen",
+      "Goose",
+      "Gilt"
+    ]
+  },
+  "232": {
+    "q": "Which animal is known as the 'king of the forest' in Scandinavia?",
+    "ans": "The moose (elk)",
+    "wrongs": [
+      "The wolf",
+      "The bear",
+      "The red deer",
+      "The fox",
+      "The lynx",
+      "The wild boar"
+    ]
+  },
+  "233": {
+    "q": "Which bird cannot fly, but is an excellent swimmer in Antarctica?",
+    "ans": "Penguin",
+    "wrongs": [
+      "Albatross",
+      "Seagull",
+      "Pelican",
+      "Puffin",
+      "Cormorant",
+      "Swan"
+    ]
+  },
+  "234": {
+    "q": "What does a giant panda almost exclusively eat?",
+    "ans": "Bamboo",
+    "wrongs": [
+      "Eucalyptus leaves",
+      "Berries and nuts",
+      "Fish",
+      "Insects",
+      "Grass",
+      "Roots"
+    ]
+  },
+  "235": {
+    "q": "How many stomach compartments does a cow have?",
+    "ans": "4",
+    "wrongs": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "6",
+      "8"
+    ]
+  },
+  "236": {
+    "q": "Which insect produces honey?",
+    "ans": "Honeybee",
+    "wrongs": [
+      "Wasp",
+      "Ant",
+      "Beetle",
+      "Butterfly",
+      "Dragonfly",
+      "Grasshopper"
+    ]
+  },
+  "237": {
+    "q": "What is a young horse called?",
+    "ans": "Foal",
+    "wrongs": [
+      "Calf",
+      "Lamb",
+      "Kid",
+      "Puppy",
+      "Kitten",
+      "Piglet"
+    ]
+  },
+  "238": {
+    "q": "Which animal has the longest neck of all living land animals?",
+    "ans": "Giraffe",
+    "wrongs": [
+      "Ostrich",
+      "Camel",
+      "Elephant",
+      "Llama",
+      "Antelope",
+      "Zebra"
+    ]
+  },
+  "239": {
+    "q": "What color is a polar bear's skin underneath its white fur?",
+    "ans": "Black",
+    "wrongs": [
+      "Pink",
+      "White",
+      "Gray",
+      "Brown",
+      "Bluish",
+      "Beige"
+    ]
+  },
+  "250": {
+    "q": "In which year did the USA declare independence?",
+    "ans": "1776",
+    "wrongs": [
+      "1774",
+      "1780",
+      "1789",
+      "1812",
+      "1765",
+      "1792"
+    ]
+  },
+  "251": {
+    "q": "Who was the last active ruler of the Ptolemaic Kingdom of Egypt?",
+    "ans": "Cleopatra",
+    "wrongs": [
+      "Nefertiti",
+      "Hatshepsut",
+      "Tutankhamun",
+      "Ramesses II",
+      "Julius Caesar",
+      "Boudica"
+    ]
+  },
+  "252": {
+    "q": "In which year did World War I begin?",
+    "ans": "1914",
+    "wrongs": [
+      "1912",
+      "1916",
+      "1918",
+      "1909",
+      "1911",
+      "1915"
+    ]
+  },
+  "253": {
+    "q": "What is the famous Viking ship museum in Denmark where the five Skuldelev ships are displayed?",
+    "ans": "Viking Ship Museum in Roskilde",
+    "wrongs": [
+      "Moesgaard Museum",
+      "National Museum",
+      "Ribe Viking Center",
+      "Bork Viking Harbour",
+      "Lindholm Høje",
+      "Trelleborg"
+    ]
+  },
+  "254": {
+    "q": "Who discovered penicillin in 1928?",
+    "ans": "Alexander Fleming",
+    "wrongs": [
+      "Louis Pasteur",
+      "Marie Curie",
+      "Robert Koch",
+      "Edward Jenner",
+      "Charles Darwin",
+      "Gregor Mendel"
+    ]
+  },
+  "255": {
+    "q": "Which famous explorer reached the Americas in 1492?",
+    "ans": "Christopher Columbus",
+    "wrongs": [
+      "Vasco da Gama",
+      "Ferdinand Magellan",
+      "Marco Polo",
+      "James Cook",
+      "Amerigo Vespucci",
+      "Leif Erikson"
+    ]
+  },
+  "256": {
+    "q": "In which year was Denmark occupied by Germany during World War II?",
+    "ans": "1940",
+    "wrongs": [
+      "1939",
+      "1941",
+      "1942",
+      "1943",
+      "1944",
+      "1938"
+    ]
+  },
+  "257": {
+    "q": "What was the name of the Roman general assassinated in the Senate in 44 BC?",
+    "ans": "Julius Caesar",
+    "wrongs": [
+      "Augustus",
+      "Nero",
+      "Caligula",
+      "Mark Antony",
+      "Brutus",
+      "Constantine"
+    ]
+  },
+  "258": {
+    "q": "In which city stood the famous wall that separated East and West Germany?",
+    "ans": "Berlin",
+    "wrongs": [
+      "Munich",
+      "Hamburg",
+      "Frankfurt",
+      "Vienna",
+      "Prague",
+      "Cologne"
+    ]
+  },
+  "259": {
+    "q": "Which Danish king introduced Christianity to Denmark according to the Jelling Stone?",
+    "ans": "Harald Bluetooth",
+    "wrongs": [
+      "Gorm the Old",
+      "Sweyn Forkbeard",
+      "Cnut the Great",
+      "Valdemar II",
+      "Christian IV",
+      "Frederick II"
+    ]
+  },
+  "260": {
+    "q": "Which country does the car brand Toyota originate from?",
+    "ans": "Japan",
+    "wrongs": [
+      "South Korea",
+      "China",
+      "USA",
+      "Germany",
+      "Thailand",
+      "Taiwan"
+    ]
+  },
+  "261": {
+    "q": "What is the famous Japanese high-speed train called?",
+    "ans": "Shinkansen",
+    "wrongs": [
+      "TGV",
+      "ICE",
+      "Eurostar",
+      "Maglev-X",
+      "X2000",
+      "Orient Express"
+    ]
+  },
+  "262": {
+    "q": "What color are a car's rear lights when you press the brake?",
+    "ans": "Red",
+    "wrongs": [
+      "White",
+      "Yellow",
+      "Orange",
+      "Blue",
+      "Green",
+      "Purple"
+    ]
+  },
+  "263": {
+    "q": "What does the abbreviation 'EV' stand for in the car world?",
+    "ans": "Electric Vehicle",
+    "wrongs": [
+      "Engine Velocity",
+      "Eco Vision",
+      "Extra Voltage",
+      "Euro Van",
+      "Exhaust Valve",
+      "Energy Vehicle"
+    ]
+  },
+  "264": {
+    "q": "Which animal is on the Lamborghini logo?",
+    "ans": "A bull",
+    "wrongs": [
+      "A horse",
+      "A lion",
+      "An eagle",
+      "A snake",
+      "A panther",
+      "A ram"
+    ]
+  },
+  "265": {
+    "q": "How many wheels does a standard passenger car have in contact with the road while driving?",
+    "ans": "4",
+    "wrongs": [
+      "2",
+      "3",
+      "5",
+      "6",
+      "8",
+      "10"
+    ]
+  },
+  "266": {
+    "q": "What is the famous French carmaker with a lion in its logo?",
+    "ans": "Peugeot",
+    "wrongs": [
+      "Renault",
+      "Citroën",
+      "DS",
+      "Bugatti",
+      "Alpine",
+      "Dacia"
+    ]
+  },
+  "267": {
+    "q": "What is measured in the unit 'kWh' on an electric car?",
+    "ans": "Battery energy capacity",
+    "wrongs": [
+      "Top speed",
+      "Horsepower",
+      "Tire pressure",
+      "Weight",
+      "Charging time",
+      "Engine volume"
+    ]
+  },
+  "268": {
+    "q": "Which side of the road do people drive on in the United Kingdom?",
+    "ans": "Left side",
+    "wrongs": [
+      "Right side",
+      "The middle",
+      "Both sides",
+      "Only left on highways",
+      "Only right in cities",
+      "Switches every month"
+    ]
+  },
+  "269": {
+    "q": "What is Denmark's largest airport called?",
+    "ans": "Copenhagen Airport (Kastrup)",
+    "wrongs": [
+      "Billund Airport",
+      "Aalborg Airport",
+      "Aarhus Airport",
+      "Bornholm Airport",
+      "Midtjyllands Airport",
+      "Esbjerg Airport"
+    ]
+  },
+  "270": {
+    "q": "Which company makes the Xbox gaming console?",
+    "ans": "Microsoft",
+    "wrongs": [
+      "Sony",
+      "Nintendo",
+      "Apple",
+      "Google",
+      "Valve",
+      "Sega"
+    ]
+  },
+  "271": {
+    "q": "What is the name of the fast, blue hedgehog character from Sega?",
+    "ans": "Sonic",
+    "wrongs": [
+      "Tails",
+      "Knuckles",
+      "Shadow",
+      "Mario",
+      "Crash",
+      "Spyro"
+    ]
+  },
+  "272": {
+    "q": "In which popular battle royale game do 100 players jump from a flying 'Battle Bus'?",
+    "ans": "Fortnite",
+    "wrongs": [
+      "PUBG",
+      "Apex Legends",
+      "Call of Duty: Warzone",
+      "Minecraft",
+      "Valorant",
+      "Overwatch"
+    ]
+  },
+  "273": {
+    "q": "What does the abbreviation 'RAM' stand for in a computer?",
+    "ans": "Random Access Memory",
+    "wrongs": [
+      "Read All Memory",
+      "Rapid Action Module",
+      "Remote Access Machine",
+      "Real Array Memory",
+      "Run Application Mode",
+      "Ready Access Main"
+    ]
+  },
+  "274": {
+    "q": "Which company makes the iPhone?",
+    "ans": "Apple",
+    "wrongs": [
+      "Samsung",
+      "Google",
+      "OnePlus",
+      "Sony",
+      "Xiaomi",
+      "Nokia"
+    ]
+  },
+  "275": {
+    "q": "What is the classic 1984 puzzle game with falling blocks (tetrominoes) called?",
+    "ans": "Tetris",
+    "wrongs": [
+      "Pac-Man",
+      "Breakout",
+      "Pong",
+      "Snake",
+      "Minesweeper",
+      "Arkanoid"
+    ]
+  },
+  "276": {
+    "q": "What does 'PDF' stand for?",
+    "ans": "Portable Document Format",
+    "wrongs": [
+      "Public Data File",
+      "Print Document Form",
+      "Personal Digital File",
+      "Programmed Data Format",
+      "Primary Doc File",
+      "Protected Data Folder"
+    ]
+  },
+  "277": {
+    "q": "What color are Mario's brother Luigi's cap and shirt?",
+    "ans": "Green",
+    "wrongs": [
+      "Red",
+      "Blue",
+      "Yellow",
+      "Purple",
+      "Orange",
+      "White"
+    ]
+  },
+  "278": {
+    "q": "What is the small device that wirelessly connects a computer or phone to the internet at home called?",
+    "ans": "Router",
+    "wrongs": [
+      "Printer",
+      "Scanner",
+      "Monitor",
+      "CPU",
+      "Hard drive",
+      "Switchboard"
+    ]
+  },
+  "279": {
+    "q": "Which platform is the world's largest for video sharing and owned by Google?",
+    "ans": "YouTube",
+    "wrongs": [
+      "Vimeo",
+      "Twitch",
+      "TikTok",
+      "Dailymotion",
+      "Netflix",
+      "Rumble"
+    ]
+  },
+  "280": {
+    "q": "Which planet is closest to Earth on average — and known as our 'twin planet' in size?",
+    "ans": "Venus",
+    "wrongs": [
+      "Mars",
+      "Mercury",
+      "Jupiter",
+      "Saturn",
+      "Uranus",
+      "Neptune"
+    ]
+  },
+  "281": {
+    "q": "How many planets are in our solar system (since 2006)?",
+    "ans": "8",
+    "wrongs": [
+      "7",
+      "9",
+      "10",
+      "6",
+      "11",
+      "12"
+    ]
+  },
+  "282": {
+    "q": "What is the name of the star closest to Earth?",
+    "ans": "The Sun",
+    "wrongs": [
+      "Proxima Centauri",
+      "Sirius",
+      "North Star",
+      "Betelgeuse",
+      "Vega",
+      "Alpha Centauri"
+    ]
+  },
+  "283": {
+    "q": "What was the name of the mission that landed the first humans on the Moon in 1969?",
+    "ans": "Apollo 11",
+    "wrongs": [
+      "Apollo 13",
+      "Apollo 1",
+      "Voyager 1",
+      "Sputnik 1",
+      "Gemini 4",
+      "Artemis 1"
+    ]
+  },
+  "284": {
+    "q": "What is an icy 'dirty snowball' in space that grows a glowing tail when approaching the Sun called?",
+    "ans": "Comet",
+    "wrongs": [
+      "Asteroid",
+      "Meteor",
+      "Planet",
+      "Satellite",
+      "Nebula",
+      "Pulsar"
+    ]
+  },
+  "285": {
+    "q": "Which planet is famous for its 'Great Red Spot' — a giant storm?",
+    "ans": "Jupiter",
+    "wrongs": [
+      "Mars",
+      "Saturn",
+      "Neptune",
+      "Uranus",
+      "Venus",
+      "Mercury"
+    ]
+  },
+  "286": {
+    "q": "What is a lunar eclipse called when the Moon passes completely into Earth's shadow and often looks reddish?",
+    "ans": "Blood moon",
+    "wrongs": [
+      "New moon",
+      "Supermoon",
+      "Half moon",
+      "Blue moon",
+      "Solar eclipse",
+      "Black moon"
+    ]
+  },
+  "287": {
+    "q": "Which planet rotates 'on its side' compared to the other planets in the solar system?",
+    "ans": "Uranus",
+    "wrongs": [
+      "Neptune",
+      "Saturn",
+      "Venus",
+      "Jupiter",
+      "Mars",
+      "Mercury"
+    ]
+  },
+  "288": {
+    "q": "What is the famous space telescope launched in 1990 that still takes pictures of space?",
+    "ans": "Hubble",
+    "wrongs": [
+      "James Webb",
+      "Kepler",
+      "Chandra",
+      "Spitzer",
+      "Galileo",
+      "Cassini"
+    ]
+  },
+  "289": {
+    "q": "Which country launched the first artificial satellite 'Sputnik 1' in 1957?",
+    "ans": "Soviet Union",
+    "wrongs": [
+      "USA",
+      "China",
+      "France",
+      "United Kingdom",
+      "Germany",
+      "Japan"
+    ]
+  },
+  "290": {
+    "q": "Which organ controls the body's nervous system, thoughts, and memory?",
+    "ans": "The brain",
+    "wrongs": [
+      "The heart",
+      "The liver",
+      "The lungs",
+      "The spinal cord",
+      "The stomach",
+      "The kidneys"
+    ]
+  },
+  "291": {
+    "q": "How many senses are humans traditionally said to have?",
+    "ans": "5",
+    "wrongs": [
+      "4",
+      "6",
+      "7",
+      "3",
+      "8",
+      "9"
+    ]
+  },
+  "292": {
+    "q": "Which type of teeth at the front of the mouth do we primarily use for biting?",
+    "ans": "Incisors",
+    "wrongs": [
+      "Molars",
+      "Canines",
+      "Wisdom teeth",
+      "Baby teeth",
+      "Premolars",
+      "Back teeth"
+    ]
+  },
+  "293": {
+    "q": "What is the red pigment in blood that transports oxygen called?",
+    "ans": "Hemoglobin",
+    "wrongs": [
+      "Chlorophyll",
+      "Melanin",
+      "Insulin",
+      "Adrenaline",
+      "Keratin",
+      "Collagen"
+    ]
+  },
+  "294": {
+    "q": "How many lungs does a human have?",
+    "ans": "2",
+    "wrongs": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "6",
+      "0"
+    ]
+  },
+  "295": {
+    "q": "Which vitamin is especially abundant in oranges and lemons?",
+    "ans": "Vitamin C",
+    "wrongs": [
+      "Vitamin A",
+      "Vitamin B12",
+      "Vitamin D",
+      "Vitamin E",
+      "Vitamin K",
+      "Iron"
+    ]
+  },
+  "296": {
+    "q": "What is the largest muscle in the human body (by volume) called?",
+    "ans": "Gluteus maximus",
+    "wrongs": [
+      "Quadriceps",
+      "Heart",
+      "Biceps",
+      "Calf muscle",
+      "Tongue",
+      "Back muscle"
+    ]
+  },
+  "297": {
+    "q": "What is the primary function of white blood cells?",
+    "ans": "Fight infections (immune system)",
+    "wrongs": [
+      "Transport oxygen",
+      "Make blood clot",
+      "Digest food",
+      "Produce hormones",
+      "Store fat",
+      "Produce bile"
+    ]
+  },
   "975": {
     "q": "What is the largest city in Vietnam (formerly Saigon)?",
     "ans": "Ho Chi Minh City",
