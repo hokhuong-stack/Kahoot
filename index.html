@@ -440,6 +440,7 @@
       <span>QuizLive</span>
     </div>
     <div class="top-actions">
+      <button class="icon-btn" id="btnMusic" title="Spændingsmusik til/fra">🎵</button>
       <button class="icon-btn" id="btnSound" title="Lyd til/fra">🔊</button>
       <button class="icon-btn" id="btnEditor" title="Egne spørgsmål / Importér">📝</button>
       <button class="icon-btn" id="btnSettings" title="Firebase-indstillinger">⚙️</button>
@@ -548,6 +549,8 @@
               <option value="15">15 spørgsmål</option>
               <option value="20">20 spørgsmål</option>
               <option value="30">30 spørgsmål</option>
+              <option value="50">50 spørgsmål</option>
+              <option value="100">100 spørgsmål</option>
             </select>
           </div>
           <div>
@@ -745,7 +748,7 @@
   };
 
   // =========================================================
-  // 160 HÅNDLAVEDE DANSKE SPØRGSMÅL (15 KATEGORIER) MED VARIERENDE FORKERTE SVAR
+  // 999 HÅNDLAVEDE DANSKE SPØRGSMÅL (24 KATEGORIER) MED VARIERENDE FORKERTE SVAR
   // =========================================================
   const BUILTIN_QUESTIONS = [
     {"category": "Almen viden", "q": "Hvor mange farver er der i en klassisk regnbue?", "ans": "7", "wrongs": ["5", "6", "8", "9", "4", "10"]},
@@ -907,7 +910,846 @@
     {"category": "Blandet & Sjov", "q": "Hvor mange år varer et årti?", "ans": "10 år", "wrongs": ["5 år", "20 år", "50 år", "100 år", "12 år", "25 år"]},
     {"category": "Blandet & Sjov", "q": "Hvilket dyr er Rasmus Klump?", "ans": "En bjørn", "wrongs": ["En pingvin", "En pelikan", "En sæl", "En skildpadde", "En hund", "En panda"]},
     {"category": "Blandet & Sjov", "q": "Hvad kaldes den dyreste gade i det klassiske danske brætspil Matador?", "ans": "Rådhuspladsen", "wrongs": ["Frederiksberggade", "Bredgade", "Østergade", "Strandvejen", "Vimmelskaftet", "Amagertorv"]},
-    {"category": "Blandet & Sjov", "q": "Hvor mange prikker er der i alt på en helt almindelig 6-sidet terning?", "ans": "21", "wrongs": ["18", "20", "24", "15", "22", "36"]}
+    {"category": "Blandet & Sjov", "q": "Hvor mange prikker er der i alt på en helt almindelig 6-sidet terning?", "ans": "21", "wrongs": ["18", "20", "24", "15", "22", "36"]},
+    {"category": "Almen viden", "q": "Hvad kaldes den største kirtel i menneskekroppen?", "ans": "Leveren", "wrongs": ["Bugspytkirtlen", "Skjoldbruskkirtlen", "Milten", "Nyren", "Binyren", "Spytkirtlen"]},
+    {"category": "Almen viden", "q": "Hvor mange sider har en klassisk sekskant (heksagon)?", "ans": "6", "wrongs": ["5", "7", "8", "9", "4", "10"]},
+    {"category": "Almen viden", "q": "Hvilken farve får man ved at blande rød og blå maling?", "ans": "Lilla", "wrongs": ["Grøn", "Orange", "Brun", "Turkis", "Lyserød", "Grå"]},
+    {"category": "Almen viden", "q": "Hvor mange dage er der i et almindeligt år (ikke skudår)?", "ans": "365", "wrongs": ["364", "366", "360", "356", "362", "368"]},
+    {"category": "Almen viden", "q": "Hvad er valutaen i Storbritannien?", "ans": "Pund sterling", "wrongs": ["Euro", "Dollar", "Franc", "Krone", "Peso", "Shilling"]},
+    {"category": "Almen viden", "q": "Hvilket romertal står for tallet 50?", "ans": "L", "wrongs": ["V", "X", "C", "D", "M", "XL"]},
+    {"category": "Almen viden", "q": "Hvor mange bogstaver er der i det danske alfabet?", "ans": "29", "wrongs": ["26", "27", "28", "30", "31", "32"]},
+    {"category": "Almen viden", "q": "Hvad kaldes læren om stjerner og planeter?", "ans": "Astronomi", "wrongs": ["Astrologi", "Geologi", "Biologi", "Meteorologi", "Arkæologi", "Fysik"]},
+    {"category": "Almen viden", "q": "Hvor mange sekunder er der på én time?", "ans": "3.600", "wrongs": ["1.800", "2.400", "3.000", "4.200", "6.000", "1.200"]},
+    {"category": "Almen viden", "q": "Hvilket materiale er glas primært lavet af?", "ans": "Sand (kvarts)", "wrongs": ["Ler", "Kalk", "Plast", "Salt", "Træmasse", "Kridt"]},
+    {"category": "Film & Musik", "q": "Hvad hedder snemanden i Disneys 'Frost' (Frozen)?", "ans": "Olaf", "wrongs": ["Sven", "Kristoff", "Hans", "Pabbie", "Marshmallow", "Elsa"]},
+    {"category": "Film & Musik", "q": "Hvilken instrumentfamilie tilhører en saxofon?", "ans": "Træblæsere", "wrongs": ["Messingblæsere", "Strygere", "Slagtøj", "Tangentinstrumenter", "Strengeinstrumenter", "Elektroniske"]},
+    {"category": "Film & Musik", "q": "Hvem sang kæmpehittet 'Thriller' fra 1982?", "ans": "Michael Jackson", "wrongs": ["Prince", "Madonna", "Elton John", "Stevie Wonder", "George Michael", "David Bowie"]},
+    {"category": "Film & Musik", "q": "Hvad hedder hovedpersonen i 'Løvernes Konge'?", "ans": "Simba", "wrongs": ["Mufasa", "Scar", "Timon", "Pumbaa", "Rafiki", "Zazu"]},
+    {"category": "Film & Musik", "q": "Hvilket år udkom den første 'Star Wars'-film (Et nyt håb)?", "ans": "1977", "wrongs": ["1975", "1979", "1980", "1973", "1982", "1983"]},
+    {"category": "Film & Musik", "q": "Hvem instruerede 'Avatar' og 'Titanic'?", "ans": "James Cameron", "wrongs": ["Steven Spielberg", "Christopher Nolan", "Peter Jackson", "Ridley Scott", "Martin Scorsese", "Denis Villeneuve"]},
+    {"category": "Film & Musik", "q": "Hvilken dansk film vandt en Oscar for bedste internationale film i 2021?", "ans": "Druk", "wrongs": ["Jagten", "Babettes gæstebud", "Pelle Erobreren", "Hævnen", "Flugt", "Festen"]},
+    {"category": "Film & Musik", "q": "Hvad hedder den grønne trold fra DreamWorks, der bor i en sump?", "ans": "Shrek", "wrongs": ["Fiona", "Æsel", "Grinchen", "Hulk", "Mike Wazowski", "Sulley"]},
+    {"category": "Film & Musik", "q": "Hvilket band bestod af John Lennon, Paul McCartney, George Harrison og Ringo Starr?", "ans": "The Beatles", "wrongs": ["The Rolling Stones", "The Who", "Pink Floyd", "Queen", "The Kinks", "Oasis"]},
+    {"category": "Film & Musik", "q": "Hvad hedder det store haj-gys fra 1975, som Steven Spielberg instruerede?", "ans": "Dødens gab (Jaws)", "wrongs": ["Deep Blue Sea", "The Meg", "Hajen kommer", "Poseidon", "Alien", "Psycho"]},
+    {"category": "Geografi", "q": "Hvad er verdens længste bjergkæde på land?", "ans": "Andesbjergene", "wrongs": ["Himalaya", "Alperne", "Rocky Mountains", "Uralbjergene", "Pyrenæerne", "Kaukasus"]},
+    {"category": "Geografi", "q": "Hvilken flod løber gennem Paris?", "ans": "Seinen", "wrongs": ["Themsen", "Rhinen", "Loire", "Rhône", "Donau", "Garonne"]},
+    {"category": "Geografi", "q": "Hvad hedder den største ørken i Asien?", "ans": "Gobi-ørkenen", "wrongs": ["Sahara", "Kalahari", "Atacama", "Mojave", "Thar-ørkenen", "Taklamakan"]},
+    {"category": "Geografi", "q": "Hvilket hav ligger mellem Europa og Afrika?", "ans": "Middelhavet", "wrongs": ["Rødehavet", "Sortehavet", "Østersøen", "Nordsøen", "Adriaterhavet", "Det Kaspiske Hav"]},
+    {"category": "Geografi", "q": "I hvilket land ligger byen Rio de Janeiro?", "ans": "Brasilien", "wrongs": ["Argentina", "Portugal", "Colombia", "Chile", "Mexico", "Uruguay"]},
+    {"category": "Geografi", "q": "Hvad er verdens største sø målt på areal?", "ans": "Det Kaspiske Hav", "wrongs": ["Lake Superior", "Victoriasøen", "Bajkalsøen", "Aralhavet", "Lake Michigan", "Tanganyikasøen"]},
+    {"category": "Geografi", "q": "Hvilken amerikansk delstat er kendt som 'The Sunshine State'?", "ans": "Florida", "wrongs": ["Californien", "Texas", "Hawaii", "Arizona", "Nevada", "Georgia"]},
+    {"category": "Geografi", "q": "Hvilket land grænser både op til Spanien og Atlanterhavet mod vest?", "ans": "Portugal", "wrongs": ["Frankrig", "Andorra", "Italien", "Marokko", "Belgien", "Irland"]},
+    {"category": "Geografi", "q": "Hvad er verdens dybeste sø?", "ans": "Bajkalsøen", "wrongs": ["Victoriasøen", "Tanganyikasøen", "Lake Superior", "Loch Ness", "Genèvesøen", "Dødehavet"]},
+    {"category": "Geografi", "q": "Hvilken kanal forbinder Middelhavet med Rødehavet?", "ans": "Suezkanalen", "wrongs": ["Panamakanalen", "Kielerkanalen", "Korinthkanalen", "Eriekanalen", "Göta kanal", "Engelske Kanal"]},
+    {"category": "Sport", "q": "Hvor mange point skal man som udgangspunkt vinde et sæt med i badminton?", "ans": "21", "wrongs": ["15", "18", "25", "11", "30", "20"]},
+    {"category": "Sport", "q": "Hvilken dansk badmintonspiller vandt OL-guld i herresingle i både 2021 og 2024?", "ans": "Viktor Axelsen", "wrongs": ["Anders Antonsen", "Peter Gade", "Poul-Erik Høyer", "Jan Ø. Jørgensen", "Rasmus Gemke", "Kenneth Jonassen"]},
+    {"category": "Sport", "q": "Hvor mange sæt skal man vinde for at vinde en herresingle-kamp i en Grand Slam i tennis?", "ans": "3", "wrongs": ["2", "4", "5", "1", "6", "7"]},
+    {"category": "Sport", "q": "Hvilket land opfandt sporten ishockey i sin moderne form?", "ans": "Canada", "wrongs": ["USA", "Sverige", "Rusland", "Finland", "Norge", "Tjekkiet"]},
+    {"category": "Sport", "q": "Hvad kaldes det, når en fodboldspiller scorer tre mål i samme kamp?", "ans": "Hattrick", "wrongs": ["Triple", "Grand slam", "Birdie", "Eagle", "Double", "Strike"]},
+    {"category": "Sport", "q": "Hvad kaldes det i golf, når man slår bolden i hul på ét enkelt slag?", "ans": "Hole-in-one", "wrongs": ["Birdie", "Eagle", "Albatross", "Bogey", "Par", "Condor"]},
+    {"category": "Sport", "q": "Hvilken farve har førertrøjen i Tour de France?", "ans": "Gul", "wrongs": ["Grøn", "Rød", "Lyserød", "Hvid", "Blå", "Orange"]},
+    {"category": "Sport", "q": "I hvilken sport bruger man en 'puck'?", "ans": "Ishockey", "wrongs": ["Curling", "Lacrosse", "Floorball", "Bandy", "Håndbold", "Rugby"]},
+    {"category": "Sport", "q": "Hvor mange meter er en olympisk svømmebane?", "ans": "50 meter", "wrongs": ["25 meter", "40 meter", "75 meter", "100 meter", "33 meter", "60 meter"]},
+    {"category": "Sport", "q": "Hvilken sport er det danske herrelandshold blevet verdensmestre i flere gange i træk?", "ans": "Håndbold", "wrongs": ["Fodbold", "Ishockey", "Volleyball", "Basketball", "Badminton", "Rugby"]},
+    {"category": "Jul & Traditioner", "q": "Hvad kaldes de fire søndage op til jul?", "ans": "Advent", "wrongs": ["Fastelavn", "Pinse", "Påske", "Helligtrekonger", "Lucia", "Kyndelmisse"]},
+    {"category": "Jul & Traditioner", "q": "Hvilken dato går man Luciaoptog i Danmark?", "ans": "13. december", "wrongs": ["6. december", "1. december", "20. december", "15. december", "10. december", "21. december"]},
+    {"category": "Jul & Traditioner", "q": "Hvad hedder den berømte danske julesang, der starter med 'Højt fra træets...'?", "ans": "...grønne top", "wrongs": ["...hvide sne", "...gyldne stjerne", "...røde gren", "...lyse krone", "...høje spids", "...bløde nål"]},
+    {"category": "Jul & Traditioner", "q": "Hvilken højtid fejres 7 uger efter påske?", "ans": "Pinse", "wrongs": ["Kristi himmelfart", "Fastelavn", "Store bededag", "Allehelgen", "Sankt Hans", "Jul"]},
+    {"category": "Jul & Traditioner", "q": "Hvad toppes varm leverpostej klassisk med på et dansk julefrokostbord?", "ans": "Bacon og champignon", "wrongs": ["Agurk og citron", "Remoulade og ristede løg", "Rejer og dild", "Syltetøj og fløde", "Kapers og peberrod", "Ost og rød peber"]},
+    {"category": "Jul & Traditioner", "q": "Hvor mange låger er der i en klassisk dansk julekalender?", "ans": "24", "wrongs": ["12", "20", "25", "23", "26", "31"]},
+    {"category": "Jul & Traditioner", "q": "Hvad hedder dagen før 1. juledag?", "ans": "Juleaftensdag", "wrongs": ["Lillejuleaften", "2. juledag", "Helligtrekongersaften", "Nytårsaften", "Adventsdag", "Juledag"]},
+    {"category": "Jul & Traditioner", "q": "Hvilken lille, rund julekage er krydret og laves ofte i hundredvis til jul?", "ans": "Pebernød", "wrongs": ["Klejner", "Æbleskive", "Kransekage", "Fastelavnsbolle", "Romkugle", "Makron"]},
+    {"category": "Jul & Traditioner", "q": "Hvad fejrer man den 6. januar?", "ans": "Helligtrekongersdag", "wrongs": ["Kyndelmisse", "Trettendedagsaften", "Luciadag", "Mortensdag", "Sankt Hans", "Nytårsdag"]},
+    {"category": "Jul & Traditioner", "q": "Hvad hedder den kendte julekalender med Oluf, Gertrud og kartoffelavleren?", "ans": "The Julekalender", "wrongs": ["Alletiders Jul", "Nissebanden", "Cirkeline", "Jul på Slottet", "Bamses Julerejse", "Pyrus"]},
+    {"category": "Mad & Drikke", "q": "Hvilket land stammer pizza Margherita fra?", "ans": "Italien", "wrongs": ["USA", "Frankrig", "Spanien", "Grækenland", "Tyrkiet", "Portugal"]},
+    {"category": "Mad & Drikke", "q": "Hvad er hovedingrediensen i klassisk rød pesto?", "ans": "Soltørrede tomater", "wrongs": ["Basilikum", "Rødbede", "Chili", "Jordbær", "Rød peberfrugt", "Gulerod"]},
+    {"category": "Mad & Drikke", "q": "Hvilket dyr kommer mælken til ægte mozzarella di bufala fra?", "ans": "Vandbøffel", "wrongs": ["Ko", "Ged", "Får", "Kamel", "Yakokse", "Bison"]},
+    {"category": "Mad & Drikke", "q": "Hvad hedder den berømte franske dessert med sprødt karamelliseret sukkerlag på toppen?", "ans": "Crème brûlée", "wrongs": ["Tiramisu", "Panna cotta", "Profiteroles", "Mousse au chocolat", "Éclair", "Tarte Tatin"]},
+    {"category": "Mad & Drikke", "q": "Hvilken kornsort bruges primært til at brygge traditionel øl?", "ans": "Byg", "wrongs": ["Havre", "Rug", "Hirse", "Majs", "Ris", "Spelt"]},
+    {"category": "Mad & Drikke", "q": "Hvad kaldes den grønne, stærke pasta, der ofte serveres til sushi?", "ans": "Wasabi", "wrongs": ["Ingefær", "Soja", "Miso", "Tahin", "Guacamole", "Sriracha"]},
+    {"category": "Mad & Drikke", "q": "Hvilket land stammer den traditionelle ret 'paella' fra?", "ans": "Spanien", "wrongs": ["Italien", "Portugal", "Mexico", "Grækenland", "Frankrig", "Marokko"]},
+    {"category": "Mad & Drikke", "q": "Hvad er rosiner lavet af?", "ans": "Tørrede vindruer", "wrongs": ["Tørrede blommer", "Tørrede blåbær", "Tørrede tranebær", "Tørrede kirsebær", "Tørrede figner", "Tørrede ribs"]},
+    {"category": "Mad & Drikke", "q": "Hvilken frugt er 'granny smith' en kendt sort af?", "ans": "Æble", "wrongs": ["Pære", "Blomme", "Appelsin", "Vindrue", "Fersken", "Kiwi"]},
+    {"category": "Mad & Drikke", "q": "Hvad hedder den danske nationalret, der blev kåret i 2014?", "ans": "Stegt flæsk med persillesovs", "wrongs": ["Frikadeller med kartofler", "Flæskesteg med rødkål", "Smørrebrød", "Tarteletter", "Hakkebøf med bløde løg", "Brændende kærlighed"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvad er vands kogepunkt ved normalt lufttryk?", "ans": "100 °C", "wrongs": ["90 °C", "95 °C", "105 °C", "110 °C", "80 °C", "120 °C"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvad er det kemiske symbol for jern?", "ans": "Fe", "wrongs": ["Ir", "Je", "In", "Fr", "Fn", "Zn"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvilken kraft holder planeterne i kredsløb om Solen?", "ans": "Tyngdekraften", "wrongs": ["Magnetismen", "Gnidningskraften", "Centrifugalkraften", "Kernefysikken", "Lufttrykket", "Elektriciteten"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvad måler man i enheden volt?", "ans": "Elektrisk spænding", "wrongs": ["Strømstyrke", "Modstand", "Effekt", "Energi", "Frekvens", "Kapacitans"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvad er den kemiske formel for kuldioxid?", "ans": "CO2", "wrongs": ["H2O", "O2", "CH4", "N2", "NaCl", "CO"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvilket metal er flydende ved almindelig stuetemperatur?", "ans": "Kviksølv", "wrongs": ["Bly", "Tin", "Aluminium", "Zink", "Kobber", "Sølv"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvem formulerede relativitetsteorien (E = mc²)?", "ans": "Albert Einstein", "wrongs": ["Isaac Newton", "Nikola Tesla", "Marie Curie", "Stephen Hawking", "Galileo Galilei", "Niels Bohr"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvad kaldes processen, hvor planter omdanner sollys, vand og CO2 til ilt og sukker?", "ans": "Fotosyntese", "wrongs": ["Respiration", "Osmose", "Gæring", "Fordampning", "Destillation", "Forbrænding"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvad står forkortelsen 'DNA' for (på dansk/engelsk)?", "ans": "Deoxyribonukleinsyre", "wrongs": ["Dynamisk Nuklear Aktivitet", "Digital Netværks Arkitektur", "Dobbelt Nitrogen Atom", "Dybde Neural Analyse", "Di-Natrium Acetat", "Direkte Nerve Akse"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvor hurtigt bevæger lyd sig cirka i luft (ved 20 °C)?", "ans": "343 m/s", "wrongs": ["120 m/s", "500 m/s", "1.000 m/s", "100 m/s", "750 m/s", "300.000 m/s"]},
+    {"category": "Dyr & Natur", "q": "Hvor mange ben har en almindelig edderkop?", "ans": "8", "wrongs": ["6", "10", "12", "4", "14", "16"]},
+    {"category": "Dyr & Natur", "q": "Hvad hedder en hun-ræv?", "ans": "Rævinde (tæve)", "wrongs": ["So", "Ko", "Hoppe", "Høne", "Gås", "Gylt"]},
+    {"category": "Dyr & Natur", "q": "Hvilket dyr er kendt som 'skovens konge' i Skandinavien?", "ans": "Elgen", "wrongs": ["Ulven", "Bjørnen", "Krondyret", "Ræven", "Lossen", "Vildsvinet"]},
+    {"category": "Dyr & Natur", "q": "Hvilken fugl kan ikke flyve, men er en fremragende svømmer i Antarktis?", "ans": "Pingvin", "wrongs": ["Albatros", "Måge", "Pelikan", "Lunde", "Skarv", "Svane"]},
+    {"category": "Dyr & Natur", "q": "Hvad lever en kæmpepanda næsten udelukkende af?", "ans": "Bambus", "wrongs": ["Eukalyptusblade", "Bær og nødder", "Fisk", "Insekter", "Græs", "Rødder"]},
+    {"category": "Dyr & Natur", "q": "Hvor mange maver har en ko (opdelt i kamre)?", "ans": "4", "wrongs": ["1", "2", "3", "5", "6", "8"]},
+    {"category": "Dyr & Natur", "q": "Hvilket insekt producerer honning?", "ans": "Honningbi", "wrongs": ["Hveps", "Myre", "Bille", "Sommerfugl", "Guldsmed", "Græshoppe"]},
+    {"category": "Dyr & Natur", "q": "Hvad kaldes en ung hest?", "ans": "Føl", "wrongs": ["Kalv", "Lam", "Kid", "Hvalp", "Killing", "Grisling"]},
+    {"category": "Dyr & Natur", "q": "Hvilket dyr har den længste hals af alle nulevende landdyr?", "ans": "Giraf", "wrongs": ["Struds", "Kamel", "Elefant", "Lama", "Antilope", "Zebra"]},
+    {"category": "Dyr & Natur", "q": "Hvilken farve har en isbjørns hud under den hvide pels?", "ans": "Sort", "wrongs": ["Lyserød", "Hvid", "Grå", "Brun", "Blålig", "Beige"]},
+    {"category": "Danmark", "q": "Hvilken by er Danmarks næststørste målt på indbyggertal?", "ans": "Aarhus", "wrongs": ["Odense", "Aalborg", "Esbjerg", "Randers", "Kolding", "Horsens"]},
+    {"category": "Danmark", "q": "Hvad hedder broen, der forbinder Sjælland med Sverige?", "ans": "Øresundsbroen", "wrongs": ["Storebæltsbroen", "Lillebæltsbroen", "Farøbroerne", "Storstrømsbroen", "Vejlefjordbroen", "Sallingsundbroen"]},
+    {"category": "Danmark", "q": "Hvem er Danmarks konge i 2026?", "ans": "Kong Frederik 10.", "wrongs": ["Kong Christian 11.", "Kong Frederik 9.", "Prins Joachim", "Kronprins Christian", "Kong Henrik", "Kong Knud"]},
+    {"category": "Danmark", "q": "Hvilken by på Fyn er kendt som H.C. Andersens fødeby?", "ans": "Odense", "wrongs": ["Svendborg", "Nyborg", "Middelfart", "Faaborg", "Kerteminde", "Assens"]},
+    {"category": "Danmark", "q": "Hvad hedder Danmarks nationalfugl?", "ans": "Knopsvane", "wrongs": ["Sanglærke", "Stork", "Solsort", "Spurv", "Havørn", "Musvit"]},
+    {"category": "Danmark", "q": "I hvilken region ligger Herning og Aarhus?", "ans": "Region Midtjylland", "wrongs": ["Region Nordjylland", "Region Syddanmark", "Region Sjælland", "Region Hovedstaden", "Region Vestjylland", "Region Østjylland"]},
+    {"category": "Danmark", "q": "Hvad hedder de to berømte runesten ved Vejle, der kaldes 'Danmarks dåbsattest'?", "ans": "Jellingstenene", "wrongs": ["Ribe-stenene", "Glavendrupstenen", "Roskildestenene", "Hammershusstenene", "Trelleborgstenene", "Koldingstenene"]},
+    {"category": "Danmark", "q": "Hvor ligger Danmarks nordligste punkt (Grenen)?", "ans": "Ved Skagen", "wrongs": ["Ved Hirtshals", "Ved Frederikshavn", "Ved Hanstholm", "Ved Thyborøn", "Ved Løkken", "Ved Sæby"]},
+    {"category": "Danmark", "q": "Hvad hedder forlystelsesparken midt i København, der åbnede i 1843?", "ans": "Tivoli", "wrongs": ["Bakken", "Djurs Sommerland", "Fårup Sommerland", "BonBon-Land", "LEGOLAND", "Tivoli Friheden"]},
+    {"category": "Danmark", "q": "Hvor mange medlemmer sidder der i Folketinget?", "ans": "179", "wrongs": ["150", "165", "175", "180", "200", "120"]},
+    {"category": "Historie", "q": "Hvilket år blev USA uafhængigt (uafhængighedserklæringen)?", "ans": "1776", "wrongs": ["1774", "1780", "1789", "1812", "1765", "1792"]},
+    {"category": "Historie", "q": "Hvem var den sidste aktive hersker af det ptolemæiske kongerige i Egypten?", "ans": "Kleopatra", "wrongs": ["Nefertiti", "Hatshepsut", "Tutankhamon", "Ramses 2.", "Julius Cæsar", "Boudicca"]},
+    {"category": "Historie", "q": "Hvilket år begyndte 1. verdenskrig?", "ans": "1914", "wrongs": ["1912", "1916", "1918", "1909", "1911", "1915"]},
+    {"category": "Historie", "q": "Hvad hed det berømte vikingeskibsmuseum i Danmark, hvor de fem Skuldelev-skibe står?", "ans": "Vikingeskibsmuseet i Roskilde", "wrongs": ["Moesgaard Museum", "Nationalmuseet", "Ribe VikingeCenter", "Bork Vikingehavn", "Lindholm Høje", "Trelleborg"]},
+    {"category": "Historie", "q": "Hvem opdagede penicillinet i 1928?", "ans": "Alexander Fleming", "wrongs": ["Louis Pasteur", "Marie Curie", "Robert Koch", "Edward Jenner", "Charles Darwin", "Gregor Mendel"]},
+    {"category": "Historie", "q": "Hvilken berømt opdagelsesrejsende nåede Amerika i 1492?", "ans": "Christoffer Columbus", "wrongs": ["Vasco da Gama", "Ferdinand Magellan", "Marco Polo", "James Cook", "Amerigo Vespucci", "Leif den Lykkelige"]},
+    {"category": "Historie", "q": "Hvilket år blev Danmark besat af Tyskland under 2. verdenskrig?", "ans": "1940", "wrongs": ["1939", "1941", "1942", "1943", "1944", "1938"]},
+    {"category": "Historie", "q": "Hvad hed den romerske hærfører, der blev myrdet i senatet i år 44 f.Kr.?", "ans": "Julius Cæsar", "wrongs": ["Augustus", "Nero", "Caligula", "Marcus Antonius", "Brutus", "Konstantin"]},
+    {"category": "Historie", "q": "Hvor stod den berømte mur, der adskilte Øst- og Vesttyskland?", "ans": "Berlin", "wrongs": ["München", "Hamburg", "Frankfurt", "Wien", "Prag", "Köln"]},
+    {"category": "Historie", "q": "Hvilken dansk konge indførte kristendommen i Danmark ifølge Jellingstenen?", "ans": "Harald Blåtand", "wrongs": ["Gorm den Gamle", "Svend Tveskæg", "Knud den Store", "Valdemar Sejr", "Christian 4.", "Frederik 2."]},
+    {"category": "Biler & Transport", "q": "Hvilket land stammer bilmærket Toyota fra?", "ans": "Japan", "wrongs": ["Sydkorea", "Kina", "USA", "Tyskland", "Thailand", "Taiwan"]},
+    {"category": "Biler & Transport", "q": "Hvad hedder det berømte japanske højhastighedstog?", "ans": "Shinkansen", "wrongs": ["TGV", "ICE", "Eurostar", "Maglev-X", "X2000", "Orientekspressen"]},
+    {"category": "Biler & Transport", "q": "Hvilken farve har baglygterne på en bil, når man træder på bremsen?", "ans": "Rød", "wrongs": ["Hvid", "Gul", "Orange", "Blå", "Grøn", "Lilla"]},
+    {"category": "Biler & Transport", "q": "Hvad står forkortelsen 'EV' for i bilverdenen?", "ans": "Electric Vehicle", "wrongs": ["Engine Velocity", "Eco Vision", "Extra Voltage", "Euro Van", "Exhaust Valve", "Energy Vehicle"]},
+    {"category": "Biler & Transport", "q": "Hvilket dyr er på Lamborghini-logoet?", "ans": "En tyr", "wrongs": ["En hest", "En løve", "En ørn", "En slange", "En panter", "En vædder"]},
+    {"category": "Biler & Transport", "q": "Hvor mange hjul har en standard personbil i kontakt med vejen under kørsel?", "ans": "4", "wrongs": ["2", "3", "5", "6", "8", "10"]},
+    {"category": "Biler & Transport", "q": "Hvad hedder den kendte franske bilproducent med en løve i logoet?", "ans": "Peugeot", "wrongs": ["Renault", "Citroën", "DS", "Bugatti", "Alpine", "Dacia"]},
+    {"category": "Biler & Transport", "q": "Hvad måler man i enheden 'kWh' på en elbil?", "ans": "Batteriets energikapacitet", "wrongs": ["Tophastigheden", "Hestekræfterne", "Dæktrykket", "Vægten", "Ladetiden", "Motorvolumen"]},
+    {"category": "Biler & Transport", "q": "Hvilken side af vejen kører man i i Storbritannien?", "ans": "Venstre side", "wrongs": ["Højre side", "Midten", "Begge sider", "Kun venstre på motorvej", "Kun højre i byer", "Skifter hver måned"]},
+    {"category": "Biler & Transport", "q": "Hvad hedder Danmarks største lufthavn?", "ans": "Københavns Lufthavn (Kastrup)", "wrongs": ["Billund Lufthavn", "Aalborg Lufthavn", "Aarhus Airport", "Bornholms Lufthavn", "Midtjyllands Lufthavn", "Esbjerg Lufthavn"]},
+    {"category": "Gaming & Tech", "q": "Hvilket firma står bag spilkonsollen Xbox?", "ans": "Microsoft", "wrongs": ["Sony", "Nintendo", "Apple", "Google", "Valve", "Sega"]},
+    {"category": "Gaming & Tech", "q": "Hvad hedder den hurtige, blå pindsvine-figur fra Sega?", "ans": "Sonic", "wrongs": ["Tails", "Knuckles", "Shadow", "Mario", "Crash", "Spyro"]},
+    {"category": "Gaming & Tech", "q": "I hvilket populært battle royale-spil hopper 100 spillere ud fra en flyvende 'Battle Bus'?", "ans": "Fortnite", "wrongs": ["PUBG", "Apex Legends", "Call of Duty: Warzone", "Minecraft", "Valorant", "Overwatch"]},
+    {"category": "Gaming & Tech", "q": "Hvad står forkortelsen 'RAM' for i en computer?", "ans": "Random Access Memory", "wrongs": ["Read All Memory", "Rapid Action Module", "Remote Access Machine", "Real Array Memory", "Run Application Mode", "Ready Access Main"]},
+    {"category": "Gaming & Tech", "q": "Hvilket firma laver iPhone?", "ans": "Apple", "wrongs": ["Samsung", "Google", "OnePlus", "Sony", "Xiaomi", "Nokia"]},
+    {"category": "Gaming & Tech", "q": "Hvad hedder det klassiske puslespil med faldende brikker (tetrominoer) fra 1984?", "ans": "Tetris", "wrongs": ["Pac-Man", "Breakout", "Pong", "Snake", "Minesweeper", "Arkanoid"]},
+    {"category": "Gaming & Tech", "q": "Hvad står 'PDF' for?", "ans": "Portable Document Format", "wrongs": ["Public Data File", "Print Document Form", "Personal Digital File", "Programmed Data Format", "Primary Doc File", "Protected Data Folder"]},
+    {"category": "Gaming & Tech", "q": "Hvilken farve har Marios bror Luigi på sin kasket og trøje?", "ans": "Grøn", "wrongs": ["Rød", "Blå", "Gul", "Lilla", "Orange", "Hvid"]},
+    {"category": "Gaming & Tech", "q": "Hvad kaldes den lille enhed, der trådløst forbinder en computer eller telefon til internettet i hjemmet?", "ans": "Router", "wrongs": ["Printer", "Scanner", "Monitor", "CPU", "Harddisk", "Switchboard"]},
+    {"category": "Gaming & Tech", "q": "Hvilken platform er verdens største til videodeling og ejet af Google?", "ans": "YouTube", "wrongs": ["Vimeo", "Twitch", "TikTok", "Dailymotion", "Netflix", "Rumble"]},
+    {"category": "Rummet", "q": "Hvilken planet er tættest på Jorden i gennemsnit — og kendt som vores 'tvillingeplanet' i størrelse?", "ans": "Venus", "wrongs": ["Mars", "Merkur", "Jupiter", "Saturn", "Uranus", "Neptun"]},
+    {"category": "Rummet", "q": "Hvor mange planeter er der i vores solsystem (siden 2006)?", "ans": "8", "wrongs": ["7", "9", "10", "6", "11", "12"]},
+    {"category": "Rummet", "q": "Hvad hedder den stjerne, der er tættest på Jorden?", "ans": "Solen", "wrongs": ["Proxima Centauri", "Sirius", "Nordstjernen", "Betelgeuse", "Vega", "Alpha Centauri"]},
+    {"category": "Rummet", "q": "Hvad hedder rumfærgen/missionen, der landede de første mennesker på Månen i 1969?", "ans": "Apollo 11", "wrongs": ["Apollo 13", "Apollo 1", "Voyager 1", "Sputnik 1", "Gemini 4", "Artemis 1"]},
+    {"category": "Rummet", "q": "Hvad kaldes en iskold 'beskidt snebold' i rummet, der får en lysende hale, når den nærmer sig Solen?", "ans": "Komet", "wrongs": ["Asteroide", "Meteor", "Planet", "Satellit", "Stjernetåge", "Pulsar"]},
+    {"category": "Rummet", "q": "Hvilken planet er kendt for sin 'Store Røde Plet' — en kæmpe storm?", "ans": "Jupiter", "wrongs": ["Mars", "Saturn", "Neptun", "Uranus", "Venus", "Merkur"]},
+    {"category": "Rummet", "q": "Hvad kaldes en måneformørkelse, hvor Månen kommer helt ind i Jordens skygge og ofte ser rødlig ud?", "ans": "Blodmåne", "wrongs": ["Nymåne", "Supermåne", "Halvmåne", "Blå måne", "Solformørkelse", "Sort måne"]},
+    {"category": "Rummet", "q": "Hvilken planet roterer 'på siden' i forhold til de andre planeter i solsystemet?", "ans": "Uranus", "wrongs": ["Neptun", "Saturn", "Venus", "Jupiter", "Mars", "Merkur"]},
+    {"category": "Rummet", "q": "Hvad hedder det berømte rumteleskop, der blev opsendt i 1990 og stadig tager billeder af rummet?", "ans": "Hubble", "wrongs": ["James Webb", "Kepler", "Chandra", "Spitzer", "Galileo", "Cassini"]},
+    {"category": "Rummet", "q": "Hvilket land opsendte den første kunstige satellit 'Sputnik 1' i 1957?", "ans": "Sovjetunionen", "wrongs": ["USA", "Kina", "Frankrig", "Storbritannien", "Tyskland", "Japan"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvilket organ styrer kroppens nervesystem, tanker og hukommelse?", "ans": "Hjernen", "wrongs": ["Hjertet", "Leveren", "Lungerne", "Rygmarven", "Mavesækken", "Nyrerne"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvor mange sanser taler man traditionelt om, at et menneske har?", "ans": "5", "wrongs": ["4", "6", "7", "3", "8", "9"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvilken type tænder bruger vi primært til at bide af med forrest i munden?", "ans": "Fortænder", "wrongs": ["Kindtænder", "Hjørnetænder", "Visdomstænder", "Mælketænder", "Præmolarer", "Baktænder"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvad kaldes det røde farvestof i blodet, der transporterer ilt?", "ans": "Hæmoglobin", "wrongs": ["Klorofyl", "Melanin", "Insulin", "Adrenalin", "Keratin", "Kollagen"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvor mange lunger har et menneske?", "ans": "2", "wrongs": ["1", "3", "4", "5", "6", "0"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvilket vitamin findes der særligt meget af i appelsiner og citroner?", "ans": "C-vitamin", "wrongs": ["A-vitamin", "B12-vitamin", "D-vitamin", "E-vitamin", "K-vitamin", "Jern"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvad kaldes kroppens største muskel (målt på volumen)?", "ans": "Den store baldemuskel (gluteus maximus)", "wrongs": ["Lårmusklen", "Hjertet", "Biceps", "Lægmusklen", "Tungen", "Rygmusklen"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvilken funktion har de hvide blodlegemer primært?", "ans": "Bekæmper infektioner (immunforsvaret)", "wrongs": ["Transporterer ilt", "Får blodet til at størkne", "Fordøjer mad", "Danner hormoner", "Lagrer fedt", "Producerer galde"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvad er den anbefalede mængde søvn for de fleste voksne pr. nat?", "ans": "7–9 timer", "wrongs": ["4–5 timer", "5–6 timer", "10–12 timer", "3–4 timer", "12–14 timer", "6 timer præcis"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvor mange ribben-par har et menneske normalt?", "ans": "12 par (24 ribben)", "wrongs": ["8 par", "10 par", "14 par", "16 par", "6 par", "20 par"]},
+    {"category": "Blandet & Sjov", "q": "Hvilken farve har en klassisk smølf?", "ans": "Blå", "wrongs": ["Grøn", "Rød", "Gul", "Lilla", "Orange", "Hvid"]},
+    {"category": "Blandet & Sjov", "q": "Hvad hedder Anders Ands tre nevøer på dansk?", "ans": "Rip, Rap og Rup", "wrongs": ["Ole, Dole og Doffen", "Kvik, Kvak og Kvok", "Bim, Bam og Bus", "Pif, Paf og Puf", "Tik, Tak og Tok", "Chip, Chap og Chup"]},
+    {"category": "Blandet & Sjov", "q": "Hvor mange felter er der på et almindeligt skakbræt?", "ans": "64", "wrongs": ["48", "56", "72", "81", "32", "100"]},
+    {"category": "Blandet & Sjov", "q": "Hvilken berømt forfatter skrev 'Charlie og chokoladefabrikken'?", "ans": "Roald Dahl", "wrongs": ["Astrid Lindgren", "H.C. Andersen", "J.K. Rowling", "Enid Blyton", "Michael Ende", "Lewis Carroll"]},
+    {"category": "Blandet & Sjov", "q": "Hvad kaldes det klassiske spil med 54 træklodser, hvor man bygger et tårn og trækker brikker ud?", "ans": "Jenga (Klodsmajor)", "wrongs": ["Uno", "Yatzy", "Ludo", "Mikado", "Domino", "Kalaha"]},
+    {"category": "Blandet & Sjov", "q": "Hvad er den højeste kombination i spillet Yatzy?", "ans": "Yatzy (5 ens)", "wrongs": ["Fuldt hus", "Stor straight", "4 ens", "Lille straight", "2 par", "Chance"]},
+    {"category": "Blandet & Sjov", "q": "Hvilken superhelt bliver bidt af en radioaktiv edderkop?", "ans": "Spider-Man", "wrongs": ["Batman", "Superman", "Iron Man", "Hulk", "Ant-Man", "Wolverine"]},
+    {"category": "Blandet & Sjov", "q": "Hvad hedder den kendte tegneseriekat, der elsker lasagne og hader mandage?", "ans": "Garfield", "wrongs": ["Tom", "Sylvester", "Felix", "Simba", "Heathcliff", "Puss"]},
+    {"category": "Blandet & Sjov", "q": "Hvilken farve har en klassisk dansk postkasse?", "ans": "Rød", "wrongs": ["Gul", "Blå", "Grøn", "Sort", "Hvid", "Orange"]},
+    {"category": "Blandet & Sjov", "q": "Hvilken figur bor i en ananas på bunden af havet?", "ans": "SvampeBob Firkant", "wrongs": ["Patrick Søstjerne", "Blækvard", "Hr. Krabbe", "Nemo", "Dory", "Ariel"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvem har skrevet eventyret om 'Rødhætte' (i den mest kendte udgave)?", "ans": "Brødrene Grimm", "wrongs": ["H.C. Andersen", "Astrid Lindgren", "Charles Dickens", "Roald Dahl", "Lewis Carroll", "J.R.R. Tolkien"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvad hedder den unge pige, der falder ned i et kaninhul til Eventyrland?", "ans": "Alice", "wrongs": ["Dorothy", "Wendy", "Belle", "Clara", "Askepot", "Snehvide"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvem skrev romanen 'Ringenes Herre'?", "ans": "J.R.R. Tolkien", "wrongs": ["C.S. Lewis", "George R.R. Martin", "J.K. Rowling", "Terry Pratchett", "Philip Pullman", "Rick Riordan"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvad taber Askepot på slottets trappe ved midnat?", "ans": "En glassko", "wrongs": ["En ring", "En krone", "En handske", "En ørering", "En taske", "En halskæde"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvilken forfatter har skrevet 'Emil fra Lønneberg'?", "ans": "Astrid Lindgren", "wrongs": ["Tove Jansson", "Ole Lund Kirkegaard", "H.C. Andersen", "Selma Lagerlöf", "Roald Dahl", "Bjarne Reuter"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvad hedder drengen, der aldrig bliver voksen i J.M. Barries historie?", "ans": "Peter Pan", "wrongs": ["Oliver Twist", "Pinocchio", "Mowgli", "Tom Sawyer", "Harry Potter", "Aladdin"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvad hedder trædukken, hvis næse vokser, når han lyver?", "ans": "Pinocchio", "wrongs": ["Geppetto", "Pelle", "Krumme", "Bastian", "Gummi-Tarzan", "Nils"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvem skrev 'Junglebogen'?", "ans": "Rudyard Kipling", "wrongs": ["Jack London", "Mark Twain", "Jules Verne", "Robert Louis Stevenson", "H.C. Andersen", "Arthur Conan Doyle"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvad hedder den berømte detektiv fra Baker Street 221B?", "ans": "Sherlock Holmes", "wrongs": ["Hercule Poirot", "Miss Marple", "Tintin", "Philip Marlowe", "Kurt Wallander", "Carl Mørck"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvem skrev 'Gummi-Tarzan' og 'Hodja fra Pjort'?", "ans": "Ole Lund Kirkegaard", "wrongs": ["Bjarne Reuter", "Dennis Jürgensen", "Søren Kierkegaard", "Halfdan Rasmussen", "Benny Andersen", "Jakob Martin Strid"]},
+    {"category": "Sprog & Ordsprog", "q": "Fuldfør ordsproget: 'Ingen roser uden...'", "ans": "...torne", "wrongs": ["...vand", "...blade", "...duft", "...sol", "...rødder", "...farver"]},
+    {"category": "Sprog & Ordsprog", "q": "Hvad betyder udtrykket 'at slå to fluer med ét smæk'?", "ans": "At klare to ting på én gang", "wrongs": ["At være meget hurtig", "At lave en fejl", "At give op", "At være for sent på den", "At vinde et spil", "At være uheldig"]},
+    {"category": "Sprog & Ordsprog", "q": "Hvad betyder ordet 'synonym'?", "ans": "Et ord med samme betydning", "wrongs": ["Et ord med modsat betydning", "Et meget langt ord", "Et låneord", "Et forkortet ord", "Et navneord", "Et rimord"]},
+    {"category": "Sprog & Ordsprog", "q": "Fuldfør ordsproget: 'Morgenstund har guld i...'", "ans": "...mund", "wrongs": ["...hånd", "...skov", "...seng", "...sol", "...lomme", "...tid"]},
+    {"category": "Sprog & Ordsprog", "q": "Hvad kaldes et ord, der staves ens forfra og bagfra (fx 'regninger')?", "ans": "Palindrom", "wrongs": ["Anagram", "Metafor", "Homonym", "Akronym", "Allitteration", "Synonym"]},
+    {"category": "Sprog & Ordsprog", "q": "Hvilket sprog taler man officielt i Brasilien?", "ans": "Portugisisk", "wrongs": ["Spansk", "Fransk", "Italiensk", "Engelsk", "Brasiliansk", "Hollandsk"]},
+    {"category": "Sprog & Ordsprog", "q": "Fuldfør ordsproget: 'Når katten er ude, spiller musene på...'", "ans": "...bordet", "wrongs": ["...gulvet", "...loftet", "...tagene", "...vejen", "...stolen", "...sofaen"]},
+    {"category": "Sprog & Ordsprog", "q": "Hvad betyder 'at have is i maven'?", "ans": "At bevare roen under pres", "wrongs": ["At fryse meget", "At have ondt i maven", "At spise for hurtigt", "At være sulten", "At være bange", "At være sur"]},
+    {"category": "Sprog & Ordsprog", "q": "Hvad hedder 'tak' på spansk?", "ans": "Gracias", "wrongs": ["Grazie", "Merci", "Obrigado", "Danke", "Arigato", "Dziękuję"]},
+    {"category": "Sprog & Ordsprog", "q": "Fuldfør ordsproget: 'Øvelse gør...'", "ans": "...mester", "wrongs": ["...klog", "...stærk", "...hurtig", "...glad", "...rig", "...træt"]},
+    {"category": "Opfindelser & Design", "q": "Hvem opfandt den første kommercielt succesfulde glødepære (patenteret i 1879)?", "ans": "Thomas Edison", "wrongs": ["Nikola Tesla", "Alexander Graham Bell", "Benjamin Franklin", "James Watt", "Michael Faraday", "Guglielmo Marconi"]},
+    {"category": "Opfindelser & Design", "q": "Hvem krediteres for at have opfundet telefonen i 1876?", "ans": "Alexander Graham Bell", "wrongs": ["Thomas Edison", "Samuel Morse", "Guglielmo Marconi", "Nikola Tesla", "Alan Turing", "Henry Ford"]},
+    {"category": "Opfindelser & Design", "q": "Hvilken dansk designer skabte den berømte stol 'Ægget' og 'Svanen'?", "ans": "Arne Jacobsen", "wrongs": ["Hans J. Wegner", "Børge Mogensen", "Poul Henningsen", "Verner Panton", "Finn Juhl", "Kay Bojesen"]},
+    {"category": "Opfindelser & Design", "q": "Hvad er Poul Henningsen (PH) mest berømt for at have designet?", "ans": "Lamper", "wrongs": ["Stole", "Biler", "Ure", "Vaser", "Bygninger", "Cykler"]},
+    {"category": "Opfindelser & Design", "q": "Hvilken dansker opfandt den berømte træ-abe i 1951?", "ans": "Kay Bojesen", "wrongs": ["Arne Jacobsen", "Ole Kirk Christiansen", "Georg Jensen", "Bjørn Wiinblad", "Hans J. Wegner", "Poul Kjærholm"]},
+    {"category": "Opfindelser & Design", "q": "Hvem opfandt bogtrykkerkunsten med løse typer i Europa omkring 1440?", "ans": "Johannes Gutenberg", "wrongs": ["Leonardo da Vinci", "Galileo Galilei", "Isaac Newton", "Martin Luther", "Marco Polo", "Benjamin Franklin"]},
+    {"category": "Opfindelser & Design", "q": "Hvilke to amerikanske brødre gennemførte den første motoriserede flyvning i 1903?", "ans": "Brødrene Wright", "wrongs": ["Brødrene Lumière", "Brødrene Grimm", "Brødrene Montgolfier", "Brødrene Marx", "Brødrene Warner", "Brødrene Ring"]},
+    {"category": "Opfindelser & Design", "q": "Hvem opfandt dynamitten og stiftede de berømte freds- og videnskabspriser?", "ans": "Alfred Nobel", "wrongs": ["Marie Curie", "Albert Einstein", "Louis Pasteur", "Gustaf Dalén", "Carl von Linné", "Nikola Tesla"]},
+    {"category": "Opfindelser & Design", "q": "Hvad opfandt danske Ole Kirk Christiansen i Billund?", "ans": "LEGO", "wrongs": ["VELUX", "Danfoss", "Grundfos", "B&O", "ECCO", "Carlsberg"]},
+    {"category": "Opfindelser & Design", "q": "Hvilken opfindelse blev svenske Nils Bohlin berømt for i 1959 hos Volvo?", "ans": "Trepunktsselen (sikkerhedsselen)", "wrongs": ["Airbagen", "ABS-bremsen", "Vinduesviskeren", "Katalysatoren", "Fartpiloten", "Ratlåsen"]},
+    {"category": "Mytologi & Religion", "q": "Hvad hedder tordenguden i nordisk mytologi?", "ans": "Thor", "wrongs": ["Odin", "Loke", "Frej", "Balder", "Heimdal", "Tyr"]},
+    {"category": "Mytologi & Religion", "q": "Hvad hedder Thors berømte hammer?", "ans": "Mjølner", "wrongs": ["Gungner", "Excalibur", "Stormbreaker", "Gram", "Skofnung", "Tirfing"]},
+    {"category": "Mytologi & Religion", "q": "Hvor mange ben har Odins hest Sleipner?", "ans": "8", "wrongs": ["4", "6", "10", "2", "5", "12"]},
+    {"category": "Mytologi & Religion", "q": "Hvad hedder den øverste gud i græsk mytologi?", "ans": "Zeus", "wrongs": ["Poseidon", "Hades", "Apollon", "Ares", "Hermes", "Athena"]},
+    {"category": "Mytologi & Religion", "q": "Hvad hedder verdens hellige skrift i kristendommen?", "ans": "Bibelen", "wrongs": ["Koranen", "Toraen", "Vedaerne", "Tripitaka", "Eddaen", "Talmud"]},
+    {"category": "Mytologi & Religion", "q": "Hvem er havets gud i græsk mytologi?", "ans": "Poseidon", "wrongs": ["Zeus", "Hades", "Neptun", "Hermes", "Hefaistos", "Dionysos"]},
+    {"category": "Mytologi & Religion", "q": "Hvad hedder den frygtindgydende kæmpeulv i nordisk mytologi?", "ans": "Fenrisulven", "wrongs": ["Midgårdsormen", "Garm", "Skoll", "Hati", "Gere", "Freke"]},
+    {"category": "Mytologi & Religion", "q": "Hvad hedder krigernes hal i Asgård, hvor Odin bor?", "ans": "Valhal", "wrongs": ["Midgård", "Helheim", "Jotunheim", "Folkvang", "Bifrost", "Yggdrasil"]},
+    {"category": "Mytologi & Religion", "q": "Hvad kaldes regnbuebroen mellem Midgård og Asgård?", "ans": "Bifrost", "wrongs": ["Yggdrasil", "Valhal", "Mimer", "Ginnungagap", "Ragnarok", "Niflheim"]},
+    {"category": "Mytologi & Religion", "q": "Hvem er kærlighedens gudinde i græsk mytologi?", "ans": "Afrodite", "wrongs": ["Hera", "Athena", "Artemis", "Demeter", "Persefone", "Freja"]},
+    {"category": "Vejr & Klima", "q": "Hvilket instrument bruger man til at måle temperatur?", "ans": "Termometer", "wrongs": ["Barometer", "Anemometer", "Hygrometer", "Regnmåler", "Kompas", "Seismograf"]},
+    {"category": "Vejr & Klima", "q": "Hvad måler et barometer?", "ans": "Lufttryk", "wrongs": ["Temperatur", "Vindhastighed", "Luftfugtighed", "Nedbør", "Soltimer", "UV-indeks"]},
+    {"category": "Vejr & Klima", "q": "Ved hvilken temperatur fryser rent vand til is (ved normalt tryk)?", "ans": "0 °C", "wrongs": ["-1 °C", "-5 °C", "1 °C", "4 °C", "-10 °C", "2 °C"]},
+    {"category": "Vejr & Klima", "q": "Hvad kaldes den kraftige elektriske udladning, vi ser under et tordenvejr?", "ans": "Lyn", "wrongs": ["Torden", "Hagl", "Tornado", "Orkan", "Regnbue", "Nordlys"]},
+    {"category": "Vejr & Klima", "q": "Hvilken vindstyrke er den højeste på Beaufort-skalaen (over 32,6 m/s)?", "ans": "Orkan", "wrongs": ["Storm", "Stærk storm", "Kuling", "Stiv kuling", "Brise", "Tornado"]},
+    {"category": "Vejr & Klima", "q": "Hvad kaldes de frosne vanddråber, der falder fra himlen som små iskugler?", "ans": "Hagl", "wrongs": ["Sne", "Slud", "Rim", "Dug", "Tåge", "Støvregn"]},
+    {"category": "Vejr & Klima", "q": "Hvad hedder den danske vejrtjeneste (forkortet)?", "ans": "DMI", "wrongs": ["SMHI", "YR", "NOAA", "BBC", "DME", "VMI"]},
+    {"category": "Vejr & Klima", "q": "Hvilken årstid kommer lige efter foråret?", "ans": "Sommer", "wrongs": ["Efterår", "Vinter", "Monsun", "Tørketid", "Frosttid", "Skudår"]},
+    {"category": "Vejr & Klima", "q": "Hvad kaldes det fænomen, hvor himlen lyser grønt og lilla nær Nordpolen?", "ans": "Nordlys (Aurora Borealis)", "wrongs": ["Regnbue", "Morild", "Sydlys", "Luftspejling", "Halo", "Stjerneskud"]},
+    {"category": "Vejr & Klima", "q": "Hvad kaldes den opvarmning af Jorden, der skyldes gasser som CO2 i atmosfæren?", "ans": "Drivhuseffekten", "wrongs": ["Ozonhullet", "El Niño", "Golfstrømmen", "Fotosyntesen", "Tidevand", "Vindstille"]},
+    {"category": "Almen viden", "q": "Hvad kaldes den valuta, man bruger i Sverige?", "ans": "Svensk krone", "wrongs": ["Euro", "Norsk krone", "Mark", "Daler", "Øre", "Franc"]},
+    {"category": "Almen viden", "q": "Hvor mange uger er der i et helt år?", "ans": "52", "wrongs": ["48", "50", "54", "56", "44", "60"]},
+    {"category": "Almen viden", "q": "Hvilken retning peger en kompasnål mod?", "ans": "Nord", "wrongs": ["Syd", "Øst", "Vest", "Nordøst", "Sydvest", "Mod solen"]},
+    {"category": "Almen viden", "q": "Hvad står forkortelsen 'VIP' for?", "ans": "Very Important Person", "wrongs": ["Very Intelligent Person", "Verified Identity Pass", "Virtual Internet Protocol", "Visual Image Player", "Value In Progress", "Very Interesting Place"]},
+    {"category": "Almen viden", "q": "Hvor mange sider har en klassisk femkant (pentagon)?", "ans": "5", "wrongs": ["4", "6", "7", "8", "9", "3"]},
+    {"category": "Almen viden", "q": "Hvad er hovedfarverne i det traditionelle farvehjul for maling?", "ans": "Rød, gul og blå", "wrongs": ["Rød, grøn og blå", "Grøn, lilla og orange", "Sort, hvid og grå", "Gul, blå og grøn", "Rød, gul og sort", "Blå, lilla og rød"]},
+    {"category": "Almen viden", "q": "Hvor mange gram er der på ét kilogram?", "ans": "1.000", "wrongs": ["100", "500", "2.000", "10.000", "250", "1.500"]},
+    {"category": "Almen viden", "q": "Hvad kaldes en person, der ikke spiser kød?", "ans": "Vegetar", "wrongs": ["Kødæder", "Frugtar", "Altæder", "Pescetar", "Botaniker", "Gastronom"]},
+    {"category": "Almen viden", "q": "Hvilket romertal står for tallet 100?", "ans": "C", "wrongs": ["L", "D", "M", "X", "V", "IC"]},
+    {"category": "Almen viden", "q": "Hvor mange milliliter er der i én liter?", "ans": "1.000", "wrongs": ["100", "500", "10.000", "250", "750", "2.000"]},
+    {"category": "Almen viden", "q": "Hvad kaldes det, når man sælger noget til den højestbydende?", "ans": "Auktion", "wrongs": ["Lotteri", "Udsalg", "Byttehandel", "Rabat", "Børs", "Messe"]},
+    {"category": "Almen viden", "q": "Hvor mange måneder har præcis 31 dage?", "ans": "7", "wrongs": ["5", "6", "8", "4", "9", "10"]},
+    {"category": "Almen viden", "q": "Hvilken farve har en smaragd?", "ans": "Grøn", "wrongs": ["Rød", "Blå", "Gul", "Lilla", "Hvid", "Sort"]},
+    {"category": "Almen viden", "q": "Hvad står forkortelsen 'SMS' for?", "ans": "Short Message Service", "wrongs": ["Simple Mail System", "Smart Mobile Signal", "Send Message Swift", "Standard Media Service", "Secure Mobile System", "Short Mail Send"]},
+    {"category": "Almen viden", "q": "Hvor mange centimeter er der på én meter?", "ans": "100", "wrongs": ["10", "50", "1.000", "120", "200", "60"]},
+    {"category": "Almen viden", "q": "Hvilken ædelsten er klassisk rød?", "ans": "Rubin", "wrongs": ["Safir", "Smaragd", "Ametyst", "Topas", "Turkis", "Rav"]},
+    {"category": "Almen viden", "q": "Hvad kaldes læren om jordskorpen og bjergarter?", "ans": "Geologi", "wrongs": ["Geografi", "Astronomi", "Biologi", "Botanik", "Zoologi", "Økologi"]},
+    {"category": "Almen viden", "q": "Hvor mange år er der i et århundrede?", "ans": "100", "wrongs": ["10", "50", "1.000", "25", "200", "500"]},
+    {"category": "Almen viden", "q": "Hvad betyder 'et dusin'?", "ans": "12", "wrongs": ["6", "10", "14", "20", "24", "16"]},
+    {"category": "Almen viden", "q": "Hvilket metal er mest kendt for at have farven rødbrun og bruges i elledninger?", "ans": "Kobber", "wrongs": ["Aluminium", "Jern", "Zink", "Sølv", "Bly", "Tin"]},
+    {"category": "Almen viden", "q": "Hvad kaldes en bog med landkort?", "ans": "Atlas", "wrongs": ["Leksikon", "Ordbog", "Almanak", "Journal", "Katalog", "Manuskript"]},
+    {"category": "Almen viden", "q": "Hvor mange grader er der i en hel cirkel?", "ans": "360°", "wrongs": ["180°", "90°", "270°", "400°", "300°", "720°"]},
+    {"category": "Almen viden", "q": "Hvad er valutaen i Schweiz?", "ans": "Schweizerfranc", "wrongs": ["Euro", "Mark", "Krone", "Pund", "Dollar", "Lira"]},
+    {"category": "Almen viden", "q": "Hvilket romertal står for tallet 1.000?", "ans": "M", "wrongs": ["C", "D", "L", "K", "X", "V"]},
+    {"category": "Almen viden", "q": "Hvad kaldes den græske bogstav 'π', som bruges til at beregne cirkler?", "ans": "Pi", "wrongs": ["Alfa", "Beta", "Omega", "Delta", "Sigma", "Gamma"]},
+    {"category": "Almen viden", "q": "Hvor mange brikker starter én spiller med i skak?", "ans": "16", "wrongs": ["12", "14", "18", "20", "8", "32"]},
+    {"category": "Almen viden", "q": "Hvad betyder forkortelsen 'SOS' ofte i praksis som nødsignal?", "ans": "Save Our Souls", "wrongs": ["Send Out Ships", "Stop Our Speed", "Signal Of Safety", "Start Over Soon", "Save Our Supplies", "Search Over Sea"]},
+    {"category": "Almen viden", "q": "Hvilken finger sidder vielsesringen traditionelt på i Danmark?", "ans": "Højre ringfinger", "wrongs": ["Venstre pegefinger", "Højre langefinger", "Venstre lillefinger", "Højre tommelfinger", "Venstre tommelfinger", "Højre pegefinger"]},
+    {"category": "Film & Musik", "q": "Hvad hedder den lille, søde robot i Pixar-filmen 'WALL-E's veninde?", "ans": "EVE", "wrongs": ["ADA", "AVA", "R2D2", "MIA", "ZOE", "LUNA"]},
+    {"category": "Film & Musik", "q": "Hvem spiller hovedrollen som piraten Jack Sparrow i 'Pirates of the Caribbean'?", "ans": "Johnny Depp", "wrongs": ["Orlando Bloom", "Brad Pitt", "Tom Cruise", "Robert Downey Jr.", "Hugh Jackman", "Keanu Reeves"]},
+    {"category": "Film & Musik", "q": "Hvilken dansk sangerinde sang 'Kun for mig'?", "ans": "Medina", "wrongs": ["Oh Land", "MØ", "Sanne Salomonsen", "Hanne Boel", "Aura Dione", "Drew Sycamore"]},
+    {"category": "Film & Musik", "q": "Hvad hedder drengen, der er hovedperson i 'Toy Story'?", "ans": "Andy", "wrongs": ["Billy", "Sid", "Tommy", "Sam", "Timmy", "Max"]},
+    {"category": "Film & Musik", "q": "Hvilket instrument spiller en pianist på?", "ans": "Klaver", "wrongs": ["Violin", "Cello", "Fløjte", "Trompet", "Harpe", "Orgel"]},
+    {"category": "Film & Musik", "q": "Hvem sang 'Rolling in the Deep' og 'Hello'?", "ans": "Adele", "wrongs": ["Beyoncé", "Taylor Swift", "Rihanna", "Lady Gaga", "Katy Perry", "Sia"]},
+    {"category": "Film & Musik", "q": "Hvad hedder cowboydukken i 'Toy Story'?", "ans": "Woody", "wrongs": ["Buzz", "Rex", "Jessie", "Slinky", "Hamm", "Bullseye"]},
+    {"category": "Film & Musik", "q": "Hvilken berømt musical handler om to unge elskende, Danny og Sandy, i 1950'erne?", "ans": "Grease", "wrongs": ["Mamma Mia!", "West Side Story", "The Sound of Music", "Hairspray", "La La Land", "Dirty Dancing"]},
+    {"category": "Film & Musik", "q": "Hvem instruerede 'Ringenes Herre'-trilogien?", "ans": "Peter Jackson", "wrongs": ["Steven Spielberg", "George Lucas", "James Cameron", "Christopher Nolan", "Ridley Scott", "Tim Burton"]},
+    {"category": "Film & Musik", "q": "Hvad hedder James Bonds hemmelige agentnummer?", "ans": "007", "wrongs": ["001", "005", "008", "009", "006", "077"]},
+    {"category": "Film & Musik", "q": "Hvilket band stod bag sangen 'Smells Like Teen Spirit'?", "ans": "Nirvana", "wrongs": ["Pearl Jam", "Metallica", "Green Day", "Foo Fighters", "Oasis", "Radiohead"]},
+    {"category": "Film & Musik", "q": "Hvad hedder den lille, kloge ugle, som Harry Potter ejer?", "ans": "Hedwig", "wrongs": ["Errol", "Pigwidgeon", "Crookshanks", "Fawkes", "Scabbers", "Dobby"]},
+    {"category": "Film & Musik", "q": "Hvilken dansk popgruppe stod bag kæmpehittet 'Barbie Girl'?", "ans": "Aqua", "wrongs": ["Alphabeat", "D-A-D", "Nik & Jay", "Shu-bi-dua", "TV-2", "Safri Duo"]},
+    {"category": "Film & Musik", "q": "Hvem komponerede 'Skæbnesymfonien' (Symfoni nr. 5)?", "ans": "Ludwig van Beethoven", "wrongs": ["Wolfgang Amadeus Mozart", "Johann Sebastian Bach", "Frédéric Chopin", "Antonio Vivaldi", "Pjotr Tjajkovskij", "Franz Schubert"]},
+    {"category": "Film & Musik", "q": "Hvad hedder den onde troldmand i 'Harry Potter'?", "ans": "Lord Voldemort", "wrongs": ["Dumbledore", "Snape", "Draco Malfoy", "Sauron", "Gollum", "Bellatrix"]},
+    {"category": "Film & Musik", "q": "Hvilken farve har de små, sjove 'Minions' fra 'Grusomme mig'?", "ans": "Gul", "wrongs": ["Blå", "Grøn", "Rød", "Lilla", "Orange", "Hvid"]},
+    {"category": "Film & Musik", "q": "Hvem spiller Neo i 'The Matrix'?", "ans": "Keanu Reeves", "wrongs": ["Tom Cruise", "Will Smith", "Brad Pitt", "Matt Damon", "Leonardo DiCaprio", "Christian Bale"]},
+    {"category": "Film & Musik", "q": "Hvad hedder den berømte sang fra Disneys 'Frost', som Elsa synger?", "ans": "Lad det ske (Let It Go)", "wrongs": ["Skal vi ikke lave en snemand?", "Til sommer", "For første gang i evighed", "Alene i isen", "Følg din drøm", "Helt ny verden"]},
+    {"category": "Film & Musik", "q": "Hvilket dansk band har lavet 'Vuffeli-vov' og 'Hvalborg'?", "ans": "Shu-bi-dua", "wrongs": ["Kim Larsen", "Gasolin'", "TV-2", "Gnags", "Bamses Venner", "D-A-D"]},
+    {"category": "Film & Musik", "q": "Hvem sang 'Shape of You' og 'Perfect'?", "ans": "Ed Sheeran", "wrongs": ["Justin Bieber", "Shawn Mendes", "Bruno Mars", "Harry Styles", "Sam Smith", "The Weeknd"]},
+    {"category": "Film & Musik", "q": "Hvad hedder den lille, grønne Jedi-mester i 'Star Wars'?", "ans": "Yoda", "wrongs": ["Obi-Wan", "Luke", "Darth Vader", "Chewbacca", "Mace Windu", "Anakin"]},
+    {"category": "Film & Musik", "q": "Hvilken film handler om en klovnefisk, der leder efter sin søn i Australien?", "ans": "Find Nemo", "wrongs": ["Find Dory", "Den lille havfrue", "Stor ståhaj", "Moana", "Luca", "Happy Feet"]},
+    {"category": "Film & Musik", "q": "Hvem var forsanger i det danske rockband Gasolin'?", "ans": "Kim Larsen", "wrongs": ["Steffen Brandt", "Thomas Helmig", "Peter A.G.", "Søren Huss", "Flemming Bamse", "Rasmus Nøhr"]},
+    {"category": "Film & Musik", "q": "Hvor mange strenge har en almindelig violin?", "ans": "4", "wrongs": ["3", "5", "6", "7", "8", "2"]},
+    {"category": "Film & Musik", "q": "Hvad hedder prinsessen i Disneys 'Aladdin'?", "ans": "Jasmin", "wrongs": ["Belle", "Ariel", "Askepot", "Mulan", "Tiana", "Aurora"]},
+    {"category": "Film & Musik", "q": "Hvilken sangerinde kaldes ofte 'Poppens Dronning' og sang 'Like a Virgin'?", "ans": "Madonna", "wrongs": ["Cher", "Whitney Houston", "Britney Spears", "Celine Dion", "Janet Jackson", "Cyndi Lauper"]},
+    {"category": "Film & Musik", "q": "Hvad hedder den gigantiske abe, der klatrer op ad Empire State Building?", "ans": "King Kong", "wrongs": ["Godzilla", "Donkey Kong", "Tarzan", "Caesar", "Mighty Joe", "Gorgo"]},
+    {"category": "Film & Musik", "q": "Hvilket instrument er en trompet et eksempel på?", "ans": "Messingblæser", "wrongs": ["Træblæser", "Stryger", "Slagtøj", "Tangentinstrument", "Strengeinstrument", "Elektronisk"]},
+    {"category": "Geografi", "q": "Hvad er verdens længste flod i Sydamerika?", "ans": "Amazonfloden", "wrongs": ["Nilen", "Mississippi", "Orinoco", "Paraná", "Yangtze", "Kongo"]},
+    {"category": "Geografi", "q": "I hvilket land ligger Grand Canyon?", "ans": "USA", "wrongs": ["Canada", "Mexico", "Australien", "Peru", "Brasilien", "Sydafrika"]},
+    {"category": "Geografi", "q": "Hvilken bjergkæde ligger mellem Frankrig og Spanien?", "ans": "Pyrenæerne", "wrongs": ["Alperne", "Apenninerne", "Andesbjergene", "Karpaterne", "Uralbjergene", "Balkan"]},
+    {"category": "Geografi", "q": "Hvad hedder hovedøen, hvor Tokyo ligger i Japan?", "ans": "Honshu", "wrongs": ["Hokkaido", "Kyushu", "Shikoku", "Okinawa", "Taiwan", "Luzon"]},
+    {"category": "Geografi", "q": "Hvilket land er kendt for sine fjorde og midnatssol i Nordeuropa?", "ans": "Norge", "wrongs": ["Danmark", "Holland", "Belgien", "Tyskland", "Polen", "Tjekkiet"]},
+    {"category": "Geografi", "q": "Hvad er verdens største land i Sydamerika?", "ans": "Brasilien", "wrongs": ["Argentina", "Peru", "Colombia", "Chile", "Bolivia", "Venezuela"]},
+    {"category": "Geografi", "q": "Hvilken ørken ligger i det sydlige Afrika (bl.a. Botswana)?", "ans": "Kalahari", "wrongs": ["Sahara", "Gobi", "Atacama", "Mojave", "Namib", "Arabiske ørken"]},
+    {"category": "Geografi", "q": "I hvilket land finder man den berømte klippeby Petra?", "ans": "Jordan", "wrongs": ["Egypten", "Marokko", "Tyrkiet", "Israel", "Libanon", "Oman"]},
+    {"category": "Geografi", "q": "Hvilket hav grænser op til Danmarks vestkyst?", "ans": "Nordsøen (Vesterhavet)", "wrongs": ["Østersøen", "Middelhavet", "Sortehavet", "Norskehavet", "Barentshavet", "Rødehavet"]},
+    {"category": "Geografi", "q": "Hvad hedder den berømte vulkan nær Napoli i Italien?", "ans": "Vesuv", "wrongs": ["Etna", "Stromboli", "Fuji", "Kilimanjaro", "Eyjafjallajökull", "Krakatau"]},
+    {"category": "Geografi", "q": "Hvilket land har verdens næststørste areal (efter Rusland)?", "ans": "Canada", "wrongs": ["USA", "Kina", "Brasilien", "Australien", "Indien", "Argentina"]},
+    {"category": "Geografi", "q": "Hvad hedder Europas længste flod?", "ans": "Volga", "wrongs": ["Donau", "Rhinen", "Elben", "Seinen", "Loire", "Dnepr"]},
+    {"category": "Geografi", "q": "I hvilket land ligger Great Barrier Reef?", "ans": "Australien", "wrongs": ["New Zealand", "Indonesien", "Filippinerne", "Thailand", "Mexico", "Brasilien"]},
+    {"category": "Geografi", "q": "Hvilken by i USA er kendt som 'The Big Apple'?", "ans": "New York City", "wrongs": ["Los Angeles", "Chicago", "Miami", "Boston", "San Francisco", "Seattle"]},
+    {"category": "Geografi", "q": "Hvad hedder det højeste bjerg i Afrika?", "ans": "Kilimanjaro", "wrongs": ["Mount Kenya", "Atlasbjerget", "Mount Everest", "Table Mountain", "Mount Meru", "Elbrus"]},
+    {"category": "Geografi", "q": "Hvilket land ligger lige syd for Danmark?", "ans": "Tyskland", "wrongs": ["Sverige", "Norge", "Holland", "Polen", "Belgien", "Østrig"]},
+    {"category": "Geografi", "q": "Hvad hedder strædet, der adskiller Spanien fra Marokko?", "ans": "Gibraltarstrædet", "wrongs": ["Bosporus", "Beringstrædet", "Den Engelske Kanal", "Hormuzstrædet", "Øresund", "Magellanstrædet"]},
+    {"category": "Geografi", "q": "I hvilket land ligger Niagara-vandfaldene (på grænsen til USA)?", "ans": "Canada", "wrongs": ["Mexico", "Brasilien", "Argentina", "Norge", "Island", "Schweiz"]},
+    {"category": "Geografi", "q": "Hvilken ø-nation ligger øst for Afrika og er kendt for lemurer?", "ans": "Madagaskar", "wrongs": ["Sri Lanka", "Cuba", "Island", "Mauritius", "Zanzibar", "Seychellerne"]},
+    {"category": "Geografi", "q": "Hvad hedder hovedstaden i Australien?", "ans": "Canberra", "wrongs": ["Sydney", "Melbourne", "Brisbane", "Perth", "Adelaide", "Auckland"]},
+    {"category": "Geografi", "q": "Hvilket land ligger i både Europa og Asien ud over Tyrkiet?", "ans": "Rusland", "wrongs": ["Tyskland", "Frankrig", "Italien", "Sverige", "Spanien", "Polen"]},
+    {"category": "Geografi", "q": "Hvad hedder den største sø i Afrika?", "ans": "Victoriasøen", "wrongs": ["Tanganyikasøen", "Malawisøen", "Tchadsøen", "Bajkalsøen", "Nilen", "Turkanasøen"]},
+    {"category": "Geografi", "q": "I hvilket land ligger den berømte by Venedig?", "ans": "Italien", "wrongs": ["Spanien", "Grækenland", "Kroatien", "Frankrig", "Portugal", "Østrig"]},
+    {"category": "Geografi", "q": "Hvilket kontinent er verdens koldeste og mindst befolkede?", "ans": "Antarktis", "wrongs": ["Arktis", "Nordamerika", "Australien", "Europa", "Asien", "Sydamerika"]},
+    {"category": "Geografi", "q": "Hvad hedder den lange flod, der løber gennem Egypten?", "ans": "Nilen", "wrongs": ["Amazonfloden", "Eufrat", "Tigris", "Kongo", "Niger", "Zambezi"]},
+    {"category": "Geografi", "q": "Hvilken amerikansk delstat består af en øgruppe i Stillehavet?", "ans": "Hawaii", "wrongs": ["Alaska", "Florida", "Californien", "Texas", "Maine", "Oregon"]},
+    {"category": "Geografi", "q": "Hvad hedder Europas højeste bjerg i Alperne?", "ans": "Mont Blanc", "wrongs": ["Matterhorn", "Eiger", "Zugspitze", "Jungfrau", "Grossglockner", "Monte Rosa"]},
+    {"category": "Geografi", "q": "I hvilket land ligger den berømte gamle by Angkor Wat?", "ans": "Cambodja", "wrongs": ["Thailand", "Vietnam", "Laos", "Myanmar", "Indonesien", "Malaysia"]},
+    {"category": "Sport", "q": "Hvad kaldes det, når en fodboldspiller scorer et mål i sit eget net?", "ans": "Selvmål", "wrongs": ["Offside", "Straffespark", "Hattrick", "Frispark", "Hjørnespark", "Dropmål"]},
+    {"category": "Sport", "q": "Hvor mange point giver et gult kort i fodbold?", "ans": "0 (det er en advarsel)", "wrongs": ["1", "2", "3", "-1", "5", "10"]},
+    {"category": "Sport", "q": "Hvilken dansk fodboldspiller er kendt som 'Store' og spillede for både FC Barcelona og Real Madrid?", "ans": "Michael Laudrup", "wrongs": ["Brian Laudrup", "Peter Schmeichel", "Christian Eriksen", "Preben Elkjær", "Allan Simonsen", "Kasper Schmeichel"]},
+    {"category": "Sport", "q": "Hvor mange kegler står der opstillet ved starten af en bowling-runde?", "ans": "10", "wrongs": ["6", "8", "9", "12", "15", "7"]},
+    {"category": "Sport", "q": "I hvilken sport bruger man begrebet 'checkmate' (skakmat)?", "ans": "Skak", "wrongs": ["Dam", "Bridge", "Poker", "Go", "Backgammon", "Tennis"]},
+    {"category": "Sport", "q": "Hvor mange minutter varer en almindelig fodboldkamp (ekskl. tillægstid)?", "ans": "90 min.", "wrongs": ["60 min.", "70 min.", "80 min.", "100 min.", "120 min.", "45 min."]},
+    {"category": "Sport", "q": "Hvilket land har vundet flest VM-titler i herrefodbold?", "ans": "Brasilien", "wrongs": ["Tyskland", "Italien", "Argentina", "Frankrig", "Spanien", "England"]},
+    {"category": "Sport", "q": "Hvad kaldes den cirkelrunde skive, man kaster med i en atletikdisciplin?", "ans": "Diskos", "wrongs": ["Spyd", "Kugle", "Hammer", "Frisbee", "Puck", "Ring"]},
+    {"category": "Sport", "q": "I hvilken sport spiller man om 'Stanley Cup'?", "ans": "Ishockey", "wrongs": ["Basketball", "Amerikansk fodbold", "Baseball", "Fodbold", "Golf", "Tennis"]},
+    {"category": "Sport", "q": "Hvor mange spillere er der på banen ad gangen for ét håndboldhold?", "ans": "7", "wrongs": ["5", "6", "8", "9", "10", "11"]},
+    {"category": "Sport", "q": "Hvilken farve har målmandens trøje i fodbold?", "ans": "En anden farve end markspillerne", "wrongs": ["Altid sort", "Altid gul", "Altid grøn", "Altid rød", "Altid hvid", "Altid blå"]},
+    {"category": "Sport", "q": "Hvad kaldes den danske cykelrytter, der vandt VM i landevejsløb i 2019?", "ans": "Mads Pedersen", "wrongs": ["Jonas Vingegaard", "Kasper Asgreen", "Jakob Fuglsang", "Rolf Sørensen", "Michael Valgren", "Bjarne Riis"]},
+    {"category": "Sport", "q": "I hvilken sport bruger man en 'fjerbold'?", "ans": "Badminton", "wrongs": ["Tennis", "Squash", "Bordtennis", "Padel", "Golf", "Cricket"]},
+    {"category": "Sport", "q": "Hvor mange spillere er der på banen for ét basketballhold?", "ans": "5", "wrongs": ["4", "6", "7", "8", "9", "11"]},
+    {"category": "Sport", "q": "Hvad hedder den berømte amerikanske basketball-liga?", "ans": "NBA", "wrongs": ["NFL", "NHL", "MLB", "MLS", "UFC", "ATP"]},
+    {"category": "Sport", "q": "Hvilken sport dyrkes i 'Giro d'Italia'?", "ans": "Cykling", "wrongs": ["Løb", "Svømning", "Ski", "Motorsport", "Roning", "Tennis"]},
+    {"category": "Sport", "q": "Hvad kaldes det i tennis, når stillingen er 40–40?", "ans": "Deuce (lige)", "wrongs": ["Love", "Matchbold", "Tiebreak", "Advantage", "Fault", "Ace"]},
+    {"category": "Sport", "q": "Hvor mange år er der normalt mellem hvert sommer-OL?", "ans": "4 år", "wrongs": ["2 år", "3 år", "5 år", "6 år", "1 år", "8 år"]},
+    {"category": "Sport", "q": "Hvilken dansk tennisspiller vandt Australian Open i 2018?", "ans": "Caroline Wozniacki", "wrongs": ["Clara Tauson", "Holger Rune", "Kenneth Carlsen", "Frederik Løchte", "Tine Baun", "Maja Olsen"]},
+    {"category": "Sport", "q": "I hvilken sport fejer man på isen foran en glidende sten?", "ans": "Curling", "wrongs": ["Ishockey", "Kunstskøjteløb", "Bobslæde", "Hurtigløb", "Bandy", "Skiskydning"]},
+    {"category": "Sport", "q": "Hvor mange meter er det korteste officielle udendørs sprintløb ved OL?", "ans": "100 meter", "wrongs": ["50 meter", "60 meter", "200 meter", "400 meter", "80 meter", "150 meter"]},
+    {"category": "Sport", "q": "Hvad kaldes en fejl i fodbold, hvor en spiller står for tæt på modstanderens mål, når bolden spilles?", "ans": "Offside", "wrongs": ["Corner", "Indkast", "Dropbold", "Hands", "Frispark", "Tackling"]},
+    {"category": "Sport", "q": "Hvilken sport er Tiger Woods verdensberømt for?", "ans": "Golf", "wrongs": ["Tennis", "Basketball", "Baseball", "Boksning", "Svømning", "Fodbold"]},
+    {"category": "Sport", "q": "Hvor mange spillere er der på banen for ét volleyballhold?", "ans": "6", "wrongs": ["4", "5", "7", "8", "9", "10"]},
+    {"category": "Sport", "q": "Hvad hedder verdens mest kendte Formel 1-hold fra Italien med røde biler?", "ans": "Ferrari", "wrongs": ["Mercedes", "Red Bull", "McLaren", "Aston Martin", "Alpine", "Williams"]},
+    {"category": "Sport", "q": "I hvilken sport er 'knockout' (KO) en måde at vinde på?", "ans": "Boksning", "wrongs": ["Fægtning", "Judo", "Gymnastik", "Svømning", "Vægtløftning", "Skydning"]},
+    {"category": "Sport", "q": "Hvilken by var vært for sommer-OL i 2024?", "ans": "Paris", "wrongs": ["London", "Tokyo", "Los Angeles", "Rom", "Madrid", "Berlin"]},
+    {"category": "Sport", "q": "Hvad kaldes det i bordtennis, når bolden kun rammer nettet på en serv og går over?", "ans": "Net (omserv)", "wrongs": ["Fejl", "Point til modstander", "Ace", "Let-out", "Double", "Out"]},
+    {"category": "Jul & Traditioner", "q": "Hvilken dato er det 'lillejuleaften'?", "ans": "23. december", "wrongs": ["22. december", "24. december", "25. december", "21. december", "20. december", "1. december"]},
+    {"category": "Jul & Traditioner", "q": "Hvad hedder den lille, søde kage, man spiser ved nytår i Danmark?", "ans": "Kransekage", "wrongs": ["Pebernød", "Klejner", "Æbleskive", "Fastelavnsbolle", "Lagkage", "Drømmekage"]},
+    {"category": "Jul & Traditioner", "q": "Hvilken dato er det 1. juledag?", "ans": "25. december", "wrongs": ["24. december", "26. december", "23. december", "27. december", "1. januar", "20. december"]},
+    {"category": "Jul & Traditioner", "q": "Hvad kaldes den populære juleleg, hvor man slår med terning om indpakkede gaver?", "ans": "Pakkeleg", "wrongs": ["Gavejagt", "Mandelgave", "Nisseleg", "Skattejagt", "Klodsmajor", "Gæt og grimasser"]},
+    {"category": "Jul & Traditioner", "q": "Hvilken frugt sætter man ofte nelliker i som duftende julepynt?", "ans": "Appelsin", "wrongs": ["Æble", "Pære", "Banan", "Citron", "Kiwi", "Blomme"]},
+    {"category": "Jul & Traditioner", "q": "Hvad hedder den traditionelle danske julekage, der er vredet og kogt i fedt?", "ans": "Klejner", "wrongs": ["Pebernød", "Vaniljekrans", "Brunkage", "Jødekage", "Finskbrød", "Specie"]},
+    {"category": "Jul & Traditioner", "q": "Hvor bor julemanden ifølge dansk tradition?", "ans": "Grønland", "wrongs": ["Nordpolen", "Finland", "Norge", "Island", "Sverige", "Canada"]},
+    {"category": "Jul & Traditioner", "q": "Hvad hedder den kendte julesang om et barn, der er født i Betlehem?", "ans": "Et barn er født i Betlehem", "wrongs": ["Glade jul", "Dejlig er jorden", "På loftet sidder nissen", "Søren Banjomus", "Juletræet med sin pynt", "Nu har vi altså jul igen"]},
+    {"category": "Jul & Traditioner", "q": "Hvilken dato fejres nytårsaften?", "ans": "31. december", "wrongs": ["30. december", "1. januar", "29. december", "24. december", "28. december", "2. januar"]},
+    {"category": "Jul & Traditioner", "q": "Hvad hedder den lille, runde pandekagekugle, man spiser med flormelis og syltetøj i december?", "ans": "Æbleskive", "wrongs": ["Pandekage", "Vaffel", "Klejner", "Berliner", "Donut", "Churro"]},
+    {"category": "Jul & Traditioner", "q": "Hvad synger man typisk ved midnat nytårsaften i Danmark?", "ans": "Vær velkommen, Herrens år", "wrongs": ["Der er et yndigt land", "Midsommervisen", "I skovens dybe stille ro", "Se den lille kattekilling", "Glade jul", "Fødselsdagssangen"]},
+    {"category": "Jul & Traditioner", "q": "Hvilken dato holder man Halloween?", "ans": "31. oktober", "wrongs": ["30. oktober", "1. november", "15. oktober", "31. november", "24. oktober", "13. oktober"]},
+    {"category": "Jul & Traditioner", "q": "Hvad hedder den lille figur, der ifølge traditionen driller og bor på loftet?", "ans": "Nissen", "wrongs": ["Trolden", "Heksen", "Alfen", "Dværgen", "Spøgelset", "Englen"]},
+    {"category": "Jul & Traditioner", "q": "Hvad kigger mange danskere på i fjernsynet kl. 18.00 nytårsaften?", "ans": "Kongens nytårstale", "wrongs": ["Disneys Juleshow", "90-års-fødselsdagen", "Nyhederne", "Årets sportsgalla", "Nytårskoncerten", "Vejrudsigten"]},
+    {"category": "Jul & Traditioner", "q": "Hvilken dato er det 2. juledag?", "ans": "26. december", "wrongs": ["25. december", "27. december", "24. december", "28. december", "31. december", "1. januar"]},
+    {"category": "Jul & Traditioner", "q": "Hvad hedder det flettede papirpynt, som H.C. Andersen er kendt for at have lavet?", "ans": "Julehjerte", "wrongs": ["Julestjerne", "Guirlande", "Kravlenisse", "Julekugle", "Tromme", "Engel"]},
+    {"category": "Jul & Traditioner", "q": "Hvad giver man til den, der finder mandlen i risalamanden?", "ans": "Mandelgaven", "wrongs": ["Julegaven", "Adventsgaven", "Nissegaven", "Værtsgaven", "Pakkeleggaven", "Nytårsgaven"]},
+    {"category": "Jul & Traditioner", "q": "Hvilken sort/hvid sketch med Miss Sophie og butleren James ser mange nytårsaften?", "ans": "90-års-fødselsdagen", "wrongs": ["Grevinden og butleren", "Olsen-banden", "Matador", "Mr. Bean", "Fawlty Towers", "Monty Python"]},
+    {"category": "Mad & Drikke", "q": "Hvilken frugt bruges til at lave rigtig cider?", "ans": "Æble", "wrongs": ["Pære", "Blomme", "Vindrue", "Appelsin", "Banan", "Kirsebær"]},
+    {"category": "Mad & Drikke", "q": "Hvad hedder den kendte italienske suppe med mange grøntsager og ofte pasta eller bønner?", "ans": "Minestrone", "wrongs": ["Gazpacho", "Goulash", "Tomatsuppe", "Ramen", "Pho", "Bouillabaisse"]},
+    {"category": "Mad & Drikke", "q": "Hvilket land stammer retten 'pho' (nudelsuppe) fra?", "ans": "Vietnam", "wrongs": ["Thailand", "Japan", "Kina", "Sydkorea", "Indien", "Indonesien"]},
+    {"category": "Mad & Drikke", "q": "Hvad er hovedingrediensen i klassisk tzatziki?", "ans": "Yoghurt og agurk", "wrongs": ["Creme fraiche og tomat", "Mayonnaise og løg", "Flødeost og dild", "Smør og hvidløg", "Kikærter og citron", "Avocado og lime"]},
+    {"category": "Mad & Drikke", "q": "Hvilken farve har en moden citron?", "ans": "Gul", "wrongs": ["Grøn", "Orange", "Rød", "Lilla", "Brun", "Hvid"]},
+    {"category": "Mad & Drikke", "q": "Hvad kaldes den tynde, franske pandekage?", "ans": "Crêpe", "wrongs": ["Vaffel", "Croissant", "Brioche", "Baguette", "Scone", "Tortilla"]},
+    {"category": "Mad & Drikke", "q": "Hvad hedder den kendte franske salat med tun, æg, oliven og grønne bønner?", "ans": "Salade Niçoise", "wrongs": ["Cæsarsalat", "Waldorfsalat", "Græsk salat", "Caprese", "Coleslaw", "Cobb salat"]},
+    {"category": "Mad & Drikke", "q": "Hvad hedder den lille, stærke chili-sauce fra Thailand/USA med en hane på flasken?", "ans": "Sriracha", "wrongs": ["Tabasco", "Ketchup", "Hoisin", "Soja", "Teriyaki", "Pesto"]},
+    {"category": "Mad & Drikke", "q": "Hvilken kornsort er klassisk dansk rugbrød bagt på?", "ans": "Rug", "wrongs": ["Hvede", "Havre", "Byg", "Majs", "Ris", "Spelt"]},
+    {"category": "Mad & Drikke", "q": "Hvad kaldes det, når man dypper brød eller frugt i smeltet ost eller chokolade?", "ans": "Fondue", "wrongs": ["Raclette", "Tapas", "Buffet", "Bruschetta", "Carpaccio", "Gratin"]},
+    {"category": "Mad & Drikke", "q": "Hvilken nød er hovedingrediensen i Nutella?", "ans": "Hasselnød", "wrongs": ["Jordnød", "Mandel", "Valnød", "Cashewnød", "Pistacie", "Pekannød"]},
+    {"category": "Mad & Drikke", "q": "Hvad er den primære ingrediens i chokolade?", "ans": "Kakaobønner", "wrongs": ["Kaffebønner", "Vaniljestænger", "Hasselnødder", "Mandler", "Kokos", "Dadler"]},
+    {"category": "Mad & Drikke", "q": "Hvilken dansk dessert består af mørk øl, rugbrød og flødeskum?", "ans": "Øllebrød", "wrongs": ["Rødgrød", "Koldskål", "Risalamande", "Æblekage", "Citronfromage", "Kærnemælkssuppe"]},
+    {"category": "Mad & Drikke", "q": "Hvad hedder de små, spanske forretter eller snack-retter?", "ans": "Tapas", "wrongs": ["Antipasti", "Dim sum", "Meze", "Sushi", "Tacos", "Pintxos"]},
+    {"category": "Mad & Drikke", "q": "Hvilken frugt er hovedingrediensen i den franske dessert 'tarte Tatin'?", "ans": "Æble", "wrongs": ["Banan", "Pære", "Jordbær", "Blomme", "Appelsin", "Kirsebær"]},
+    {"category": "Mad & Drikke", "q": "Hvad hedder den kolde, spanske tomatsuppe?", "ans": "Gazpacho", "wrongs": ["Minestrone", "Vichyssoise", "Borsjtj", "Goulash", "Bisque", "Pho"]},
+    {"category": "Mad & Drikke", "q": "Hvilken type ost er 'Parmigiano-Reggiano'?", "ans": "Parmesan", "wrongs": ["Cheddar", "Brie", "Mozzarella", "Gouda", "Roquefort", "Emmentaler"]},
+    {"category": "Mad & Drikke", "q": "Hvad kaldes det japanske risbrændevin?", "ans": "Sake", "wrongs": ["Soju", "Vodka", "Gin", "Rom", "Whisky", "Tequila"]},
+    {"category": "Mad & Drikke", "q": "Hvilken grøntsag bruges til at lave pommes frites?", "ans": "Kartoffel", "wrongs": ["Gulerod", "Pastinak", "Selleri", "Rødbede", "Sødkartoffel", "Squash"]},
+    {"category": "Mad & Drikke", "q": "Hvad hedder den italienske pastatype, der betyder 'små orme' eller 'snore' — den lange, tynde?", "ans": "Spaghetti", "wrongs": ["Penne", "Fusilli", "Macaroni", "Ravioli", "Lasagne", "Farfalle"]},
+    {"category": "Mad & Drikke", "q": "Hvilken krydderurt bruger man i klassisk grøn pesto?", "ans": "Basilikum", "wrongs": ["Persille", "Dild", "Koriander", "Timian", "Rosmarin", "Oregano"]},
+    {"category": "Mad & Drikke", "q": "Hvad kaldes kaffe med en stor mængde varm, opskummet mælk?", "ans": "Caffe latte", "wrongs": ["Espresso", "Americano", "Ristretto", "Sort filterkaffe", "Iskaffe", "Cortado"]},
+    {"category": "Mad & Drikke", "q": "Hvilken dansk sommerspise består af kærnemælk, æg, sukker, citron og kammerjunkere?", "ans": "Koldskål", "wrongs": ["Øllebrød", "Rødgrød", "Æblekage", "Ymer", "Kærnemælkskage", "Frugtsalat"]},
+    {"category": "Mad & Drikke", "q": "Hvad hedder den kendte franske ret med snegle i hvidløgssmør?", "ans": "Escargot", "wrongs": ["Ratatouille", "Quiche", "Coq au vin", "Boeuf bourguignon", "Foie gras", "Soufflé"]},
+    {"category": "Mad & Drikke", "q": "Hvilket land stammer retten 'tacos' oprindeligt fra?", "ans": "Mexico", "wrongs": ["Spanien", "USA", "Brasilien", "Argentina", "Peru", "Colombia"]},
+    {"category": "Mad & Drikke", "q": "Hvad er smør lavet af?", "ans": "Kærnet fløde (mælk)", "wrongs": ["Olivenolie", "Svinefedt", "Æggeblommer", "Vand og mel", "Kokosolie", "Sojabønner"]},
+    {"category": "Mad & Drikke", "q": "Hvilken frugt er kendt for at have frøene siddende på ydersiden?", "ans": "Jordbær", "wrongs": ["Æble", "Hindbær", "Blåbær", "Kirsebær", "Vindrue", "Kiwi"]},
+    {"category": "Mad & Drikke", "q": "Hvad hedder den britiske nationalret med friturestegt fisk og tykke pommes frites?", "ans": "Fish and chips", "wrongs": ["Shepherd's pie", "Sunday roast", "Bangers and mash", "Full English", "Cornish pasty", "Toad in the hole"]},
+    {"category": "Mad & Drikke", "q": "Hvilken kage er lavet af mandelmel, æggehvider og sukker, og er en berømt lille fransk kage i mange farver?", "ans": "Macaron", "wrongs": ["Croissant", "Éclair", "Madeleine", "Brownie", "Muffin", "Donut"]},
+    {"category": "Mad & Drikke", "q": "Hvad kaldes den varme, indiske ret med kylling i en krydret, cremet tomatsovs?", "ans": "Butter chicken (eller Tikka masala)", "wrongs": ["Pad thai", "Biryani", "Samosa", "Naan", "Tandoori", "Vindaloo"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvad er den kemiske formel for vand?", "ans": "H2O", "wrongs": ["CO2", "O2", "H2", "NaCl", "HO2", "H2O2"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvad er det kemiske symbol for ilt (oxygen)?", "ans": "O", "wrongs": ["I", "Ox", "Og", "H", "N", "C"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvad måler man i enheden watt?", "ans": "Elektrisk effekt", "wrongs": ["Spænding", "Strømstyrke", "Modstand", "Temperatur", "Tryk", "Længde"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvilken videnskabsmand er kendt for at have opdaget tyngdekraften (og historien om æblet)?", "ans": "Isaac Newton", "wrongs": ["Albert Einstein", "Galileo Galilei", "Nikola Tesla", "Charles Darwin", "Stephen Hawking", "Niels Bohr"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvad kaldes den mindste byggesten i et grundstof?", "ans": "Atom", "wrongs": ["Molekyle", "Celle", "Elektron", "Proton", "Ion", "Kvark"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvad er det kemiske symbol for sølv?", "ans": "Ag", "wrongs": ["Au", "S", "Si", "Sø", "Al", "Ar"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvilken del af en plante optager vand og næringsstoffer fra jorden?", "ans": "Rødderne", "wrongs": ["Bladene", "Blomsten", "Stænglen", "Frøet", "Barken", "Knoppen"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvad står forkortelsen 'Wi-Fi' i daglig tale for som teknologi?", "ans": "Trådløst lokalt netværk", "wrongs": ["Kabelbaseret internet", "Satellit-tv", "Bluetooth-lyd", "Mobiltelefoni", "GPS-navigation", "Fiberoptik"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvad kaldes overgangen fra fast is til flydende vand?", "ans": "Smeltning", "wrongs": ["Fordampning", "Frysning", "Kondensering", "Sublimering", "Kogning", "Gæring"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvem udviklede evolutionsteorien om naturlig udvælgelse?", "ans": "Charles Darwin", "wrongs": ["Gregor Mendel", "Louis Pasteur", "Albert Einstein", "Isaac Newton", "Carl von Linné", "Marie Curie"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvad er det kemiske symbol for natrium (som findes i køkkensalt)?", "ans": "Na", "wrongs": ["N", "No", "Ni", "Ne", "Nt", "S"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvad måler man med en geigertæller?", "ans": "Radioaktiv stråling", "wrongs": ["Jordskælv", "Lufttryk", "Lydstyrke", "Vindhastighed", "Temperatur", "Blodtryk"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvilken kvindelig fysiker og kemiker vandt to Nobelpriser for sit arbejde med radioaktivitet?", "ans": "Marie Curie", "wrongs": ["Rosalind Franklin", "Ada Lovelace", "Jane Goodall", "Katherine Johnson", "Rachel Carson", "Lise Meitner"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvad måler man i enheden decibel (dB)?", "ans": "Lydstyrke", "wrongs": ["Lysstyrke", "Hastighed", "Vægt", "Afstand", "Temperatur", "Strøm"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvad kaldes den gas, som planter optager fra luften under fotosyntese?", "ans": "Kuldioxid (CO2)", "wrongs": ["Ilt (O2)", "Kvælstof", "Helium", "Brint", "Argon", "Metan"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvad står forkortelsen 'GPS' for?", "ans": "Global Positioning System", "wrongs": ["General Power Source", "Global Phone Signal", "Geo Path Scanner", "Guided Position Satellite", "Ground Point System", "Global Packet Service"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvad er verdens hurtigste hastighed i fysikken?", "ans": "Lysets hastighed", "wrongs": ["Lydens hastighed", "Elektricitetens hastighed", "Vindens hastighed", "En rakets hastighed", "Jordens rotation", "En neutrons hastighed"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvad måler man i enheden ohm?", "ans": "Elektrisk modstand", "wrongs": ["Spænding", "Strømstyrke", "Effekt", "Energi", "Frekvens", "Temperatur"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvilket grundstof har det kemiske symbol 'C'?", "ans": "Kulstof (carbon)", "wrongs": ["Kalcium", "Klor", "Kobber", "Krom", "Kobolt", "Cæsium"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvad kaldes et computerprogram, der kan efterligne menneskelig intelligens og lære af data?", "ans": "Kunstig intelligens (AI)", "wrongs": ["Regneark", "Tekstbehandling", "Antivirus", "Browser", "Operativsystem", "Firewall"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvad kaldes det instrument, man bruger til at se meget små ting, som celler og bakterier?", "ans": "Mikroskop", "wrongs": ["Teleskop", "Kikkert", "Periskop", "Forstørrelsesglas", "Stetoskop", "Kalejdoskop"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvilken temperatur svarer det absolutte nulpunkt (0 Kelvin) cirka til?", "ans": "-273 °C", "wrongs": ["-100 °C", "-173 °C", "-373 °C", "-500 °C", "0 °C", "-459 °C"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvad er den kemiske formel for almindeligt køkkensalt?", "ans": "NaCl", "wrongs": ["H2O", "CO2", "KCl", "NaOH", "HCl", "CaCO3"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvad hedder den danske fysiker, der opdagede elektromagnetismen i 1820?", "ans": "H.C. Ørsted", "wrongs": ["Niels Bohr", "Tycho Brahe", "Ole Rømer", "H.C. Andersen", "Inge Lehmann", "Søren Kierkegaard"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvilket materiale tiltrækkes stærkest af en almindelig magnet?", "ans": "Jern", "wrongs": ["Aluminium", "Kobber", "Guld", "Sølv", "Plast", "Træ"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvad kaldes den naturlige proces, hvor jern ruster?", "ans": "Oxidation (korrosion)", "wrongs": ["Fotosyntese", "Gæring", "Fordampning", "Smeltning", "Krystallisering", "Destillation"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvad står forkortelsen 'LED' for i en pære?", "ans": "Light Emitting Diode", "wrongs": ["Low Energy Device", "Light Electric Display", "Long Endurance Diode", "Laser Energy Driver", "Linear Emission Lamp", "Low Emission Diode"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvilken enhed måler man energi i (både i fysik og på madvarer)?", "ans": "Joule (og kalorier)", "wrongs": ["Volt", "Ampere", "Watt", "Newton", "Pascal", "Hertz"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvad kaldes det, når en væske bliver til gas?", "ans": "Fordampning", "wrongs": ["Smeltning", "Frysning", "Kondensering", "Størkning", "Opløsning", "Filtrering"]},
+    {"category": "Videnskab & Teknologi", "q": "Hvad måler man i enheden hertz (Hz)?", "ans": "Frekvens (svingninger pr. sek.)", "wrongs": ["Lydstyrke", "Spænding", "Effekt", "Længde", "Tid", "Tryk"]},
+    {"category": "Dyr & Natur", "q": "Hvilket dyr er kendt som 'dyrenes konge'?", "ans": "Løven", "wrongs": ["Tigeren", "Elefanten", "Bjørnen", "Ulven", "Ørnen", "Gorillaen"]},
+    {"category": "Dyr & Natur", "q": "Hvad kaldes en ung hund?", "ans": "Hvalp", "wrongs": ["Killing", "Føl", "Kalv", "Lam", "Kid", "Grisling"]},
+    {"category": "Dyr & Natur", "q": "Hvilket dyr sover ofte hængende med hovedet nedad?", "ans": "Flagermus", "wrongs": ["Ugle", "Egern", "Aber", "Koala", "Dovendyr", "Papegøje"]},
+    {"category": "Dyr & Natur", "q": "Hvad lever en koala næsten udelukkende af?", "ans": "Eukalyptusblade", "wrongs": ["Bambus", "Græs", "Frugt", "Insekter", "Nødder", "Bær"]},
+    {"category": "Dyr & Natur", "q": "Hvor mange pukler har en dromedar?", "ans": "1", "wrongs": ["2", "3", "0", "4", "5", "Ingen"]},
+    {"category": "Dyr & Natur", "q": "Hvor mange pukler har en baktrisk kamel?", "ans": "2", "wrongs": ["1", "3", "0", "4", "5", "6"]},
+    {"category": "Dyr & Natur", "q": "Hvilken fugl er kendt for at kunne efterligne menneskelig tale?", "ans": "Papegøje", "wrongs": ["Due", "Ørn", "Ugle", "Svane", "Måge", "Spurv"]},
+    {"category": "Dyr & Natur", "q": "Hvad kaldes en ung kat?", "ans": "Killing", "wrongs": ["Hvalp", "Føl", "Kalv", "Lam", "Kid", "Unge"]},
+    {"category": "Dyr & Natur", "q": "Hvilket dyr bærer sin unge i en pung på maven?", "ans": "Kænguru", "wrongs": ["Zebra", "Giraf", "Flodhest", "Næsehorn", "Panda", "Ulv"]},
+    {"category": "Dyr & Natur", "q": "Hvad kaldes det fænomen, hvor fugle flyver sydpå om vinteren?", "ans": "Fugletræk", "wrongs": ["Vinterhi", "Parringstid", "Fældning", "Skjul", "Flokdannelse", "Jagtsæson"]},
+    {"category": "Dyr & Natur", "q": "Hvilket dyr er verdens største landpattedyr?", "ans": "Afrikansk elefant", "wrongs": ["Blåhval", "Giraf", "Næsehorn", "Flodhest", "Isbjørn", "Bison"]},
+    {"category": "Dyr & Natur", "q": "Hvad kaldes en gruppe ulve?", "ans": "En flok (ulveflok)", "wrongs": ["En stime", "En sværm", "En hjord", "En koloni", "En klynge", "En bande"]},
+    {"category": "Dyr & Natur", "q": "Hvilken slange er kendt for sin brede 'hætte' omkring hovedet?", "ans": "Kobra", "wrongs": ["Pyton", "Boa", "Hugorm", "Klapperslange", "Anakonda", "Snog"]},
+    {"category": "Dyr & Natur", "q": "Hvad kaldes larven, før den bliver til en sommerfugl?", "ans": "Sommerfuglelarve (kålorm m.fl.)", "wrongs": ["Haletudse", "Maddike", "Nymfe", "Puppe", "Bille", "Orm"]},
+    {"category": "Dyr & Natur", "q": "Hvilket dyr er Danmarks eneste naturligt forekommende giftslange?", "ans": "Hugorm", "wrongs": ["Snog", "Stålorm", "Kobra", "Klapperslange", "Pyton", "Boa"]},
+    {"category": "Dyr & Natur", "q": "Hvad kaldes en ung frø, der lever i vand og har hale?", "ans": "Haletudse", "wrongs": ["Larve", "Yngel", "Puppe", "Frøunge", "Paddel", "Orm"]},
+    {"category": "Dyr & Natur", "q": "Hvilket havdyr er kendt for at have 8 arme og kunne sprøjte blæk?", "ans": "Blæksprutte", "wrongs": ["Søstjerne", "Vandmand", "Krabbe", "Hummer", "Delfin", "Søhest"]},
+    {"category": "Dyr & Natur", "q": "Hvilken bjørn lever ved Nordpolen (Arktis) og har hvid pels?", "ans": "Isbjørn", "wrongs": ["Brun bjørn", "Grizzlybjørn", "Sort bjørn", "Panda", "Brillebjørn", "Solbjørn"]},
+    {"category": "Dyr & Natur", "q": "Hvad kaldes en hun-hest?", "ans": "Hoppe", "wrongs": ["Hingst", "Vallak", "Føl", "Ko", "So", "Får"]},
+    {"category": "Dyr & Natur", "q": "Hvilket træ mister sine blade om efteråret (fx bøg og eg)?", "ans": "Løvtræ", "wrongs": ["Nåletræ", "Palme", "Bambus", "Kaktus", "Busk", "Bregne"]},
+    {"category": "Dyr & Natur", "q": "Hvor mange ben har et almindeligt insekt?", "ans": "6", "wrongs": ["4", "8", "10", "12", "2", "14"]},
+    {"category": "Dyr & Natur", "q": "Hvilket dyr er kendt for at bygge dæmninger i vandløb?", "ans": "Bæver", "wrongs": ["Odder", "Mink", "Ræv", "Grævling", "Egern", "Pindsvin"]},
+    {"category": "Dyr & Natur", "q": "Hvad hedder verdens hurtigste fugl i styrtdyk?", "ans": "Vandrefalk", "wrongs": ["Kongeørn", "Struds", "Kolibri", "Svale", "Albatros", "Ugle"]},
+    {"category": "Dyr & Natur", "q": "Hvilket dyr er sort og hvidt og lever på savannen i Afrika?", "ans": "Zebra", "wrongs": ["Panda", "Pingvin", "Spækhugger", "Giraf", "Antilope", "Hyæne"]},
+    {"category": "Dyr & Natur", "q": "Hvad kaldes den hårde skal, som en skildpadde har på ryggen?", "ans": "Skjold", "wrongs": ["Panser", "Hus", "Kappe", "Skæl", "Rustning", "Fjer"]},
+    {"category": "Dyr & Natur", "q": "Hvilket lille dyr i danske haver er dækket af pigge?", "ans": "Pindsvin", "wrongs": ["Muldvarp", "Egern", "Mus", "Spidsmus", "Hermelin", "Ilder"]},
+    {"category": "Dyr & Natur", "q": "Hvad hedder den største nulevende katteart?", "ans": "Tiger", "wrongs": ["Løve", "Leopard", "Jaguar", "Gepard", "Puma", "Sneleopard"]},
+    {"category": "Dyr & Natur", "q": "Hvilken fugl er kendt for at være vågen om natten og kunne dreje hovedet meget langt?", "ans": "Ugle", "wrongs": ["Ørn", "Høg", "Krage", "Due", "Svale", "Stær"]},
+    {"category": "Dyr & Natur", "q": "Hvad kaldes en ung ko?", "ans": "Kalv", "wrongs": ["Føl", "Lam", "Kid", "Hvalp", "Grisling", "Kvige"]},
+    {"category": "Dyr & Natur", "q": "Hvilken plante er kendt for at have stikkende nåle og gemme vand i ørkenen?", "ans": "Kaktus", "wrongs": ["Bregne", "Aloe", "Bambus", "Solsikke", "Tulipan", "Mælkebøtte"]},
+    {"category": "Danmark", "q": "Hvad hedder Danmarks nationalsang (skrevet af Adam Oehlenschläger)?", "ans": "Der er et yndigt land", "wrongs": ["Kong Christian stod ved højen mast", "I Danmark er jeg født", "Midsommervisen", "Jutlandia", "Danmark, nu blunder den lyse nat", "Langt højere bjerge"]},
+    {"category": "Danmark", "q": "Hvad hedder Danmarks flag?", "ans": "Dannebrog", "wrongs": ["Nordstjernen", "Korsflaget", "Kongens fane", "Ravnebanneret", "Vikingen", "Skandinavia"]},
+    {"category": "Danmark", "q": "Hvilken by er Danmarks tredjestørste målt på indbyggertal?", "ans": "Odense", "wrongs": ["Aarhus", "Aalborg", "Esbjerg", "Randers", "Kolding", "Horsens"]},
+    {"category": "Danmark", "q": "Hvad hedder broen mellem Fyn og Jylland?", "ans": "Lillebæltsbroen", "wrongs": ["Storebæltsbroen", "Øresundsbroen", "Farøbroerne", "Vejlefjordbroen", "Sallingsundbroen", "Limfjordsbroen"]},
+    {"category": "Danmark", "q": "I hvilken by ligger Jyske Bank Boxen?", "ans": "Herning", "wrongs": ["Ikast", "Aarhus", "Aalborg", "København", "Odense", "Vejle"]},
+    {"category": "Danmark", "q": "Hvad hedder den kendte shoppinggade i centrum af København?", "ans": "Strøget", "wrongs": ["Bredgade", "Nyhavn", "Østergade", "Vesterbrogade", "Nørrebrogade", "Amagertorv"]},
+    {"category": "Danmark", "q": "Hvilken dansk by er kendt for sin store musikfestival om sommeren (orange scene)?", "ans": "Roskilde", "wrongs": ["Skanderborg", "Aarhus", "Odense", "Aalborg", "Nibe", "Jelling"]},
+    {"category": "Danmark", "q": "Hvad hedder det berømte farverige havnekvarter i København?", "ans": "Nyhavn", "wrongs": ["Christianshavn", "Nordhavn", "Sydhavn", "Islands Brygge", "Langelinie", "Ofelia Plads"]},
+    {"category": "Danmark", "q": "Hvilken dansk ø er kendt for sine mange kartofler i forsommeren?", "ans": "Samsø", "wrongs": ["Bornholm", "Læsø", "Fanø", "Anholt", "Ærø", "Mors"]},
+    {"category": "Danmark", "q": "Hvad hedder Danmarks ældste by?", "ans": "Ribe", "wrongs": ["Aarhus", "Roskilde", "Odense", "København", "Viborg", "Aalborg"]},
+    {"category": "Danmark", "q": "I hvilken by ligger fodboldklubben FC Midtjyllands hjemmebane (MCH Arena)?", "ans": "Herning", "wrongs": ["Ikast", "Silkeborg", "Viborg", "Randers", "Aarhus", "Holstebro"]},
+    {"category": "Danmark", "q": "Hvad hedder den store sø ved Silkeborg og Ry (bl.a. tæt på Himmelbjerget)?", "ans": "Julsø", "wrongs": ["Arresø", "Esrum Sø", "Mossø", "Tissø", "Furesø", "Skanderborg Sø"]},
+    {"category": "Danmark", "q": "Hvad hedder Danmarks største sø målt på areal?", "ans": "Arresø", "wrongs": ["Esrum Sø", "Mossø", "Tissø", "Furesø", "Stadilsø", "Julsø"]},
+    {"category": "Danmark", "q": "Hvilken dansk by er kendt for at huse 'Dyrehavsbakken' (Bakken)?", "ans": "Klampenborg (nord for København)", "wrongs": ["Aarhus", "Odense", "Helsingør", "Roskilde", "Køge", "Hillerød"]},
+    {"category": "Danmark", "q": "Hvad hedder kongefamiliens vinterresidens i København?", "ans": "Amalienborg", "wrongs": ["Christiansborg", "Rosenborg", "Kronborg", "Fredensborg", "Frederiksborg", "Gråsten"]},
+    {"category": "Danmark", "q": "Hvilket farvand adskiller Nordjylland fra resten af Jylland (Vendsyssel-Thy)?", "ans": "Limfjorden", "wrongs": ["Kattegat", "Skagerrak", "Storebælt", "Lillebælt", "Øresund", "Ringkøbing Fjord"]},
+    {"category": "Danmark", "q": "Hvad hedder de to øer/lande, der sammen med Danmark udgør Kongeriget Danmark (Rigsfællesskabet)?", "ans": "Færøerne og Grønland", "wrongs": ["Island og Grønland", "Norge og Færøerne", "Bornholm og Grønland", "Sverige og Færøerne", "Åland og Grønland", "Shetland og Færøerne"]},
+    {"category": "Danmark", "q": "I hvilken by ligger 'Den Gamle By' (frilandsmuseum)?", "ans": "Aarhus", "wrongs": ["Odense", "København", "Aalborg", "Ribe", "Viborg", "Ebeltoft"]},
+    {"category": "Danmark", "q": "Hvad hedder den kendte skulptur med fire store hvide mænd, der kigger ud over havet ved Esbjerg?", "ans": "Mennesket ved Havet", "wrongs": ["De Fire Kæmper", "Holger Danske", "Havets Vogtere", "Fiskerne", "Den Lille Havfrue", "De Hvide Mænd"]},
+    {"category": "Danmark", "q": "Hvilken dansk ø er kendt for salt-syderi og tangtage?", "ans": "Læsø", "wrongs": ["Samsø", "Anholt", "Fanø", "Bornholm", "Rømø", "Endelave"]},
+    {"category": "Danmark", "q": "Hvad hedder slottet i København, hvor Folketinget holder til?", "ans": "Christiansborg", "wrongs": ["Amalienborg", "Rosenborg", "Frederiksberg", "Kronborg", "Charlottenborg", "Eremitagen"]},
+    {"category": "Danmark", "q": "Hvilken by ligger 'Møns Klint' tæt på (på øen Møn)?", "ans": "Stege", "wrongs": ["Nykøbing Falster", "Vordingborg", "Maribo", "Nakskov", "Præstø", "Næstved"]},
+    {"category": "Danmark", "q": "Hvad hedder Danmarks største forlystelsespark uden for København (kendt for klodser)?", "ans": "LEGOLAND", "wrongs": ["Djurs Sommerland", "Fårup Sommerland", "Tivoli Friheden", "BonBon-Land", "Sommerland Sjælland", "Jesperhus"]},
+    {"category": "Danmark", "q": "Hvilken dansk by er kendt som 'Limfjordens hovedstad'?", "ans": "Aalborg", "wrongs": ["Viborg", "Skive", "Thisted", "Struer", "Nykøbing Mors", "Hjørring"]},
+    {"category": "Danmark", "q": "Hvad hedder den berømte danske astronom, der byggede observatoriet Uraniborg?", "ans": "Tycho Brahe", "wrongs": ["Niels Bohr", "H.C. Ørsted", "Ole Rømer", "Galileo", "Johannes Kepler", "Inge Lehmann"]},
+    {"category": "Danmark", "q": "Hvor mange regioner er Danmark opdelt i?", "ans": "5", "wrongs": ["3", "4", "6", "7", "8", "14"]},
+    {"category": "Danmark", "q": "Hvad hedder det store vandland og feriecenter ved Billund?", "ans": "Lalandia", "wrongs": ["Jesperhus", "Skallerup", "The Reef", "Aquadome", "Fårup", "Djurs"]},
+    {"category": "Danmark", "q": "Hvilken dansk kage fra Brovst er kendt med kokos og brun farin på toppen?", "ans": "Drømmekage", "wrongs": ["Brunsviger", "Hindbærsnitte", "Kajkage", "Othellolagkage", "Gåsebryst", "Studenterbrød"]},
+    {"category": "Danmark", "q": "Hvilken fynsk kage er lavet af blød gærdej med remonce/brun farin på toppen?", "ans": "Brunsviger", "wrongs": ["Drømmekage", "Kanelstang", "Tebirkes", "Spandauer", "Wienerbrød", "Kransekage"]},
+    {"category": "Danmark", "q": "Hvad hedder Danmarks fjerdestørste by?", "ans": "Aalborg", "wrongs": ["Odense", "Esbjerg", "Randers", "Kolding", "Horsens", "Vejle"]},
+    {"category": "Historie", "q": "Hvilken oldtidscivilisation opfandt de olympiske lege?", "ans": "Grækerne", "wrongs": ["Romerne", "Egypterne", "Vikingerne", "Perserne", "Kineserne", "Mayaerne"]},
+    {"category": "Historie", "q": "Hvilken berømt engelsk dronning regerede i over 70 år frem til 2022?", "ans": "Dronning Elizabeth 2.", "wrongs": ["Dronning Victoria", "Dronning Elizabeth 1.", "Dronning Mary", "Dronning Anne", "Dronning Margrethe", "Dronning Catherine"]},
+    {"category": "Historie", "q": "Hvem var den første præsident i USA?", "ans": "George Washington", "wrongs": ["Thomas Jefferson", "Abraham Lincoln", "John Adams", "Benjamin Franklin", "Theodore Roosevelt", "John F. Kennedy"]},
+    {"category": "Historie", "q": "Hvilket år blev 2. verdenskrig afsluttet i Danmark (befrielsen)?", "ans": "1945", "wrongs": ["1943", "1944", "1946", "1940", "1942", "1947"]},
+    {"category": "Historie", "q": "Hvem var den berømte amerikanske borgerrettighedsforkæmper, der holdt talen 'I Have a Dream'?", "ans": "Martin Luther King Jr.", "wrongs": ["Malcolm X", "Nelson Mandela", "Rosa Parks", "Barack Obama", "John F. Kennedy", "Abraham Lincoln"]},
+    {"category": "Historie", "q": "Hvilken berømt mur i Kina blev bygget for at beskytte mod angreb nordfra?", "ans": "Den Kinesiske Mur", "wrongs": ["Berlinmuren", "Hadrians Mur", "Grædemuren", "Den Hvide Mur", "Silkestrædet", "Kejsermuren"]},
+    {"category": "Historie", "q": "Hvem var den sydafrikanske leder, der sad i fængsel i 27 år og blev præsident i 1994?", "ans": "Nelson Mandela", "wrongs": ["Desmond Tutu", "Martin Luther King Jr.", "Mahatma Gandhi", "Kofi Annan", "Robert Mugabe", "Barack Obama"]},
+    {"category": "Historie", "q": "Hvilket land var Napoleon Bonaparte kejser af?", "ans": "Frankrig", "wrongs": ["Italien", "Spanien", "Tyskland", "Østrig", "Belgien", "Rusland"]},
+    {"category": "Historie", "q": "Hvad hedder den berømte græske hest af træ, som blev brugt til at indtage Troja?", "ans": "Den Trojanske Hest", "wrongs": ["Pegasus", "Sleipner", "Bucephalus", "Sparta-hesten", "Zeus' hest", "Achilles' hest"]},
+    {"category": "Historie", "q": "Hvilket år fik Danmark sin første grundlov?", "ans": "1849", "wrongs": ["1814", "1864", "1901", "1915", "1953", "1848"]},
+    {"category": "Historie", "q": "Hvilken berømt præsident i USA blev snigmyrdet i Dallas i 1963?", "ans": "John F. Kennedy", "wrongs": ["Abraham Lincoln", "Richard Nixon", "Ronald Reagan", "Franklin D. Roosevelt", "Lyndon B. Johnson", "Jimmy Carter"]},
+    {"category": "Historie", "q": "Hvilket land var kendt som 'Solens Rige' og gik i krig med USA ved Pearl Harbor i 1941?", "ans": "Japan", "wrongs": ["Kina", "Sydkorea", "Thailand", "Vietnam", "Indonesien", "Filippinerne"]},
+    {"category": "Historie", "q": "Hvem var den første kvinde, der fløj solo over Atlanterhavet i 1932?", "ans": "Amelia Earhart", "wrongs": ["Marie Curie", "Valentina Teresjkova", "Rosa Parks", "Florence Nightingale", "Jane Goodall", "Harriet Quimby"]},
+    {"category": "Historie", "q": "Hvad hedder den berømte indiske leder, der kæmpede for uafhængighed gennem ikke-vold?", "ans": "Mahatma Gandhi", "wrongs": ["Jawaharlal Nehru", "Nelson Mandela", "Martin Luther King Jr.", "Indira Gandhi", "Dalai Lama", "Buddha"]},
+    {"category": "Historie", "q": "Hvilket år fik kvinder valgret til Folketinget i Danmark?", "ans": "1915", "wrongs": ["1849", "1901", "1918", "1920", "1908", "1953"]},
+    {"category": "Historie", "q": "Hvem var Danmarks dronning fra 1972 til 2024?", "ans": "Dronning Margrethe 2.", "wrongs": ["Dronning Ingrid", "Dronning Mary", "Dronning Margrethe 1.", "Dronning Alexandrine", "Dronning Louise", "Dronning Caroline"]},
+    {"category": "Historie", "q": "Hvilken dansk konge byggede Rundetårn, Børsen og Rosenborg Slot?", "ans": "Christian 4.", "wrongs": ["Frederik 2.", "Christian 2.", "Frederik 3.", "Valdemar Atterdag", "Christian 10.", "Harald Blåtand"]},
+    {"category": "Historie", "q": "Hvad hedder den store, blodige krig mellem nord og syd i USA fra 1861 til 1865?", "ans": "Den Amerikanske Borgerkrig", "wrongs": ["Uafhængighedskrigen", "1. verdenskrig", "Vietnamkrigen", "Koreakrigen", "Den Kolde Krig", "Spansk-amerikanske krig"]},
+    {"category": "Historie", "q": "Hvem var den amerikanske præsident, der afskaffede slaveriet?", "ans": "Abraham Lincoln", "wrongs": ["George Washington", "Thomas Jefferson", "Theodore Roosevelt", "Ulysses S. Grant", "Andrew Jackson", "Woodrow Wilson"]},
+    {"category": "Historie", "q": "Hvad hedder det berømte amfiteater i Rom, hvor gladiatorer kæmpede?", "ans": "Colosseum", "wrongs": ["Pantheon", "Akropolis", "Forum Romanum", "Circus Maximus", "Parthenon", "Pompeji"]},
+    {"category": "Historie", "q": "Hvilket år udbrød den franske revolution (stormen på Bastillen)?", "ans": "1789", "wrongs": ["1776", "1799", "1804", "1815", "1780", "1765"]},
+    {"category": "Historie", "q": "Hvem var den første europæer, der menes at have nået Nordamerika (omkring år 1000)?", "ans": "Leif den Lykkelige", "wrongs": ["Christoffer Columbus", "Erik den Røde", "Marco Polo", "Vasco da Gama", "Harald Blåtand", "Ferdinand Magellan"]},
+    {"category": "Historie", "q": "Hvad kaldes den store pest-epidemi, der ramte Europa i midten af 1300-tallet?", "ans": "Den Sorte Død", "wrongs": ["Den Spanske Syge", "Kolera", "Kopper", "Tyfus", "Malaria", "Tuberkulose"]},
+    {"category": "Historie", "q": "Hvilket land var verdens første til at sende et menneske i rummet (Jurij Gagarin i 1961)?", "ans": "Sovjetunionen", "wrongs": ["USA", "Kina", "Tyskland", "Frankrig", "Storbritannien", "Japan"]},
+    {"category": "Historie", "q": "Hvem var den berømte græske filosof, der underviste Alexander den Store?", "ans": "Aristoteles", "wrongs": ["Platon", "Sokrates", "Pythagoras", "Arkimedes", "Hippokrates", "Homer"]},
+    {"category": "Historie", "q": "Hvilket år blev Sønderjylland genforenet med Danmark?", "ans": "1920", "wrongs": ["1914", "1918", "1919", "1921", "1945", "1864"]},
+    {"category": "Historie", "q": "Hvad hedder den berømte handelsrute, der forbandt Kina med Europa i oldtiden og middelalderen?", "ans": "Silkevejen", "wrongs": ["Krydderiruten", "Ravvejen", "Hærvejen", "Guldvejen", "Saltvejen", "Tevejen"]},
+    {"category": "Historie", "q": "Hvem var den engelske konge, der er berømt for at have haft seks koner?", "ans": "Henrik 8.", "wrongs": ["Henrik 7.", "Richard Løvehjerte", "Edward 6.", "Charles 1.", "George 3.", "William Erobreren"]},
+    {"category": "Historie", "q": "Hvilket år blev Danmark medlem af EF (det nuværende EU)?", "ans": "1973", "wrongs": ["1957", "1970", "1972", "1975", "1986", "1992"]},
+    {"category": "Historie", "q": "Hvad hedder den berømte jyske oldtidsvej, der strækker sig fra Viborg mod syd?", "ans": "Hærvejen", "wrongs": ["Silkevejen", "Kongevejen", "Margueritruten", "Strandvejen", "Gendarmstien", "Caminoen"]},
+    {"category": "Biler & Transport", "q": "Hvilket land stammer bilmærket Volkswagen (VW) fra?", "ans": "Tyskland", "wrongs": ["Sverige", "Frankrig", "Italien", "Østrig", "USA", "Tjekkiet"]},
+    {"category": "Biler & Transport", "q": "Hvad hedder den lille, ikoniske italienske bil fra Fiat, der stadig laves i dag?", "ans": "Fiat 500", "wrongs": ["Fiat 100", "Fiat 200", "Fiat 900", "Fiat Uno", "Fiat Punto", "Fiat Panda"]},
+    {"category": "Biler & Transport", "q": "Hvad betyder et rundt, rødt færdselsskilt med en hvid vandret streg i midten?", "ans": "Indkørsel forbudt", "wrongs": ["Stop", "Parkering forbudt", "Ensrettet", "Giv vigepligt", "Forbudt at overhale", "Blind vej"]},
+    {"category": "Biler & Transport", "q": "Hvilket bilmærke har en tretakket stjerne som logo?", "ans": "Mercedes-Benz", "wrongs": ["BMW", "Audi", "Volkswagen", "Volvo", "Porsche", "Lexus"]},
+    {"category": "Biler & Transport", "q": "Hvad er den generelle hastighedsgrænse på almindelig landevej i Danmark?", "ans": "80 km/t", "wrongs": ["60 km/t", "70 km/t", "90 km/t", "100 km/t", "110 km/t", "50 km/t"]},
+    {"category": "Biler & Transport", "q": "Hvilket land stammer bilmærket Hyundai og Kia fra?", "ans": "Sydkorea", "wrongs": ["Japan", "Kina", "Taiwan", "Tyskland", "USA", "Vietnam"]},
+    {"category": "Biler & Transport", "q": "Hvad kaldes den type bil, der både har en forbrændingsmotor og en elmotor?", "ans": "Hybridbil", "wrongs": ["Elbil", "Brintbil", "Dieselbil", "Benzinbil", "Gasbil", "Solcellebil"]},
+    {"category": "Biler & Transport", "q": "Hvad hedder verdens største passagerfly (med to fulde dæk)?", "ans": "Airbus A380", "wrongs": ["Boeing 747", "Boeing 777", "Boeing 737", "Airbus A320", "Airbus A350", "Concorde"]},
+    {"category": "Biler & Transport", "q": "Hvilken farve har en trekantet færdselstavle i Danmark typisk i kanten?", "ans": "Rød", "wrongs": ["Blå", "Grøn", "Gul", "Sort", "Orange", "Lilla"]},
+    {"category": "Biler & Transport", "q": "Hvad hedder det berømte, superhurtige passagerfly, der fløj hurtigere end lyden (indtil 2003)?", "ans": "Concorde", "wrongs": ["Boeing 747", "Airbus A380", "Spitfire", "Cessna", "Zeppelin", "Blackbird"]},
+    {"category": "Biler & Transport", "q": "Hvilket bilmærke producerer modellen 'Octavia' og 'Enyaq'?", "ans": "Škoda", "wrongs": ["SEAT", "Volkswagen", "Audi", "Opel", "Ford", "Renault"]},
+    {"category": "Biler & Transport", "q": "Hvad hedder de to pedaler i en bil med automatgear?", "ans": "Bremse og speeder", "wrongs": ["Kobling og bremse", "Kobling og speeder", "Håndbremse og speeder", "Bremse og gear", "Gas og kobling", "Bremse og blink"]},
+    {"category": "Biler & Transport", "q": "Hvilket land stammer bilmærket Ford oprindeligt fra?", "ans": "USA", "wrongs": ["Storbritannien", "Tyskland", "Frankrig", "Canada", "Italien", "Sverige"]},
+    {"category": "Biler & Transport", "q": "Hvad kaldes et tog, der kører i tunneler under jorden i storbyer?", "ans": "Metro (undergrundsbane)", "wrongs": ["Sporvogn", "S-tog", "InterCity", "Svævebane", "Kabelbane", "Monorail"]},
+    {"category": "Biler & Transport", "q": "Hvad er den højeste tilladte hastighed på de fleste danske motorveje (hvor skiltet)?", "ans": "130 km/t", "wrongs": ["100 km/t", "110 km/t", "120 km/t", "140 km/t", "150 km/t", "90 km/t"]},
+    {"category": "Biler & Transport", "q": "Hvilken del af en cykel får hjulet til at dreje rundt, når man træder i pedalerne?", "ans": "Kæden (eller remmen)", "wrongs": ["Styret", "Sadlen", "Bremsen", "Egerne", "Skærmen", "Bagagebæreren"]},
+    {"category": "Biler & Transport", "q": "Hvilket bilmærke har en pil med vinger som logo?", "ans": "Škoda", "wrongs": ["Peugeot", "Renault", "Opel", "Mazda", "Subaru", "Citroën"]},
+    {"category": "Biler & Transport", "q": "Hvad hedder det grønne og hvide danske togselskab, der driver de fleste fjerntog?", "ans": "DSB", "wrongs": ["SJ", "DB", "Arriva", "GoCollective", "Movia", "Midttrafik"]},
+    {"category": "Biler & Transport", "q": "Hvad kaldes den del af bilen, der mindsker rystelser fra huller i vejen?", "ans": "Støddæmpere (affjedring)", "wrongs": ["Bremseklodser", "Udstødning", "Køler", "Generator", "Kobling", "Tændrør"]},
+    {"category": "Biler & Transport", "q": "Hvad står forkortelsen 'SUV' for i bilverdenen?", "ans": "Sport Utility Vehicle", "wrongs": ["Super Urban Van", "Standard Utility Vehicle", "Speed Under Value", "Safe Universal Van", "Special User Vehicle", "Small Urban Vehicle"]},
+    {"category": "Gaming & Tech", "q": "Hvad hedder Nintendos hybride spilkonsol, man både kan spille på TV og håndholdt?", "ans": "Nintendo Switch", "wrongs": ["Nintendo Wii", "Nintendo DS", "GameCube", "Game Boy", "Nintendo 64", "PlayStation Vita"]},
+    {"category": "Gaming & Tech", "q": "I hvilket spil skal man finde 'Impostoren' (bedrageren) ombord på et rumskib?", "ans": "Among Us", "wrongs": ["Fall Guys", "Minecraft", "Roblox", "Fortnite", "Mafia", "Lethal Company"]},
+    {"category": "Gaming & Tech", "q": "Hvad står forkortelsen 'URL' for (en hjemmesideadresse)?", "ans": "Uniform Resource Locator", "wrongs": ["Universal Reference Link", "User Route Language", "United Resource Line", "Upload Read Link", "Unified Register List", "Ultra Rapid Link"]},
+    {"category": "Gaming & Tech", "q": "Hvilket firma ejer søgemaskinen Google og styresystemet Android?", "ans": "Alphabet (Google)", "wrongs": ["Microsoft", "Apple", "Meta", "Amazon", "IBM", "Oracle"]},
+    {"category": "Gaming & Tech", "q": "Hvad hedder den kendte spilplatform, hvor brugere selv kan bygge og spille millioner af spil?", "ans": "Roblox", "wrongs": ["Minecraft", "Steam", "Epic Games", "itch.io", "Unity", "Scratch"]},
+    {"category": "Gaming & Tech", "q": "Hvad står forkortelsen 'HTML' for?", "ans": "HyperText Markup Language", "wrongs": ["High Tech Modern Language", "Hyperlink Text Machine Logic", "Home Tool Markup List", "Host Transfer Main Language", "Hyper Text Media Link", "High Transfer Main Line"]},
+    {"category": "Gaming & Tech", "q": "Hvilket firma ejer både Facebook, Instagram og WhatsApp?", "ans": "Meta", "wrongs": ["Google", "Apple", "Microsoft", "Amazon", "ByteDance", "X Corp"]},
+    {"category": "Gaming & Tech", "q": "Hvad hedder det klassiske fodboldspil fra EA Sports (tidligere kendt som FIFA)?", "ans": "EA Sports FC", "wrongs": ["PES", "eFootball", "Football Manager", "Rocket League", "NBA 2K", "Madden"]},
+    {"category": "Gaming & Tech", "q": "Hvad kaldes en lille billedfil, der bruges til at udtrykke følelser i beskeder (fx 😂)?", "ans": "Emoji", "wrongs": ["GIF", "Pixel", "Meme", "Avatar", "Sticker", "Icon"]},
+    {"category": "Gaming & Tech", "q": "Hvad står forkortelsen 'VR' for i teknologi og spil?", "ans": "Virtual Reality", "wrongs": ["Video Recording", "Visual Resolution", "Very Real", "Voice Recognition", "Virtual Router", "Variable Rate"]},
+    {"category": "Gaming & Tech", "q": "Hvilket spil kombinerer biler og fodbold på en stor arena?", "ans": "Rocket League", "wrongs": ["Mario Kart", "Forza", "Gran Turismo", "FIFA", "Need for Speed", "Trackmania"]},
+    {"category": "Gaming & Tech", "q": "Hvad hedder den berømte, lille knap på tastaturet, der sletter tegnet til venstre for markøren?", "ans": "Backspace (Tilbage)", "wrongs": ["Enter", "Shift", "Space", "Tab", "Escape", "Caps Lock"]},
+    {"category": "Gaming & Tech", "q": "Hvilket firma udvikler styresystemet macOS og iOS?", "ans": "Apple", "wrongs": ["Microsoft", "Google", "Linux", "Samsung", "IBM", "Dell"]},
+    {"category": "Gaming & Tech", "q": "Hvad kaldes den globale netværksforbindelse af milliarder af computere og enheder?", "ans": "Internettet", "wrongs": ["Bluetooth", "Intranet", "Wi-Fi", "Ethernet", "USB", "NFC"]},
+    {"category": "Gaming & Tech", "q": "Hvad hedder den lille, lyserøde, runde figur fra Nintendo, der kan suge fjender ind?", "ans": "Kirby", "wrongs": ["Jigglypuff", "Yoshi", "Toad", "Pikachu", "Mario", "Bowser"]},
+    {"category": "Gaming & Tech", "q": "Hvad står forkortelsen 'GPU' for i en computer (vigtig til gaming)?", "ans": "Graphics Processing Unit", "wrongs": ["General Power Unit", "Game Player Utility", "Global Processing User", "Graphic Pixel Uploader", "Gigabyte Power Unit", "Guided Process Unit"]},
+    {"category": "Gaming & Tech", "q": "Hvad hedder den berømte digitale spilbutik til PC, der ejes af Valve?", "ans": "Steam", "wrongs": ["Epic Games Store", "Origin", "Battle.net", "GOG", "App Store", "Play Store"]},
+    {"category": "Gaming & Tech", "q": "Hvilken farve har Bluetooth-logoet typisk?", "ans": "Blå", "wrongs": ["Grøn", "Rød", "Gul", "Sort", "Lilla", "Orange"]},
+    {"category": "Gaming & Tech", "q": "Hvad hedder Marios grønne dinosaur-ven?", "ans": "Yoshi", "wrongs": ["Bowser", "Koopa", "Toad", "Donkey Kong", "Wario", "Luigi"]},
+    {"category": "Gaming & Tech", "q": "Hvad står forkortelsen 'QR' for i en QR-kode?", "ans": "Quick Response", "wrongs": ["Quick Read", "Quality Record", "Query Register", "Quiet Radar", "Quick Route", "Quantum Reader"]},
+    {"category": "Rummet", "q": "Hvad hedder den planet i solsystemet, der ligger længst væk fra Solen (siden 2006)?", "ans": "Neptun", "wrongs": ["Uranus", "Saturn", "Pluto", "Jupiter", "Mars", "Merkur"]},
+    {"category": "Rummet", "q": "Hvad kaldes en person, der er uddannet til at rejse ud i rummet?", "ans": "Astronaut", "wrongs": ["Astronom", "Pilot", "Astrolog", "Kosmonaut-elev", "Ingeniør", "Fysiker"]},
+    {"category": "Rummet", "q": "Hvem var den første dansker i rummet?", "ans": "Andreas Mogensen", "wrongs": ["Tycho Brahe", "Niels Bohr", "Thomas Pesquet", "Christer Fuglesang", "Ole Rømer", "Rasmus Lauge"]},
+    {"category": "Rummet", "q": "Hvad hedder den største måne omkring Saturn?", "ans": "Titan", "wrongs": ["Europa", "Ganymedes", "Io", "Phobos", "Månen", "Triton"]},
+    {"category": "Rummet", "q": "Hvad kaldes det fænomen, hvor Månen glider ind foran Solen og skygger for den?", "ans": "Solformørkelse", "wrongs": ["Måneformørkelse", "Nordlys", "Stjerneskud", "Fuld måne", "Tidevand", "Komet"]},
+    {"category": "Rummet", "q": "Hvad hedder det store, moderne rumteleskop, der blev opsendt i december 2021?", "ans": "James Webb", "wrongs": ["Hubble", "Kepler", "Voyager", "Spitzer", "Chandra", "Galileo"]},
+    {"category": "Rummet", "q": "Hvilken planet er den varmeste i vores solsystem på grund af en ekstrem drivhuseffekt?", "ans": "Venus", "wrongs": ["Merkur", "Mars", "Jupiter", "Jorden", "Saturn", "Neptun"]},
+    {"category": "Rummet", "q": "Hvad hedder den nærmeste store nabogalakse til Mælkevejen?", "ans": "Andromeda", "wrongs": ["Orion", "Sombrero", "Triangulum", "Whirlpool", "Centaurus", "Pegasus"]},
+    {"category": "Rummet", "q": "Hvor mange dage tager det cirka for Månen at kredse én gang om Jorden?", "ans": "27–28 dage", "wrongs": ["7 dage", "14 dage", "30–31 dage", "60 dage", "365 dage", "10 dage"]},
+    {"category": "Rummet", "q": "Hvad hedder Elon Musks rumfartsselskab?", "ans": "SpaceX", "wrongs": ["Blue Origin", "Virgin Galactic", "NASA", "ESA", "Boeing", "Tesla Space"]},
+    {"category": "Rummet", "q": "Hvad kaldes et 'stjerneskud', når en lille sten brænder op i Jordens atmosfære?", "ans": "Meteor", "wrongs": ["Komet", "Planet", "Stjerne", "Satellit", "Asteroidebælte", "Galakse"]},
+    {"category": "Rummet", "q": "Hvad hedder de to små måner, der kredser om Mars?", "ans": "Phobos og Deimos", "wrongs": ["Io og Europa", "Titan og Rhea", "Castor og Pollux", "Romulus og Remus", "Luna og Sol", "Alpha og Beta"]},
+    {"category": "Rummet", "q": "Hvad hedder den europæiske rumorganisation?", "ans": "ESA", "wrongs": ["NASA", "JAXA", "ISRO", "CSA", "CNSA", "Roscosmos"]},
+    {"category": "Rummet", "q": "Hvilken planet har et tæt bælte af asteroider mellem sig og Mars?", "ans": "Jupiter", "wrongs": ["Jorden", "Venus", "Saturn", "Uranus", "Neptun", "Merkur"]},
+    {"category": "Rummet", "q": "Hvad kaldes et område i rummet, hvor tyngdekraften er så stærk, at intet — ikke engang lys — kan slippe væk?", "ans": "Sort hul", "wrongs": ["Hvid dværg", "Supernova", "Stjernetåge", "Pulsar", "Kvasar", "Ormehul"]},
+    {"category": "Rummet", "q": "Hvor mange dage tager det cirka for Jorden at kredse én gang om Solen?", "ans": "365 dage", "wrongs": ["24 dage", "30 dage", "180 dage", "300 dage", "400 dage", "730 dage"]},
+    {"category": "Rummet", "q": "Hvilken planet er opkaldt efter den romerske hav-gud?", "ans": "Neptun", "wrongs": ["Mars", "Venus", "Jupiter", "Saturn", "Merkur", "Uranus"]},
+    {"category": "Rummet", "q": "Hvad hedder den lille, ubemandede bil, NASA har sendt til at køre rundt på Mars (fx Perseverance)?", "ans": "Mars-rover", "wrongs": ["Mars-satellit", "Mars-raket", "Mars-drone", "Mars-station", "Mars-probe", "Mars-kapsel"]},
+    {"category": "Rummet", "q": "Hvad kaldes den fase af Månen, hvor hele den synlige side lyser op?", "ans": "Fuldmåne", "wrongs": ["Nymåne", "Halvmåne", "Tiltagende måne", "Aftagende måne", "Blodmåne", "Måneformørkelse"]},
+    {"category": "Rummet", "q": "Hvilken planet i vores solsystem er den mindste?", "ans": "Merkur", "wrongs": ["Mars", "Venus", "Pluto", "Jorden", "Neptun", "Uranus"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvilket organ bruger vi til at trække vejret med?", "ans": "Lungerne", "wrongs": ["Hjertet", "Leveren", "Nyrerne", "Mavesækken", "Milten", "Hjernen"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvad kaldes det, når man måler, hvor mange gange hjertet slår i minuttet?", "ans": "Puls", "wrongs": ["Blodtryk", "Temperatur", "Iltoptagelse", "Blodsukker", "Stofskifte", "Kondital"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvor mange tænder har en fuldt udvokset voksen person normalt (inkl. visdomstænder)?", "ans": "32", "wrongs": ["20", "24", "28", "30", "36", "16"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvilken del af kroppen bruger man til at smage med?", "ans": "Tungen", "wrongs": ["Læberne", "Tænderne", "Gommen", "Halsen", "Næsen", "Tandkødet"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvad kaldes den store knogle, der beskytter hjernen?", "ans": "Kraniet", "wrongs": ["Brystkassen", "Rygsøjlen", "Bækkenet", "Kæben", "Kravebenet", "Skulderbladet"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvilket mineral er særligt vigtigt for stærke knogler og tænder (findes bl.a. i mælk)?", "ans": "Kalcium (kalk)", "wrongs": ["Jern", "Natrium", "Kalium", "Zink", "Magnesium", "Jod"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvad hedder den stærke sene bagerst ved hælen?", "ans": "Akillessenen", "wrongs": ["Bicepssenen", "Knæsenen", "Lårsenen", "Skuldersenen", "Hoftesenen", "Ankelsenen"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvilken funktion har blodpladerne (trombocytter) i blodet?", "ans": "Får blodet til at størkne ved sår", "wrongs": ["Transporterer ilt", "Bekæmper virus", "Fordøjer sukker", "Giver blodet rød farve", "Lagrer energi", "Producerer varme"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvad kaldes den væske i munden, der hjælper med at nedbryde maden, når vi tygger?", "ans": "Spyt", "wrongs": ["Galde", "Mavesyre", "Slim", "Blod", "Lymfe", "Vand"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvor mange fingre har et menneske i alt på begge hænder (inkl. tommelfingre)?", "ans": "10", "wrongs": ["8", "9", "12", "5", "6", "20"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvilket organ ligger i højre side af maven og renser blodet for giftstoffer som alkohol?", "ans": "Leveren", "wrongs": ["Hjertet", "Mavesækken", "Milten", "Lungerne", "Bugspytkirtlen", "Blindtarmen"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvad hedder den lange række af knogler, der løber ned langs ryggen?", "ans": "Rygsøjlen", "wrongs": ["Brystbenet", "Ribbenene", "Bækkenet", "Lårbenet", "Kravebenet", "Halsbenet"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvilken muskel slår uafbrudt hele livet uden at blive træt?", "ans": "Hjertet", "wrongs": ["Lårmusklen", "Biceps", "Mavemusklen", "Tungen", "Lægmusklen", "Mellemgulvet"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvad kaldes det, når man får en lille mængde svækket virus/bakterie for at blive beskyttet mod sygdom?", "ans": "Vaccination", "wrongs": ["Antibiotika", "Operation", "Røntgen", "Blodprøve", "Massage", "Diæt"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvor lang er tyndtarmen hos en voksen cirka?", "ans": "5–6 meter", "wrongs": ["1 meter", "2 meter", "10 meter", "15 meter", "20 meter", "50 cm"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvilken farve har de små blodkar, man ofte ser tydeligt gennem huden på håndleddet?", "ans": "Blålig (vener)", "wrongs": ["Grøn", "Gul", "Lilla", "Hvid", "Orange", "Sort"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvad hedder det protein, som både hår og negle primært består af?", "ans": "Keratin", "wrongs": ["Kollagen", "Hæmoglobin", "Insulin", "Melanin", "Klorofyl", "Glukose"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvilken del af øret hjælper os med at holde balancen?", "ans": "Indre øre (balanceorganet)", "wrongs": ["Øreflippen", "Trommehinden", "Øregangen", "Ydre øre", "Ørevoks", "Hammeren"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvad kaldes det, når kroppen danner sved på huden?", "ans": "Afkøling af kroppen", "wrongs": ["Opvarmning", "Fedtforbrænding", "Søvnproces", "Fordøjelse", "Vækst", "Hævelse"]},
+    {"category": "Kroppen & Sundhed", "q": "Hvad er 'BMI' en forkortelse for?", "ans": "Body Mass Index", "wrongs": ["Basic Muscle Index", "Blood Measure Indicator", "Body Meter Index", "Bone Mass Indicator", "Balance Metric Index", "Big Mass Index"]},
+    {"category": "Blandet & Sjov", "q": "Hvad hedder Mickey Mouses kæreste?", "ans": "Minnie Mouse", "wrongs": ["Andersine", "Fedtmule", "Pluto", "Clarabelle", "Daisy", "Lola"]},
+    {"category": "Blandet & Sjov", "q": "Hvilken farve har Mickey Mouses hund Pluto?", "ans": "Gul/orange", "wrongs": ["Sort", "Hvid", "Brun", "Grå", "Blå", "Rød"]},
+    {"category": "Blandet & Sjov", "q": "Hvad hedder det berømte kortspil, hvor man skal råbe spillets navn, når man kun har ét kort tilbage?", "ans": "Uno", "wrongs": ["Poker", "Bridge", "500", "Krig", "Fisk", "Sorteper"]},
+    {"category": "Blandet & Sjov", "q": "Hvor mange brikker har man hver især i et almindeligt spil Ludo?", "ans": "4", "wrongs": ["2", "3", "5", "6", "8", "1"]},
+    {"category": "Blandet & Sjov", "q": "Hvad hedder den kendte LEGO-figur, som man ser i næsten alle sæt?", "ans": "Minifigur", "wrongs": ["Maxifigur", "Dukke", "Klods-mand", "Actionfigur", "Robot", "Brickman"]},
+    {"category": "Blandet & Sjov", "q": "Hvilken farve har en klassisk tennisbold?", "ans": "Neongul (gulgrøn)", "wrongs": ["Hvid", "Orange", "Blå", "Rød", "Lyserød", "Grå"]},
+    {"category": "Blandet & Sjov", "q": "Hvad kaldes en sjov tekst med et billede, der deles hurtigt på internettet?", "ans": "Meme", "wrongs": ["Emoji", "Blog", "Podcast", "Wiki", "Spam", "Tweet"]},
+    {"category": "Blandet & Sjov", "q": "Hvor mange sider har en almindelig Rubiks terning?", "ans": "6", "wrongs": ["4", "8", "9", "12", "5", "10"]},
+    {"category": "Blandet & Sjov", "q": "Hvad hedder den lille, kloge hund i 'Radiserne' (Peanuts), der ligger på taget af sit hundehus?", "ans": "Nuser (Snoopy)", "wrongs": ["Pluto", "Garfield", "Scooby-Doo", "Odie", "Terry", "Idéfix"]},
+    {"category": "Blandet & Sjov", "q": "Hvilken farve får man, hvis man blander rød og gul maling?", "ans": "Orange", "wrongs": ["Grøn", "Lilla", "Brun", "Lyserød", "Turkis", "Grå"]},
+    {"category": "Blandet & Sjov", "q": "Hvad hedder den kendte, grådige onkel til Anders And, der svømmer i penge?", "ans": "Onkel Joakim", "wrongs": ["Fætter Højben", "George Gearløs", "Bedstemor And", "Fedtmule", "Bjørnebanden", "Guld-Iver"]},
+    {"category": "Blandet & Sjov", "q": "Hvad hedder det klassiske brætspil, hvor man handler med råstoffer som træ, ler, får og hvede?", "ans": "Catan (Settlers)", "wrongs": ["Matador", "Risk", "Carcassonne", "Ticket to Ride", "Pandemic", "Dixit"]},
+    {"category": "Blandet & Sjov", "q": "Hvad hedder den berømte, lille, runde ost med rød voks, som man ofte har med i madpakken?", "ans": "Babybel", "wrongs": ["Cheddar", "Brie", "Danbo", "Gouda", "Kiri", "Philadelphia"]},
+    {"category": "Blandet & Sjov", "q": "Hvilket spil bruger man brikker med bogstaver på til at danne ord og få point?", "ans": "Scrabble (Wordfeud)", "wrongs": ["Monopoly", "Risk", "Skak", "Cluedo", "Trivial Pursuit", "Catan"]},
+    {"category": "Blandet & Sjov", "q": "Hvad hedder den kendte, danske børnesang: 'Lille Peter Edderkop kravlede op ad...'?", "ans": "...muren", "wrongs": ["...træet", "...taget", "...vinduet", "...døren", "...stigen", "...lampen"]},
+    {"category": "Blandet & Sjov", "q": "Hvilken farve har en klassisk brandbil i Danmark?", "ans": "Rød", "wrongs": ["Gul", "Blå", "Hvid", "Grøn", "Orange", "Sort"]},
+    {"category": "Blandet & Sjov", "q": "Hvad hedder det klassiske brætspil, hvor man skal opklare et mord i et stort hus?", "ans": "Cluedo", "wrongs": ["Matador", "Risk", "Ludo", "Catan", "Ticket to Ride", "Scrabble"]},
+    {"category": "Blandet & Sjov", "q": "Hvor mange prikker er der på den modsatte side af 1'eren på en standard terning?", "ans": "6", "wrongs": ["2", "3", "4", "5", "0", "7"]},
+    {"category": "Blandet & Sjov", "q": "Hvad hedder den kendte, stærke tegneserie-gallier, der drikker trylledrik?", "ans": "Asterix", "wrongs": ["Obelix", "Miraculix", "Idéfix", "Cæsar", "Tintin", "Lucky Luke"]},
+    {"category": "Blandet & Sjov", "q": "Hvilket dyr er Obelix' lille, hvide hund?", "ans": "Idéfix", "wrongs": ["Terry", "Nuser", "Pluto", "Fido", "Rex", "Rantanplan"]},
+    {"category": "Blandet & Sjov", "q": "Hvad hedder cowboyen, der 'skyder hurtigere end sin egen skygge'?", "ans": "Lucky Luke", "wrongs": ["Tintin", "Asterix", "Woody", "Billy the Kid", "Jesse James", "Tex"]},
+    {"category": "Blandet & Sjov", "q": "Hvilken farve har en klassisk dansk ambulance?", "ans": "Gul", "wrongs": ["Rød", "Hvid", "Blå", "Grøn", "Orange", "Sort"]},
+    {"category": "Blandet & Sjov", "q": "Hvad kaldes den lille, runde, farvede kugle af tyggegummi, man ofte får i en automat?", "ans": "Tyggegummikugle", "wrongs": ["Karamel", "Bolsje", "Lakrids", "Vingummi", "Skumfidus", "Pastil"]},
+    {"category": "Blandet & Sjov", "q": "Hvad hedder den kendte, klodsede detektiv-hund, der elsker Scooby-Snacks?", "ans": "Scooby-Doo", "wrongs": ["Pluto", "Goofy", "Odie", "Clifford", "Brian", "Gromit"]},
+    {"category": "Blandet & Sjov", "q": "Hvor mange år er der i et halvt århundrede?", "ans": "50", "wrongs": ["25", "100", "10", "20", "75", "500"]},
+    {"category": "Blandet & Sjov", "q": "Hvad hedder den berømte, lille, blå fugl/ikon, der tidligere var logoet for Twitter?", "ans": "Larry (Twitter-fuglen)", "wrongs": ["Tweety", "Donald", "Zazu", "Hedwig", "Woodstock", "Iago"]},
+    {"category": "Blandet & Sjov", "q": "Hvilket dyr er 'Bamse' i Bamses Billedbog?", "ans": "En bjørn", "wrongs": ["En and", "En kylling", "En kanin", "En hund", "En ræv", "En abe"]},
+    {"category": "Blandet & Sjov", "q": "Hvad hedder Bamses bedste gule ven i Bamses Billedbog?", "ans": "Kylling", "wrongs": ["Ælling", "Aske", "Luna", "Viola", "Forlæns", "Baglæns"]},
+    {"category": "Blandet & Sjov", "q": "Hvor mange stjerner er der på EU-flaget?", "ans": "12", "wrongs": ["10", "15", "27", "28", "6", "24"]},
+    {"category": "Blandet & Sjov", "q": "Hvad kaldes den lille, røde bille med sorte prikker, der siges at bringe held?", "ans": "Mariehøne", "wrongs": ["Skarabæ", "Oldenborre", "Bænkebider", "Myre", "Hveps", "Guldsmed"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvad hedder den lille pige med røde sko i H.C. Andersens eventyr?", "ans": "Karen", "wrongs": ["Gerda", "Ida", "Elise", "Inger", "Klara", "Marie"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvem har skrevet eventyret 'Kejserens nye klæder'?", "ans": "H.C. Andersen", "wrongs": ["Brødrene Grimm", "Astrid Lindgren", "Roald Dahl", "Charles Perrault", "Ole Lund Kirkegaard", "Oscar Wilde"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvor mange dværge møder Snehvide i eventyret?", "ans": "7", "wrongs": ["3", "5", "6", "8", "9", "12"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvad hedder den store, onde drage i J.R.R. Tolkiens 'Hobbitten'?", "ans": "Smaug", "wrongs": ["Gollum", "Sauron", "Balrog", "Draco", "Fafner", "Mushu"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvem skrev 'Ronja Røverdatter'?", "ans": "Astrid Lindgren", "wrongs": ["Tove Jansson", "H.C. Andersen", "Roald Dahl", "Selma Lagerlöf", "Bjarne Reuter", "Ole Lund Kirkegaard"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvad hedder drengen, der finder en magisk lampe i 'Tusind og én nat'?", "ans": "Aladdin", "wrongs": ["Sinbad", "Ali Baba", "Jafar", "Omar", "Kasim", "Hassan"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvilken forfatter skrev 'Harry Potter'-bøgerne?", "ans": "J.K. Rowling", "wrongs": ["Suzanne Collins", "Rick Riordan", "C.S. Lewis", "J.R.R. Tolkien", "Philip Pullman", "Roald Dahl"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvad hedder landet, som børnene finder gennem et klædeskab i C.S. Lewis' bøger?", "ans": "Narnia", "wrongs": ["Midgård", "Eventyrland", "Oz", "Hogwarts", "Westeros", "Fantásien"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvem skrev det berømte eventyr 'Prinsessen på ærten'?", "ans": "H.C. Andersen", "wrongs": ["Brødrene Grimm", "Astrid Lindgren", "Roald Dahl", "Charles Dickens", "Mark Twain", "Lewis Carroll"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvad hedder den lille, kloge pige, der rejser til landet Oz sammen med sin hund Toto?", "ans": "Dorothy", "wrongs": ["Alice", "Wendy", "Belle", "Lucy", "Clara", "Heidi"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvilken dansk forfatter skrev 'Den afrikanske farm'?", "ans": "Karen Blixen", "wrongs": ["Tove Ditlevsen", "H.C. Andersen", "Johannes V. Jensen", "Martin Andersen Nexø", "Herman Bang", "Søren Kierkegaard"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvilket frugtslag er forgiftet i eventyret om Snehvide?", "ans": "Et æble", "wrongs": ["En pære", "En blomme", "En appelsin", "Et jordbær", "En banan", "Et kirsebær"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvem skrev 'Romeo og Julie'?", "ans": "William Shakespeare", "wrongs": ["Charles Dickens", "Jane Austen", "Oscar Wilde", "Victor Hugo", "Johann Wolfgang von Goethe", "Homer"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvad hedder den berømte, hvide hval i Herman Melvilles roman?", "ans": "Moby Dick", "wrongs": ["Jaws", "Willy", "Flipper", "Shamu", "Orca", "Kraken"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvem skrev 'Matilda' og 'Heksene'?", "ans": "Roald Dahl", "wrongs": ["J.K. Rowling", "Astrid Lindgren", "David Walliams", "Enid Blyton", "Michael Bond", "Dr. Seuss"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvad hedder den lille, hvide troldfamilie, som finske Tove Jansson har skabt?", "ans": "Mumitroldene", "wrongs": ["Smølferne", "Fragglerne", "Nisserne", "Troldene", "Gnomerne", "Alferne"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvad hedder den berømte søfarer, der strander på en øde ø i Daniel Defoes roman?", "ans": "Robinson Crusoe", "wrongs": ["Gulliver", "Kaptajn Klo", "Long John Silver", "Sinbad", "Odysseus", "Kaptajn Nemo"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvem skrev 'De tre musketerer'?", "ans": "Alexandre Dumas", "wrongs": ["Victor Hugo", "Jules Verne", "Honoré de Balzac", "Émile Zola", "Albert Camus", "Molière"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvad hedder eventyret om to søskende, der finder et pandekagehus i skoven?", "ans": "Hans og Grete", "wrongs": ["Rødhætte", "Askepot", "Tornerose", "Rapunzel", "Tommelise", "Klods-Hans"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvem skrev 'Jorden rundt i 80 dage'?", "ans": "Jules Verne", "wrongs": ["H.G. Wells", "Alexandre Dumas", "Daniel Defoe", "Robert Louis Stevenson", "Mark Twain", "Jack London"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvad hedder prinsessen med det ekstremt lange hår i tårnet?", "ans": "Rapunzel", "wrongs": ["Tornerose", "Snehvide", "Askepot", "Belle", "Ariel", "Mulan"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvem skrev 'Skatteøen' (med piraten Long John Silver)?", "ans": "Robert Louis Stevenson", "wrongs": ["Daniel Defoe", "Jules Verne", "Mark Twain", "Rudyard Kipling", "Herman Melville", "Arthur Conan Doyle"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvad hedder den unge hobbit, der skal destruere Ringen i 'Ringenes Herre'?", "ans": "Frodo Sækker", "wrongs": ["Bilbo Sækker", "Samvis Gamgee", "Pippin", "Merry", "Gollum", "Aragorn"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvem skrev 'Tom Sawyer' og 'Huckleberry Finn'?", "ans": "Mark Twain", "wrongs": ["Charles Dickens", "Jack London", "Ernest Hemingway", "John Steinbeck", "F. Scott Fitzgerald", "Herman Melville"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvad hedder den lille, stærke dreng, der drager ud for at fange en kriminel i 'Busters verden'?", "ans": "Buster Oregon Mortensen", "wrongs": ["Krumme", "Otto", "Pelle", "Hodja", "Orla", "Bertram"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvem skrev 'Frankenstein'?", "ans": "Mary Shelley", "wrongs": ["Bram Stoker", "Edgar Allan Poe", "H.G. Wells", "Jane Austen", "Emily Brontë", "Oscar Wilde"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvad hedder den berømte vampyr fra Transsylvanien, skabt af Bram Stoker?", "ans": "Dracula", "wrongs": ["Nosferatu", "Frankenstein", "Lestat", "Edward", "Blade", "Alucard"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvem skrev 'Krummerne'?", "ans": "Thøger Birkeland", "wrongs": ["Bjarne Reuter", "Ole Lund Kirkegaard", "Dennis Jürgensen", "Kim Fupz Aakeson", "Astrid Lindgren", "Halfdan Rasmussen"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvad hedder det lange eventyr af H.C. Andersen om en dreng ved navn Kaj, der får en issplint i øjet?", "ans": "Snedronningen", "wrongs": ["Den lille havfrue", "Den standhaftige tinsoldat", "Svinedrengen", "Fyrtøjet", "Nattergalen", "Tommelise"]},
+    {"category": "Litteratur & Eventyr", "q": "Hvem skrev 'Den uendelige historie'?", "ans": "Michael Ende", "wrongs": ["Cornelia Funke", "Roald Dahl", "J.R.R. Tolkien", "C.S. Lewis", "Astrid Lindgren", "Philip Pullman"]},
+    {"category": "Sprog & Ordsprog", "q": "Fuldfør ordsproget: 'Brændt barn skyr...'", "ans": "...ilden", "wrongs": ["...vandet", "...mørket", "...kulden", "...skoven", "...solen", "...røgen"]},
+    {"category": "Sprog & Ordsprog", "q": "Hvad betyder udtrykket 'at gå som katten om den varme grød'?", "ans": "At tøve og undgå at sige noget direkte", "wrongs": ["At være meget sulten", "At gå meget hurtigt", "At lave en lækker middag", "At liste sig stille ind", "At brænde sig på maden", "At være sur"]},
+    {"category": "Sprog & Ordsprog", "q": "Hvad betyder ordet 'antonym'?", "ans": "Et ord med modsat betydning", "wrongs": ["Et ord med samme betydning", "Et gammelt ord", "Et fremmedord", "Et langt ord", "Et udsagnsord", "Et tillægsord"]},
+    {"category": "Sprog & Ordsprog", "q": "Fuldfør ordsproget: 'Man skal ikke kaste med sten, når man selv bor i et...'", "ans": "...glashus", "wrongs": ["...træhus", "...slot", "...telt", "...murstenshus", "...sommerhus", "...højhus"]},
+    {"category": "Sprog & Ordsprog", "q": "Hvad hedder 'hej' på italiensk?", "ans": "Ciao", "wrongs": ["Hola", "Bonjour", "Hallo", "Olá", "Konnichiwa", "Privet"]},
+    {"category": "Sprog & Ordsprog", "q": "Fuldfør ordsproget: 'Æblet falder ikke langt fra...'", "ans": "...stammen", "wrongs": ["...træet", "...grenen", "...jorden", "...kurven", "...haven", "...roden"]},
+    {"category": "Sprog & Ordsprog", "q": "Hvad betyder udtrykket 'at kaste håndklædet i ringen'?", "ans": "At give op", "wrongs": ["At gøre rent", "At vinde en kamp", "At gå i bad", "At blive sur", "At starte forfra", "At holde pause"]},
+    {"category": "Sprog & Ordsprog", "q": "Hvilket sprog taler man officielt i Østrig?", "ans": "Tysk", "wrongs": ["Østrigsk", "Fransk", "Italiensk", "Ungarsk", "Tjekkisk", "Schweizisk"]},
+    {"category": "Sprog & Ordsprog", "q": "Fuldfør ordsproget: 'Ude godt, men hjemme...'", "ans": "...bedst", "wrongs": ["...rarst", "...varmest", "...tryggest", "...hyggeligst", "...sjovest", "...billigst"]},
+    {"category": "Sprog & Ordsprog", "q": "Hvad hedder 'tak' på fransk?", "ans": "Merci", "wrongs": ["Gracias", "Grazie", "Danke", "Obrigado", "Please", "Spasibo"]},
+    {"category": "Sprog & Ordsprog", "q": "Hvad betyder 'at få kolde fødder'?", "ans": "At blive nervøs og fortryde i sidste øjeblik", "wrongs": ["At gå uden strømper", "At fryse om vinteren", "At løbe stærkt", "At være modig", "At gå i seng", "At blive syg"]},
+    {"category": "Sprog & Ordsprog", "q": "Fuldfør ordsproget: 'Den der ler sidst, ler...'", "ans": "...bedst", "wrongs": ["...højest", "...længst", "...mest", "...sjovest", "...alene", "...gladest"]},
+    {"category": "Sprog & Ordsprog", "q": "Hvad hedder 'godmorgen' på tysk?", "ans": "Guten Morgen", "wrongs": ["Guten Tag", "Gute Nacht", "Auf Wiedersehen", "Bitte schön", "Tschüss", "Hallo"]},
+    {"category": "Sprog & Ordsprog", "q": "Hvad kaldes det, når man bytter om på bogstaverne i et ord for at lave et nyt (fx 'ko' og 'ok')?", "ans": "Anagram", "wrongs": ["Palindrom", "Synonym", "Metafor", "Rim", "Allitteration", "Akronym"]},
+    {"category": "Sprog & Ordsprog", "q": "Fuldfør ordsproget: 'Man skal smede, mens jernet er...'", "ans": "...varmt", "wrongs": ["...hårdt", "...koldt", "...blødt", "...rødt", "...tungt", "...nyt"]},
+    {"category": "Sprog & Ordsprog", "q": "Hvilket sprog taler man i Argentina?", "ans": "Spansk", "wrongs": ["Portugisisk", "Italiensk", "Fransk", "Engelsk", "Tysk", "Argentinsk"]},
+    {"category": "Sprog & Ordsprog", "q": "Hvad betyder udtrykket 'at have ugler i mosen'?", "ans": "At noget virker mistænkeligt eller lusket", "wrongs": ["At der er mange fugle i skoven", "At man er meget klog", "At det bliver mørkt", "At man er bange for dyr", "At man skal sove", "At naturen er smuk"]},
+    {"category": "Sprog & Ordsprog", "q": "Hvad hedder 'farvel' på spansk?", "ans": "Adiós", "wrongs": ["Hola", "Gracias", "Por favor", "Buenos días", "Amigo", "Sí"]},
+    {"category": "Sprog & Ordsprog", "q": "Fuldfør ordsproget: 'Lille tue kan vælte stort...'", "ans": "...læs", "wrongs": ["...træ", "...hus", "...bjerg", "...skib", "...bord", "...tårn"]},
+    {"category": "Sprog & Ordsprog", "q": "Hvad betyder forkortelsen 'f.eks.'?", "ans": "For eksempel", "wrongs": ["For ekstra", "Før eksperiment", "Faktisk eksisterende", "Fast eksempel", "Fra eksamen", "For enkelte"]},
+    {"category": "Sprog & Ordsprog", "q": "Hvad hedder 'ja' på fransk?", "ans": "Oui", "wrongs": ["Non", "Sí", "Ja", "Sì", "Da", "Sim"]},
+    {"category": "Sprog & Ordsprog", "q": "Fuldfør ordsproget: 'Bedre sent end...'", "ans": "...aldrig", "wrongs": ["...tidligt", "...for tidligt", "...intet", "...i morgen", "...slet ikke", "...glemt"]},
+    {"category": "Sprog & Ordsprog", "q": "Hvad betyder udtrykket 'at sluge en kamel'?", "ans": "At acceptere noget ubehageligt mod sin vilje", "wrongs": ["At spise meget hurtigt", "At være i ørkenen", "At blive meget mæt", "At fortælle en løgn", "At tabe et væddemål", "At være syg"]},
+    {"category": "Sprog & Ordsprog", "q": "Hvilket sprog er 'Konnichiwa' en hilsen på?", "ans": "Japansk", "wrongs": ["Kinesisk", "Koreansk", "Vietnamesisk", "Thailandsk", "Indisk", "Filippinsk"]},
+    {"category": "Sprog & Ordsprog", "q": "Hvad hedder 'tak' på italiensk?", "ans": "Grazie", "wrongs": ["Gracias", "Merci", "Danke", "Obrigado", "Prego", "Ciao"]},
+    {"category": "Sprog & Ordsprog", "q": "Fuldfør ordsproget: 'Mange bække små gør en stor...'", "ans": "...å", "wrongs": ["...sø", "...flod", "...dam", "...pyt", "...bølge", "...hav"]},
+    {"category": "Sprog & Ordsprog", "q": "Hvad betyder 'at tabe ansigt'?", "ans": "At blive ydmyget eller miste respekt", "wrongs": ["At falde på næsen", "At glemme et navn", "At se træt ud", "At grine højt", "At blive bleg", "At få en bøde"]},
+    {"category": "Sprog & Ordsprog", "q": "Hvilket sprog bruger man ordet 'Cảm ơn' for 'tak' på?", "ans": "Vietnamesisk", "wrongs": ["Thailandsk", "Kinesisk", "Japansk", "Koreansk", "Indonesisk", "Cambodjansk"]},
+    {"category": "Sprog & Ordsprog", "q": "Fuldfør ordsproget: 'Stille vand har dybest...'", "ans": "...grund", "wrongs": ["...bund", "...fisk", "...farve", "...vand", "...strøm", "...sten"]},
+    {"category": "Sprog & Ordsprog", "q": "Hvad betyder udtrykket 'at give grønt lys'?", "ans": "At give tilladelse til at gå i gang", "wrongs": ["At tænde en lampe", "At stoppe en bil", "At male en væg", "At plante et træ", "At aflyse en aftale", "At vinde en præmie"]},
+    {"category": "Opfindelser & Design", "q": "Hvilken dansk virksomhed er verdensberømt for at lave ovenlysvinduer?", "ans": "VELUX", "wrongs": ["Danfoss", "Grundfos", "B&O", "LEGO", "Vestas", "ECCO"]},
+    {"category": "Opfindelser & Design", "q": "Hvad opfandt danske Bang & Olufsen (B&O) i Struer sig især berømt på?", "ans": "Højttalere, radioer og TV i topdesign", "wrongs": ["Biler", "Cykler", "Møbler", "Tøj", "Sko", "Køleskabe"]},
+    {"category": "Opfindelser & Design", "q": "Hvem opfandt den første vellykkede smartphone-revolution med iPhone i 2007?", "ans": "Apple (Steve Jobs)", "wrongs": ["Microsoft", "Nokia", "Samsung", "BlackBerry", "Sony", "Motorola"]},
+    {"category": "Opfindelser & Design", "q": "Hvilken dansk designer skabte den berømte 'Y-stolen' (Wishbone Chair)?", "ans": "Hans J. Wegner", "wrongs": ["Arne Jacobsen", "Børge Mogensen", "Finn Juhl", "Poul Kjærholm", "Verner Panton", "Poul Henningsen"]},
+    {"category": "Opfindelser & Design", "q": "Hvad opfandt skotske John Logie Baird (som en af pionererne) i 1920'erne?", "ans": "Fjernsynet (TV)", "wrongs": ["Radioen", "Telefonen", "Bilen", "Flyvemaskinen", "Computeren", "Køleskabet"]},
+    {"category": "Opfindelser & Design", "q": "Hvilken lille dansk virksomhed fra Bjerringbro er en af verdens største producenter af pumper?", "ans": "Grundfos", "wrongs": ["Danfoss", "Vestas", "Novo Nordisk", "Carlsberg", "Arla", "Mærsk"]},
+    {"category": "Opfindelser & Design", "q": "Hvem opfandt den berømte 'post-it' (gul huskeseddel med let lim)?", "ans": "3M (Spencer Silver & Art Fry)", "wrongs": ["BIC", "Apple", "IKEA", "Google", "Microsoft", "Canon"]},
+    {"category": "Opfindelser & Design", "q": "Hvilket land kommer møbelkæden IKEA fra?", "ans": "Sverige", "wrongs": ["Danmark", "Norge", "Finland", "Tyskland", "Holland", "Schweiz"]},
+    {"category": "Opfindelser & Design", "q": "Hvad opfandt franskmanden Louis Braille i 1820'erne?", "ans": "Punktskrift for blinde", "wrongs": ["Morsealfabetet", "Fotografiet", "Filmkameraet", "Cyklen", "Telefonen", "Blyanten"]},
+    {"category": "Opfindelser & Design", "q": "Hvilken dansk virksomhed er kendt for termostater og køleteknik (grundlagt på Als)?", "ans": "Danfoss", "wrongs": ["Grundfos", "Vestas", "VELUX", "Rockwool", "Coloplast", "Demant"]},
+    {"category": "Opfindelser & Design", "q": "Hvad opfandt schweiziske George de Mestral efter at have set burrer sidde fast i sin hunds pels?", "ans": "Velcro", "wrongs": ["Lynlåsen", "Knappen", "Sikkerhedsnålen", "Tapen", "Limen", "Elastikken"]},
+    {"category": "Opfindelser & Design", "q": "Hvilket land stammer sportstøjsmærket Adidas og Puma fra?", "ans": "Tyskland", "wrongs": ["USA", "Italien", "Frankrig", "Storbritannien", "Sverige", "Japan"]},
+    {"category": "Opfindelser & Design", "q": "Hvem opfandt det berømte 'morsealfabet' med prikker og streger?", "ans": "Samuel Morse", "wrongs": ["Alexander Graham Bell", "Thomas Edison", "Nikola Tesla", "Guglielmo Marconi", "James Watt", "Benjamin Franklin"]},
+    {"category": "Opfindelser & Design", "q": "Hvilken dansk sølvsmed og designer er kendt for smykker, bestik og termokander?", "ans": "Georg Jensen", "wrongs": ["Kay Bojesen", "Arne Jacobsen", "Royal Copenhagen", "Bjørn Wiinblad", "Stelton", "Kähler"]},
+    {"category": "Opfindelser & Design", "q": "Hvad opfandt danske Erik Magnussen for Stelton i 1977 (en ikonisk cylinderformet kande)?", "ans": "EM77-termokanden", "wrongs": ["Ægget", "PH-lampen", "Margrethe-skålen", "Kähler-vasen", "Y-stolen", "Træ-aben"]},
+    {"category": "Opfindelser & Design", "q": "Hvem opfandt verdens første bil med forbrændingsmotor (Patent-Motorwagen i 1886)?", "ans": "Karl Benz", "wrongs": ["Henry Ford", "Rudolf Diesel", "Ferdinand Porsche", "Enzo Ferrari", "Gottlieb Daimler", "Nikola Tesla"]},
+    {"category": "Opfindelser & Design", "q": "Hvad opfandt Henry Ford (eller perfektionerede) i 1913, som gjorde biler billige?", "ans": "Samlebåndet", "wrongs": ["Gummidækket", "Benzinmotoren", "Rattet", "Forlygten", "Automatgear", "Airbagen"]},
+    {"category": "Opfindelser & Design", "q": "Hvilken dansk designer lavede de farverige og runde 'Panton-stole' og 'Flowerpot-lamper'?", "ans": "Verner Panton", "wrongs": ["Arne Jacobsen", "Poul Henningsen", "Hans J. Wegner", "Børge Mogensen", "Finn Juhl", "Kay Bojesen"]},
+    {"category": "Opfindelser & Design", "q": "Hvad producerer den store danske virksomhed Vestas?", "ans": "Vindmøller", "wrongs": ["Solceller", "Skibe", "Tog", "Medicin", "Biler", "Fly"]},
+    {"category": "Opfindelser & Design", "q": "Hvilken opfindelse gjorde det muligt at tage billeder uden at skulle male dem?", "ans": "Kameraet", "wrongs": ["Teleskopet", "Mikroskopet", "Printeren", "Røntgenapparatet", "Kompasset", "Uret"]},
+    {"category": "Opfindelser & Design", "q": "Hvad hedder den danske porcelænsfabrik, der er kendt for 'Musselmalet' og 'Mega Mussel'?", "ans": "Royal Copenhagen", "wrongs": ["Kähler", "Bing & Grøndahl", "Holmegaard", "Stelton", "Rosendahl", "Georg Jensen"]},
+    {"category": "Opfindelser & Design", "q": "Hvem opfandt vekselstrømssystemet (AC), som i dag giver strøm i vores stikkontakter?", "ans": "Nikola Tesla", "wrongs": ["Thomas Edison", "Isaac Newton", "Albert Einstein", "Benjamin Franklin", "Michael Faraday", "James Watt"]},
+    {"category": "Opfindelser & Design", "q": "Hvilken berømt dansk skål i mange farver er opkaldt efter Dronning Margrethe?", "ans": "Margrethe-skålen", "wrongs": ["Kähler-skålen", "Stelton-skålen", "Royal-skålen", "Lyngby-skålen", "Arne-skålen", "FDB-skålen"]},
+    {"category": "Opfindelser & Design", "q": "Hvad opfandt brødrene Lumière i Frankrig i 1895?", "ans": "Filmfremviseren (biografen)", "wrongs": ["Flyvemaskinen", "Fjernsynet", "Radioen", "Telefonen", "Bilen", "Cyklen"]},
+    {"category": "Opfindelser & Design", "q": "Hvilken dansk virksomhed producerer det grå/gule isoleringsmateriale 'stenuld'?", "ans": "Rockwool", "wrongs": ["VELUX", "Danfoss", "Grundfos", "FLSmidth", "NKT", "Aalborg Portland"]},
+    {"category": "Opfindelser & Design", "q": "Hvem opfandt dampmaskinen (forbedrede den afgørende i 1700-tallet)?", "ans": "James Watt", "wrongs": ["Isaac Newton", "Thomas Edison", "George Stephenson", "Karl Benz", "Henry Ford", "Galileo Galilei"]},
+    {"category": "Opfindelser & Design", "q": "Hvad hedder den danske glasproducent, der bl.a. laver juleflasker og vaser?", "ans": "Holmegaard", "wrongs": ["Royal Copenhagen", "Kähler", "Georg Jensen", "Stelton", "Lyngby", "Iittala"]},
+    {"category": "Opfindelser & Design", "q": "Hvilken opfindelse blev opfundet i Kina for omkring 2.000 år siden og bruges overalt i dag?", "ans": "Papir", "wrongs": ["Plast", "Glas", "Gummi", "Elektricitet", "Beton", "Stål"]},
+    {"category": "Opfindelser & Design", "q": "Hvad hedder den kendte danske skomager- og skokoncern fra Bredebro?", "ans": "ECCO", "wrongs": ["Hummel", "Bestseller", "Lego", "Nike", "Adidas", "Clarks"]},
+    {"category": "Opfindelser & Design", "q": "Hvilken opfindelse gør, at man kan se brækkede knogler inde i kroppen?", "ans": "Røntgenstråler", "wrongs": ["Ultralyd", "Mikrobølger", "Radiobølger", "Laser", "Infrarød", "Magnet"]},
+    {"category": "Mytologi & Religion", "q": "Hvem er den øverste gud i nordisk mytologi (med ét øje)?", "ans": "Odin", "wrongs": ["Thor", "Loke", "Frej", "Tyr", "Heimdal", "Balder"]},
+    {"category": "Mytologi & Religion", "q": "Hvad hedder Odins to ravne i nordisk mytologi?", "ans": "Hugin og Munin", "wrongs": ["Gere og Freke", "Skoll og Hati", "Tanngrisnir og Tanngnjóstr", "Castor og Pollux", "Romulus og Remus", "Garm og Fenrir"]},
+    {"category": "Mytologi & Religion", "q": "Hvem er den listige drille-gud i nordisk mytologi?", "ans": "Loke", "wrongs": ["Thor", "Odin", "Balder", "Heimdal", "Frej", "Njord"]},
+    {"category": "Mytologi & Religion", "q": "Hvad hedder det store verdenstræ i nordisk mytologi?", "ans": "Yggdrasil", "wrongs": ["Bifrost", "Valhal", "Asgård", "Midgård", "Mimer", "Ragnarok"]},
+    {"category": "Mytologi & Religion", "q": "Hvilke to dyr trækker Thors vogn over himlen?", "ans": "Gedebukke", "wrongs": ["Heste", "Ulve", "Katte", "Ørne", "Okser", "Rensdyr"]},
+    {"category": "Mytologi & Religion", "q": "Hvad hedder den hellige skrift i islam?", "ans": "Koranen", "wrongs": ["Bibelen", "Toraen", "Vedaerne", "Tripitaka", "Talmud", "Avesta"]},
+    {"category": "Mytologi & Religion", "q": "Hvad hedder den hellige skrift i jødedommen?", "ans": "Toraen", "wrongs": ["Bibelen", "Koranen", "Vedaerne", "Tripitaka", "Eddaen", "Bhagavad Gita"]},
+    {"category": "Mytologi & Religion", "q": "Hvem er kærlighedens og frugtbarhedens gudinde i nordisk mytologi?", "ans": "Freja", "wrongs": ["Frigg", "Idun", "Hel", "Sif", "Skade", "Gefion"]},
+    {"category": "Mytologi & Religion", "q": "Hvad kaldes verdens undergang i nordisk mytologi?", "ans": "Ragnarok", "wrongs": ["Valhal", "Armageddon", "Bifrost", "Ginnungagap", "Fimbulvinter", "Asgård"]},
+    {"category": "Mytologi & Religion", "q": "Hvem er underverdenens gud i græsk mytologi?", "ans": "Hades", "wrongs": ["Zeus", "Poseidon", "Ares", "Apollon", "Hermes", "Dionysos"]},
+    {"category": "Mytologi & Religion", "q": "Hvad hedder guden for krig i græsk mytologi?", "ans": "Ares", "wrongs": ["Zeus", "Poseidon", "Apollon", "Hermes", "Hefaistos", "Athena"]},
+    {"category": "Mytologi & Religion", "q": "Hvem er gudinden for visdom og strategi i græsk mytologi (som Athen er opkaldt efter)?", "ans": "Athena", "wrongs": ["Afrodite", "Hera", "Artemis", "Demeter", "Persefone", "Hestia"]},
+    {"category": "Mytologi & Religion", "q": "Hvad hedder den berømte, bevingede hest i græsk mytologi?", "ans": "Pegasus", "wrongs": ["Sleipner", "Enhjørning", "Kentaur", "Føniks", "Grif", "Kerberos"]},
+    {"category": "Mytologi & Religion", "q": "Hvor mange hoveder har helvedeshunden Kerberos i græsk mytologi?", "ans": "3", "wrongs": ["1", "2", "4", "5", "6", "8"]},
+    {"category": "Mytologi & Religion", "q": "Hvad hedder den stærke helt i græsk mytologi, der udførte tolv storværker?", "ans": "Herakles (Herkules)", "wrongs": ["Achilles", "Odysseus", "Theseus", "Perseus", "Jason", "Orfeus"]},
+    {"category": "Mytologi & Religion", "q": "Hvad hedder det hellige bjerg i Grækenland, hvor de græske guder boede?", "ans": "Olympen", "wrongs": ["Parnassos", "Ida", "Etna", "Vesuv", "Sinai", "Ararat"]},
+    {"category": "Mytologi & Religion", "q": "Hvad kaldes de kvindelige krigere i nordisk mytologi, der henter faldne helte til Valhal?", "ans": "Valkyrier", "wrongs": ["Amazoner", "Nymfer", "Sirener", "Muser", "Norner", "Elvere"]},
+    {"category": "Mytologi & Religion", "q": "Hvem er vogteren ved regnbuebroen Bifrost?", "ans": "Heimdal", "wrongs": ["Thor", "Tyr", "Balder", "Loke", "Vidar", "Brage"]},
+    {"category": "Mytologi & Religion", "q": "Hvad hedder menneskenes verden i nordisk mytologi?", "ans": "Midgård", "wrongs": ["Asgård", "Udgård", "Jotunheim", "Helheim", "Vanaheim", "Alfheim"]},
+    {"category": "Mytologi & Religion", "q": "Hvad hedder gudernes verden i nordisk mytologi?", "ans": "Asgård", "wrongs": ["Midgård", "Jotunheim", "Helheim", "Niflheim", "Muspelheim", "Udgård"]},
+    {"category": "Mytologi & Religion", "q": "Hvilken kvinde i græsk mytologi havde slanger som hår og kunne forstene folk med sit blik?", "ans": "Medusa", "wrongs": ["Afrodite", "Athena", "Hera", "Pandora", "Helena", "Circe"]},
+    {"category": "Mytologi & Religion", "q": "Hvad hedder den berømte, kæmpe slange, der ligger rundt om hele Midgård?", "ans": "Midgårdsormen", "wrongs": ["Fenrisulven", "Nidhug", "Fafner", "Hydra", "Basilisken", "Pyton"]},
+    {"category": "Mytologi & Religion", "q": "Hvem var den første mand og kvinde i Bibelen?", "ans": "Adam og Eva", "wrongs": ["Noa og Sara", "Abraham og Sara", "Josef og Maria", "Kain og Abel", "David og Batseba", "Moses og Zippora"]},
+    {"category": "Mytologi & Religion", "q": "Hvad hedder manden i Bibelen, der byggede en kæmpe ark før syndfloden?", "ans": "Noa", "wrongs": ["Moses", "Abraham", "David", "Salomon", "Jonas", "Peter"]},
+    {"category": "Mytologi & Religion", "q": "Hvad hedder den berømte egyptiske gud med sjakalhoved (de dødes gud)?", "ans": "Anubis", "wrongs": ["Ra", "Osiris", "Horus", "Isis", "Set", "Thoth"]},
+    {"category": "Mytologi & Religion", "q": "Hvilken græsk helt havde kun ét sårbart punkt — sin hæl?", "ans": "Achilles", "wrongs": ["Herakles", "Odysseus", "Perseus", "Theseus", "Hektor", "Paris"]},
+    {"category": "Mytologi & Religion", "q": "Hvem grundlagde buddhismen?", "ans": "Buddha (Siddhartha Gautama)", "wrongs": ["Konfucius", "Laozi", "Muhammed", "Jesus", "Moses", "Abraham"]},
+    {"category": "Mytologi & Religion", "q": "Hvad hedder Odins spyd, som altid rammer sit mål?", "ans": "Gungner", "wrongs": ["Mjølner", "Excalibur", "Gram", "Tyrfing", "Skofnung", "Hofund"]},
+    {"category": "Mytologi & Religion", "q": "Hvem er den smukke, gode gud i nordisk mytologi, der kun kan dræbes af mistelten?", "ans": "Balder", "wrongs": ["Thor", "Frej", "Tyr", "Heimdal", "Odin", "Loke"]},
+    {"category": "Mytologi & Religion", "q": "Hvad hedder den egyptiske solgud (ofte afbildet med falkehoved)?", "ans": "Ra", "wrongs": ["Anubis", "Osiris", "Isis", "Set", "Bastet", "Sobek"]},
+    {"category": "Vejr & Klima", "q": "Hvad kaldes den blanding af regn og sne, der ofte falder ved omkring 0–2 °C?", "ans": "Slud", "wrongs": ["Hagl", "Rim", "Dug", "Tåge", "Støvregn", "Isregn"]},
+    {"category": "Vejr & Klima", "q": "Hvad bruger man en regnmåler til?", "ans": "At måle mængden af nedbør (regn)", "wrongs": ["At måle vindstyrke", "At måle lufttryk", "At måle temperatur", "At måle luftfugtighed", "At måle soltimer", "At måle snehøjde"]},
+    {"category": "Vejr & Klima", "q": "Hvad kaldes det, når en sky ligger helt nede ved jordoverfladen, så man ikke kan se langt?", "ans": "Tåge", "wrongs": ["Dis", "Dug", "Rim", "Regn", "Slud", "Smog"]},
+    {"category": "Vejr & Klima", "q": "Hvilket instrument måler vindhastighed?", "ans": "Anemometer (vindmåler)", "wrongs": ["Barometer", "Termometer", "Hygrometer", "Regnmåler", "Kompas", "Seismograf"]},
+    {"category": "Vejr & Klima", "q": "Hvad kaldes den kraftige lyd, vi hører efter et lyn?", "ans": "Torden", "wrongs": ["Brag", "Orkan", "Ekko", "Storm", "Sus", "Skrald"]},
+    {"category": "Vejr & Klima", "q": "Hvilken årstid har de korteste dage og længste nætter i Danmark?", "ans": "Vinter", "wrongs": ["Forår", "Sommer", "Efterår", "Monsun", "Sensommer", "Tøvejr"]},
+    {"category": "Vejr & Klima", "q": "Hvad hedder den varme havstrøm i Atlanterhavet, der giver Danmark et mildere klima end fx Canada?", "ans": "Golfstrømmen", "wrongs": ["Humboldtstrømmen", "Kuroshiostrømmen", "El Niño", "Nordstrømmen", "Atlanterstrømmen", "Polstrømmen"]},
+    {"category": "Vejr & Klima", "q": "Hvad måler et hygrometer?", "ans": "Luftfugtighed", "wrongs": ["Temperatur", "Lufttryk", "Vindstyrke", "Nedbør", "Solstråling", "Støj"]},
+    {"category": "Vejr & Klima", "q": "Hvilken måned er i gennemsnit den varmeste i Danmark?", "ans": "Juli", "wrongs": ["Maj", "Juni", "August", "September", "April", "Oktober"]},
+    {"category": "Vejr & Klima", "q": "Hvad kaldes en kraftig, roterende luftsøjle, der strækker sig fra en tordensky ned til jorden?", "ans": "Tornado (skypumpe)", "wrongs": ["Orkan", "Tsunami", "Jordskælv", "Monsun", "Snestorm", "Lavtryk"]},
+    {"category": "Vejr & Klima", "q": "Hvad kaldes de små vanddråber, man ofte ser på græsset tidligt om morgenen?", "ans": "Dug", "wrongs": ["Rim", "Hagl", "Tåge", "Slud", "Regn", "Is"]},
+    {"category": "Vejr & Klima", "q": "Hvad hedder det lag højt i atmosfæren, der beskytter os mod solens skadelige UV-stråler?", "ans": "Ozonlaget", "wrongs": ["Skylaget", "Troposfæren", "Stratosfæren", "Drivhuslaget", "Iltlaget", "Jordskorpen"]},
+    {"category": "Vejr & Klima", "q": "Hvilken type skyer er høje, mørke og giver ofte tordenvejr og kraftige byger?", "ans": "Bygeskyer (cumulonimbus)", "wrongs": ["Fjerskyer (cirrus)", "Lagskyer (stratus)", "Smal-skyer", "Tågeskyer", "Solskyer", "Vindskyer"]},
+    {"category": "Vejr & Klima", "q": "Hvilken vindretning betyder, at vinden blæser *fra* vest mod øst?", "ans": "Vestenvind", "wrongs": ["Østenvind", "Nordenvind", "Søndenvind", "Modvind", "Medvind", "Sydøstenvind"]},
+    {"category": "Vejr & Klima", "q": "Hvad kaldes en lang periode med usædvanligt varmt vejr om sommeren (over 28 °C i 3 dage i Danmark)?", "ans": "Hedebølge", "wrongs": ["Sommervarme", "Tørke", "Tropenat", "Solskin", "Klimabølge", "Forår"]},
+    {"category": "Vejr & Klima", "q": "Hvad kaldes en nat i Danmark, hvor temperaturen ikke kommer under 20 °C?", "ans": "Tropenat", "wrongs": ["Hedebølge", "Sankt Hans-nat", "Frostnat", "Midsommernat", "Sommernat", "Lumernat"]},
+    {"category": "Vejr & Klima", "q": "Hvad hedder de to dage om året, hvor dag og nat er lige lange?", "ans": "Jævndøgn", "wrongs": ["Solhverv", "Skuddag", "Nytår", "Midvinter", "Midsommer", "Fuldmåne"]},
+    {"category": "Vejr & Klima", "q": "Hvad kaldes det hvide lag af frossen dug på græs og biler på en kold morgen?", "ans": "Rimfrost", "wrongs": ["Sne", "Hagl", "Slud", "Tåge", "Isregn", "Dug"]},
+    {"category": "Vejr & Klima", "q": "Hvilken årstid falder bladene af løvtræerne i Danmark?", "ans": "Efterår", "wrongs": ["Forår", "Sommer", "Vinter", "Vår", "Tørketid", "Monsun"]},
+    {"category": "Vejr & Klima", "q": "Hvad måler man med UV-indekset?", "ans": "Styrken af solens ultraviolette stråling", "wrongs": ["Lufttemperaturen", "Vindhastigheden", "Mængden af regn", "Luftfugtigheden", "Pollen-tallet", "Lufttrykket"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvad hedder den berømte, fiktive by i TV-serien 'Matador'?", "ans": "Korsbæk", "wrongs": ["Skjern", "Odense", "Køge", "Nyborg", "Roskilde", "Varde"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvem spiller hovedrollen som Mads Skjern i 'Matador'?", "ans": "Jørgen Buckhøj", "wrongs": ["Holger Juul Hansen", "Ove Sprogøe", "Buster Larsen", "Jesper Langberg", "Poul Reichhardt", "Morten Grunwald"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvad hedder det populære TV-program, hvor danskere konkurrerer i at bage kager?", "ans": "Den store bagedyst", "wrongs": ["MasterChef", "Vild med dans", "X Factor", "Alene i vildmarken", "Badehotellet", "Robinson"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvad hedder den kendte danske komedieserie med Casper Christensen og Frank Hvam?", "ans": "Klovn", "wrongs": ["Langt fra Las Vegas", "Casper & Mandrilaftalen", "Drengene fra Angora", "Rytteriet", "Tæt på sandheden", "Huset på Christianshavn"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvilken dansk TV-serie handler om gæster og personale på et badehotel ved Vesterhavet?", "ans": "Badehotellet", "wrongs": ["Matador", "Sygeplejeskolen", "Krøniken", "Borgen", "Forbrydelsen", "Rejseholdet"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvad hedder det populære sangprogram på TV 2, hvor dommere coacher nye sangere?", "ans": "X Factor", "wrongs": ["Voice", "Melodi Grand Prix", "Stjerne for en aften", "Danmark har talent", "Toppen af Poppen", "Fællessang"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvem spiller rollen som grisehandler Oluf Larsen i 'Matador'?", "ans": "Buster Larsen", "wrongs": ["Ove Sprogøe", "Poul Bundgaard", "Karl Stegger", "Arthur Jensen", "Morten Grunwald", "Jesper Klein"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvad hedder det danske danseprogram, hvor kendte danser med professionelle?", "ans": "Vild med dans", "wrongs": ["Danmark danser", "Forræder", "Stormester", "Robinson", "Korpsånden", "Kender du typen?"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvem er vært (og 'Stormester') i det danske underholdningsprogram 'Stormester'?", "ans": "Lasse Rimmer", "wrongs": ["Mark le Fêvre", "Anders Breinholt", "Mikkel Kryger", "Sofie Linde", "Christian Fuhlendorff", "Ruben Søltoft"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvad hedder den danske quiz, hvor eksperter gætter, hvilken kendt dansker der bor i et hjem?", "ans": "Kender du typen?", "wrongs": ["Hvem vil være millionær?", "Jeopardy", "Lykkehjulet", "Beliggenhed, beliggenhed, beliggenhed", "Løvens Hule", "Nak & Æd"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvad hedder de to værter i det populære DR-program 'Nak & Æd'?", "ans": "Jørgen Skouboe og Nikolaj Kirk", "wrongs": ["Brødrene Price", "Søren Ryge og Frank Erichsen", "Anders og Torben", "Bubber og BS", "Bonderøven og Jørgen", "Casper og Frank"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvad hedder TV-programmet, hvor iværksættere pitcher deres idé for fem rige investorer?", "ans": "Løvens Hule", "wrongs": ["Kender du typen?", "Den store bagedyst", "Kontant", "Forræder", "Robinson", "Luksusfælden"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvad hedder det kendte madprogram med brødrene Adam og James Price?", "ans": "Spise med Price", "wrongs": ["MasterChef", "Den store bagedyst", "Nak & Æd", "Go' morgen Danmark", "Mad på 10 minutter", "Kogebogen"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvilken dansk politisk TV-serie handler om statsminister Birgitte Nyborg?", "ans": "Borgen", "wrongs": ["Forbrydelsen", "Broen", "Rejseholdet", "Kastanjemanden", "Krøniken", "Livvagterne"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvad hedder Frank Erichsens gård i DR's populære selvforsyningsprogram?", "ans": "Kastaniegaarden", "wrongs": ["Birkegaarden", "Egegaarden", "Solgaarden", "Skovgaarden", "Møllegaarden", "Nørregaard"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvilken farve har Gurli Gris' kjole?", "ans": "Rød", "wrongs": ["Blå", "Grøn", "Gul", "Lilla", "Orange", "Sort"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvad hedder det danske overlevelsesprogram, hvor deltagere er alene i naturen i Norge/Canada?", "ans": "Alene i vildmarken", "wrongs": ["Robinson Ekspeditionen", "Korpset", "Forræder", "Overleverne", "Nak & Æd", "Øen"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvad hedder TV-serien om det gule lejlighedskompleks i København med bl.a. flytte-Olsen?", "ans": "Huset på Christianshavn", "wrongs": ["Matador", "Badehotellet", "Langt fra Las Vegas", "Krøniken", "Taxa", "Ørnen"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvad hedder den kendte sangkonkurrence, hvor Danmark finder sin sang til Eurovision?", "ans": "Dansk Melodi Grand Prix", "wrongs": ["MGP", "X Factor", "Toppen af Poppen", "P3 Guld", "Danish Music Awards", "Stjerne for en aften"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvilken dansk krimiserie blev berømt for Sarah Lunds færøske sweater?", "ans": "Forbrydelsen", "wrongs": ["Broen", "Rejseholdet", "Borgen", "Dicte", "Anna Pihl", "Sommerdahl"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvad hedder det populære TV-program, hvor almindelige mennesker får styr på deres gæld og økonomi?", "ans": "Luksusfælden", "wrongs": ["Løvens Hule", "Kontant", "I hus til halsen", "Operation X", "Hvem vil være millionær?", "Hammerslag"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvad hedder det klassiske DR-program, hvor ejendomsmæglere gætter prisen på huse?", "ans": "Hammerslag", "wrongs": ["Beliggenhed, beliggenhed, beliggenhed", "Nybyggerne", "Kender du typen?", "I hus til halsen", "3xBeliggenhed", "Løvens Hule"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvad hedder TV 2-programmet, hvor kendte danskere på et slot skal afsløre, hvem der lyver og spiller dobbeltspil?", "ans": "Forræder", "wrongs": ["Stormester", "Robinson", "Vild med dans", "Spillet", "Korpset", "Bachelorette"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvad hedder det kendte madprogram med dygtige amatørkokke og dommerne Jesper Koch, Thomas Castberg m.fl.?", "ans": "MasterChef", "wrongs": ["Den store bagedyst", "Spise med Price", "Hell's Kitchen", "Sukkerchok", "Nak & Æd", "Top Chef"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvad hedder børnenes store danske sangkonkurrence, der sendes hvert forår på DR?", "ans": "MGP", "wrongs": ["X Factor", "Melodi Grand Prix", "Ramasjang", "Ultra", "Voice Junior", "Idols"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvad hedder DR's populære satireprogram med Jonatan Spang som vært?", "ans": "Tæt på sandheden", "wrongs": ["Drengene fra Angora", "Rytteriet", "Klovn", "Natholdet", "Stormester", "Cirkusrevyen"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvilken dansk krimiserie foregår på tværs af Øresund med Saga Norén og Martin Rohde?", "ans": "Broen", "wrongs": ["Forbrydelsen", "Borgen", "Rejseholdet", "Ørnen", "Kastanjemanden", "Trom"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvad hedder det kendte, sjove TV-program, hvor par konkurrerer om at bygge og indrette et helt hus?", "ans": "Nybyggerne", "wrongs": ["Sommerdrømme", "Hammerslag", "I hus til halsen", "Bonderøven", "Beliggenhed", "Kender du typen?"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvad hedder TV 2's morgenprogram?", "ans": "Go' morgen Danmark", "wrongs": ["Aftenshowet", "TV Avisen", "Natholdet", "Go' aften Live", "Morgen-TV", "Nyhederne"]},
+    {"category": "Dansk TV & Underholdning", "q": "Hvem har i mange år været vært for 'Robinson Ekspeditionen'?", "ans": "Jakob Kjeldbjerg", "wrongs": ["Thomas Mygind", "Lasse Rimmer", "Mikkel Beha Erichsen", "Anders Breinholt", "Peter Ingemann", "Bubber"]},
+    {"category": "Børn & Familie", "q": "Hvad hedder den lille, søde, lyserøde gris fra det britiske børneprogram?", "ans": "Gurli Gris (Peppa Pig)", "wrongs": ["Gustav Gris", "Babe", "Porky", "Grisling", "Olivia", "Wilbur"]},
+    {"category": "Børn & Familie", "q": "Hvad hedder den blå hundehvalp-pige fra den australske tegnefilm, som hele familien elsker?", "ans": "Bluey", "wrongs": ["Bingo", "Chase", "Marshall", "Skye", "Clifford", "Scooby"]},
+    {"category": "Børn & Familie", "q": "Hvad hedder redningsholdet af modige hundehvalpe, ledet af drengen Ryder?", "ans": "PAW Patrol", "wrongs": ["Bluey", "101 Dalmatinere", "Superhvalpene", "Ramasjang", "Gurli Gris", "Pj Masks"]},
+    {"category": "Børn & Familie", "q": "Hvad hedder den danske figur på DR Ramasjang, som altid er på jagt efter ballademagere?", "ans": "Kristian (fra Ramasjang Mysteriet)", "wrongs": ["Onkel Reje", "Hr. Skæg", "Motor Mille", "Oda Omvendt", "Børste", "Bamse"]},
+    {"category": "Børn & Familie", "q": "Hvad hedder figuren med det lange, brune skæg på DR Ramasjang, der lærer børn om bogstaver og tal?", "ans": "Hr. Skæg", "wrongs": ["Onkel Reje", "Motor Mille", "Kristian", "Silja", "Bamse", "Kaj"]},
+    {"category": "Børn & Familie", "q": "Hvad hedder de to kendte, danske hånddukker — en grøn frø og en rød papegøje?", "ans": "Kaj og Andrea", "wrongs": ["Bamse og Kylling", "Anna og Lotte", "Ingrid og Lillebror", "Kermit og Miss Piggy", "Bert og Ernie", "Cirkeline og Ingolf"]},
+    {"category": "Børn & Familie", "q": "Hvilket lille hverdagsrum sover den danske tegnefilmsfigur Cirkeline i?", "ans": "En tændstikæske", "wrongs": ["En skotøjsæske", "En tekop", "En blomsterpotte", "En kagedåse", "En papirpose", "En bog"]},
+    {"category": "Børn & Familie", "q": "Hvad hedder den svenske dreng, der siger 'Jeg skal bare lige...' og har en usynlig ven?", "ans": "Alfons Åberg", "wrongs": ["Emil fra Lønneberg", "Krumme", "Pelle Haleløs", "Peter Plys", "Lille Virgil", "Orla Frøsnapper"]},
+    {"category": "Børn & Familie", "q": "Hvad hedder den lille, gule ven med en stor sløjfe, der er den yngste i Bamses Billedbog?", "ans": "Ælling", "wrongs": ["Kylling", "Bamse", "Luna", "Aske", "Snøvs", "Pingo"]},
+    {"category": "Børn & Familie", "q": "Hvad hedder den frække, røde racerbil, der er hovedperson i Pixar-filmen 'Biler' (Cars)?", "ans": "Lynet McQueen", "wrongs": ["Bumle", "Sally", "Doc Hudson", "Chick Hicks", "Francesco", "Cruz"]},
+    {"category": "Børn & Familie", "q": "Hvad hedder Lynet McQueens bedste ven — en rusten kranbil?", "ans": "Bumle (Mater)", "wrongs": ["Sally", "Doc Hudson", "Luigi", "Guido", "Fillmore", "Sarge"]},
+    {"category": "Børn & Familie", "q": "Hvilket dyr er Shreks bedste ven i DreamWorks-filmene?", "ans": "Et æsel", "wrongs": ["En kat", "En hund", "En hest", "En gris", "En abe", "En ulv"]},
+    {"category": "Børn & Familie", "q": "Hvad hedder den berømte, lille mus, der er kok i Paris i Pixar-filmen 'Ratatouille'?", "ans": "Remy", "wrongs": ["Emile", "Linguini", "Stuart", "Jerry", "Mickey", "Gus"]},
+    {"category": "Børn & Familie", "q": "Hvad hedder den lille, nysgerrige abe, der altid laver ballade med 'Manden med den gule hat'?", "ans": "Peter Pedal", "wrongs": ["Abu", "King Louie", "Rafiki", "Marcel", "Donkey Kong", "Boots"]},
+    {"category": "Børn & Familie", "q": "Hvad hedder de to søstre i Disneys 'Frost'?", "ans": "Anna og Elsa", "wrongs": ["Ariel og Belle", "Askepot og Snehvide", "Vaiana og Mulan", "Tiana og Rapunzel", "Bluey og Bingo", "Sofie og Emma"]},
+    {"category": "Børn & Familie", "q": "Hvad hedder den store, venlige, hvide oppustelige robot i filmen 'Big Hero 6'?", "ans": "Baymax", "wrongs": ["WALL-E", "R2-D2", "Optimus Prime", "Bumblebee", "Iron Giant", "C-3PO"]},
+    {"category": "Børn & Familie", "q": "Hvad hedder den modige pige i Disneys 'Vaiana' (Moana)s halvgude-ven?", "ans": "Maui", "wrongs": ["Heihei", "Pua", "Herakles", "Aladdin", "Tarzan", "Mowgli"]},
+    {"category": "Børn & Familie", "q": "Hvad hedder den glade, fartglade pige med røde fletninger på DR Ramasjang?", "ans": "Motor Mille", "wrongs": ["Oda Omvendt", "Rosa", "Silja", "Andrea", "Lotte", "Pippi"]},
+    {"category": "Børn & Familie", "q": "Hvad hedder den lille, kloge bi, der oplever eventyr i en berømt børneserie?", "ans": "Bien Maja", "wrongs": ["Summe", "Willy", "Barry", "Honningbi", "Pip", "Flik"]},
+    {"category": "Børn & Familie", "q": "Hvad hedder de to berømte, uadskillelige venner — en kat og en mus — i de gamle tegnefilm?", "ans": "Tom og Jerry", "wrongs": ["Itchy og Scratchy", "Chip og Chap", "Timon og Pumbaa", "Asterix og Obelix", "Kaj og Andrea", "Shrek og Æsel"]},
+    {"category": "Børn & Familie", "q": "Hvad hedder den sorte drage, der er ven med Hikke i 'Sådan træner du din drage'?", "ans": "Tandløs (Toothless)", "wrongs": ["Smaug", "Mushu", "Spyro", "Elliott", "Falkor", "Charizard"]},
+    {"category": "Børn & Familie", "q": "Hvad hedder den berømte, sorte og hvide ler-pingvin, der siger 'Noot noot!'?", "ans": "Pingu", "wrongs": ["Pinga", "Robby", "Skipper", "Mumble", "Kowalski", "Oswald"]},
+    {"category": "Børn & Familie", "q": "Hvad hedder den store, kloge, orange tiger i 'Peter Plys'?", "ans": "Tigerdyret", "wrongs": ["Æsel", "Grisling", "Ninka", "Ugle", "Kængu", "Jakob"]},
+    {"category": "Børn & Familie", "q": "Hvad hedder den lille, kloge bjørn fra Peru, der elsker marmelademadder?", "ans": "Paddington", "wrongs": ["Peter Plys", "Baloo", "Yogi", "Rasmus Klump", "Bamse", "Bror Bjørn"]},
+    {"category": "Børn & Familie", "q": "Hvad hedder den kendte figur fra 'Ramasjang', der hedder 'Børste' — hvilket dyr er han?", "ans": "Et pindsvin", "wrongs": ["En hund", "En kat", "En mus", "En ræv", "En bamse", "En frø"]},
+    {"category": "Børn & Familie", "q": "Hvad hedder det berømte, lille, blå legetøjstog med ansigt, der bor på øen Sodor?", "ans": "Thomas Tog", "wrongs": ["Percy", "James", "Gordon", "Chuggington", "Henry", "Edward"]},
+    {"category": "Børn & Familie", "q": "Hvad hedder den berømte, lille, søde gris i 'Peter Plys', der er lidt bange?", "ans": "Grisling", "wrongs": ["Gurli", "Tigerdyret", "Æsel", "Ninka", "Babe", "Ru"]},
+    {"category": "Børn & Familie", "q": "Hvad hedder de to sjove surikat- og vortesvin-venner i 'Løvernes Konge'?", "ans": "Timon og Pumbaa", "wrongs": ["Simba og Nala", "Chip og Chap", "Tom og Jerry", "Woody og Buzz", "Mike og Sulley", "Kaj og Andrea"]},
+    {"category": "Børn & Familie", "q": "Hvad hedder den berømte, stærke, røde hund, der er lige så stor som et hus?", "ans": "Clifford", "wrongs": ["Scooby-Doo", "Pluto", "Bluey", "Chase", "Beethoven", "Lassie"]},
+    {"category": "Børn & Familie", "q": "Hvad hedder Gurli Gris' lillebror?", "ans": "Gustav (George)", "wrongs": ["Emil", "Kasper", "Oscar", "Mikkel", "Frederik", "Sofus"]},
+    {"category": "Kunst & Arkitektur", "q": "Hvad hedder det berømte tårn i Paris, der blev bygget i 1889?", "ans": "Eiffeltårnet", "wrongs": ["Rundetårn", "Det skæve tårn i Pisa", "Big Ben", "Triumfbuen", "Notre-Dame", "Burj Khalifa"]},
+    {"category": "Kunst & Arkitektur", "q": "Hvem malede det berømte maleri 'Stjernenat' (The Starry Night)?", "ans": "Vincent van Gogh", "wrongs": ["Pablo Picasso", "Claude Monet", "Leonardo da Vinci", "Edvard Munch", "Salvador Dalí", "Rembrandt"]},
+    {"category": "Kunst & Arkitektur", "q": "Hvilken dansk arkitekt tegnede det verdensberømte operahus i Sydney?", "ans": "Jørn Utzon", "wrongs": ["Arne Jacobsen", "Bjarke Ingels", "C.F. Møller", "Henning Larsen", "Poul Henningsen", "Vilhelm Lauritzen"]},
+    {"category": "Kunst & Arkitektur", "q": "Hvem malede det berømte maleri 'Skriget'?", "ans": "Edvard Munch", "wrongs": ["Vincent van Gogh", "Pablo Picasso", "Claude Monet", "Frida Kahlo", "Paul Gauguin", "P.S. Krøyer"]},
+    {"category": "Kunst & Arkitektur", "q": "I hvilken italiensk by står det berømte skæve tårn?", "ans": "Pisa", "wrongs": ["Rom", "Venedig", "Firenze", "Milano", "Napoli", "Verona"]},
+    {"category": "Kunst & Arkitektur", "q": "Hvad hedder verdens højeste bygning (828 meter), som ligger i Dubai?", "ans": "Burj Khalifa", "wrongs": ["Shanghai Tower", "Empire State Building", "One World Trade Center", "Eiffeltårnet", "Taipei 101", "Petronas Towers"]},
+    {"category": "Kunst & Arkitektur", "q": "Hvem malede loftet i Det Sixtinske Kapel i Vatikanet?", "ans": "Michelangelo", "wrongs": ["Leonardo da Vinci", "Rafael", "Donatello", "Botticelli", "Caravaggio", "Tizian"]},
+    {"category": "Kunst & Arkitektur", "q": "Hvad hedder det berømte museum i Paris, hvor 'Mona Lisa' hænger?", "ans": "Louvre", "wrongs": ["Musée d'Orsay", "Centre Pompidou", "Prado", "British Museum", "Uffizierne", "MoMA"]},
+    {"category": "Kunst & Arkitektur", "q": "Hvilken spansk kunstner er verdensberømt for kubismen og maleriet 'Guernica'?", "ans": "Pablo Picasso", "wrongs": ["Salvador Dalí", "Joan Miró", "Francisco Goya", "Antoni Gaudí", "Diego Velázquez", "Frida Kahlo"]},
+    {"category": "Kunst & Arkitektur", "q": "Hvad hedder den berømte, ufærdige kirke i Barcelona, tegnet af Antoni Gaudí?", "ans": "Sagrada Família", "wrongs": ["Notre-Dame", "Peterskirken", "Westminster Abbey", "Kölnerdomen", "Hagia Sophia", "Duomo"]},
+    {"category": "Kunst & Arkitektur", "q": "Hvad hedder det berømte hvide mausoleum i Agra i Indien?", "ans": "Taj Mahal", "wrongs": ["Den Forbudte By", "Angkor Wat", "Petra", "Alhambra", "Colosseum", "Hagia Sophia"]},
+    {"category": "Kunst & Arkitektur", "q": "Hvilken fransk maler er berømt for sine mange malerier af åkander?", "ans": "Claude Monet", "wrongs": ["Vincent van Gogh", "Pierre-Auguste Renoir", "Édouard Manet", "Edgar Degas", "Paul Cézanne", "Henri Matisse"]},
+    {"category": "Kunst & Arkitektur", "q": "Hvad hedder det kendte, runde tårn i centrum af København (med sneglegang i stedet for trapper)?", "ans": "Rundetårn", "wrongs": ["Vor Frelsers Kirke", "Børsen", "Christiansborg", "Marmorkirken", "Bella Sky", "Amalienborg"]},
+    {"category": "Kunst & Arkitektur", "q": "Hvilken spansk surrealistisk maler er kendt for 'smeltende ure'?", "ans": "Salvador Dalí", "wrongs": ["Pablo Picasso", "René Magritte", "Frida Kahlo", "Andy Warhol", "Joan Miró", "Marc Chagall"]},
+    {"category": "Kunst & Arkitektur", "q": "Hvad hedder den berømte amerikanske pop-art-kunstner, der malede Campbell's suppedåser og Marilyn Monroe?", "ans": "Andy Warhol", "wrongs": ["Roy Lichtenstein", "Jackson Pollock", "Keith Haring", "Jean-Michel Basquiat", "Banksy", "Edward Hopper"]},
+    {"category": "Kunst & Arkitektur", "q": "Hvad hedder den berømte, anonyme britiske gadekunstner (street art), kendt for 'Pige med ballon'?", "ans": "Banksy", "wrongs": ["Shepard Fairey", "Keith Haring", "Invader", "JR", "Kaws", "Basquiat"]},
+    {"category": "Kunst & Arkitektur", "q": "Hvilken dansk maler er berømt for sine lyse sommermalerier fra Skagen (fx 'Sommeraften ved Skagen Sønderstrand')?", "ans": "P.S. Krøyer", "wrongs": ["Michael Ancher", "Anna Ancher", "Vilhelm Hammershøi", "Asger Jorn", "Per Kirkeby", "Olafur Eliasson"]},
+    {"category": "Kunst & Arkitektur", "q": "Hvad hedder det berømte kunstmuseum nord for København, der ligger lige ud til Øresund?", "ans": "Louisiana", "wrongs": ["ARoS", "Statens Museum for Kunst", "Arken", "Glyptoteket", "Ordrupgaard", "Kunsten"]},
+    {"category": "Kunst & Arkitektur", "q": "Hvad hedder den berømte statue af Jesus, der står på et bjerg over Rio de Janeiro?", "ans": "Kristusstatuen (Cristo Redentor)", "wrongs": ["Frihedsgudinden", "David", "Den Lille Havfrue", "Tænkeren", "Sfinxen", "Buddha"]},
+    {"category": "Kunst & Arkitektur", "q": "Hvem huggede den berømte marmorstatue 'David'?", "ans": "Michelangelo", "wrongs": ["Donatello", "Bernini", "Auguste Rodin", "Bertel Thorvaldsen", "Leonardo da Vinci", "Antonio Canova"]},
+    {"category": "Kunst & Arkitektur", "q": "Hvad hedder den berømte danske arkitekt bag tegnestuen BIG (bl.a. CopenHill og Lego House)?", "ans": "Bjarke Ingels", "wrongs": ["Jørn Utzon", "Arne Jacobsen", "Henning Larsen", "Dorte Mandrup", "C.F. Møller", "Lene Tranberg"]},
+    {"category": "Kunst & Arkitektur", "q": "Hvad hedder det berømte palads i Paris' udkant, bygget af Solkongen Ludvig 14.?", "ans": "Versailles", "wrongs": ["Louvre", "Fontainebleau", "Buckingham Palace", "Schönbrunn", "Alhambra", "Amalienborg"]},
+    {"category": "Kunst & Arkitektur", "q": "Hvad hedder den berømte bro i San Francisco, der er malet i 'International Orange'?", "ans": "Golden Gate Bridge", "wrongs": ["Brooklyn Bridge", "Tower Bridge", "Sydney Harbour Bridge", "London Bridge", "Rialtobroen", "Øresundsbroen"]},
+    {"category": "Kunst & Arkitektur", "q": "Hvilken kendt kirke på Christianshavn i København har et snoet, udvendigt gyldent spir?", "ans": "Vor Frelsers Kirke", "wrongs": ["Marmorkirken", "Roskilde Domkirke", "Grundtvigs Kirke", "Vor Frue Kirke", "Holmens Kirke", "Sankt Petri Kirke"]},
+    {"category": "Kunst & Arkitektur", "q": "Hvad hedder den berømte, mexicanske kvindelige maler, kendt for sine mange selvportrætter og kraftige øjenbryn?", "ans": "Frida Kahlo", "wrongs": ["Georgia O'Keeffe", "Tamara de Lempicka", "Yayoi Kusama", "Marina Abramović", "Anna Ancher", "Mary Cassatt"]},
+    {"category": "Asien & Verden", "q": "Hvad hedder den største by i Vietnam (tidligere Saigon)?", "ans": "Ho Chi Minh City", "wrongs": ["Hanoi", "Da Nang", "Cần Thơ", "Huế", "Nha Trang", "Hải Phòng"]},
+    {"category": "Asien & Verden", "q": "Hvad hedder den kendte flod i det sydlige Vietnam, der danner et kæmpe delta med flydende markeder?", "ans": "Mekong-floden", "wrongs": ["Den Røde Flod", "Yangtze", "Ganges", "Chao Phraya", "Irrawaddy", "Salween"]},
+    {"category": "Asien & Verden", "q": "Hvilken berømt, stor ferieø ligger i det sydlige Vietnam (kendt for hvide strande og verdens længste svævebane)?", "ans": "Phú Quốc", "wrongs": ["Phuket", "Bali", "Côn Đảo", "Cát Bà", "Koh Samui", "Langkawi"]},
+    {"category": "Asien & Verden", "q": "Hvad hedder den traditionelle, vietnamesiske kegleformede hat?", "ans": "Nón lá", "wrongs": ["Kimono", "Sombrero", "Fez", "Turban", "Beret", "Kasa"]},
+    {"category": "Asien & Verden", "q": "Hvad hedder valutaen i Vietnam?", "ans": "Dong (VND)", "wrongs": ["Baht", "Yen", "Yuan", "Won", "Rupiah", "Peso"]},
+    {"category": "Asien & Verden", "q": "Hvad hedder den berømte, hellige vulkan og Japans højeste bjerg?", "ans": "Mount Fuji", "wrongs": ["Mount Everest", "Mount Kita", "Mount Aso", "Krakatau", "Kilimanjaro", "Mount Haku"]},
+    {"category": "Asien & Verden", "q": "Hvad kaldes den japanske kunst at folde papir til dyr og figurer?", "ans": "Origami", "wrongs": ["Ikebana", "Bonsai", "Calligrafi", "Sudoku", "Haiku", "Manga"]},
+    {"category": "Asien & Verden", "q": "Hvad hedder de små, kunstfærdigt beskårne miniaturetræer fra Japan?", "ans": "Bonsai", "wrongs": ["Origami", "Ikebana", "Sakura", "Koi", "Bamboo", "Zen"]},
+    {"category": "Asien & Verden", "q": "Hvad hedder det berømte kejserpalads i centrum af Beijing?", "ans": "Den Forbudte By", "wrongs": ["Sommerpaladset", "Taj Mahal", "Potala-paladset", "Angkor Wat", "Himmeltemplet", "Gyeongbokgung"]},
+    {"category": "Asien & Verden", "q": "Hvilket dyr er et symbol på Kina og bruges ofte til at repræsentere naturbeskyttelse?", "ans": "Kæmpepandaen", "wrongs": ["Tigeren", "Dragen", "Elefanten", "Løven", "Kranen", "Aben"]},
+    {"category": "Asien & Verden", "q": "Hvad hedder den berømte, lille bugt i det nordlige Vietnam med tusindvis af kalkstensøer?", "ans": "Hạ Long-bugten", "wrongs": ["Phang Nga-bugten", "Nha Trang-bugten", "Manila-bugten", "Tokyo-bugten", "Siam-bugten", "Mekong-deltaet"]},
+    {"category": "Asien & Verden", "q": "Hvad hedder valutaen i Thailand?", "ans": "Baht", "wrongs": ["Dong", "Yen", "Ringgit", "Rupiah", "Won", "Rupee"]},
+    {"category": "Asien & Verden", "q": "Hvad hedder den berømte, varme vietnamesiske sandwich lavet på et sprødt baguette?", "ans": "Bánh mì", "wrongs": ["Phở", "Bún chả", "Gỏi cuốn", "Pad thai", "Dim sum", "Bao"]},
+    {"category": "Asien & Verden", "q": "Hvilken kendt indonesisk ø er berømt for templer, risterrasser og surfing?", "ans": "Bali", "wrongs": ["Java", "Sumatra", "Borneo", "Lombok", "Phuket", "Cebu"]},
+    {"category": "Asien & Verden", "q": "Hvad hedder den traditionelle, japanske dragt, der bæres ved festlige lejligheder?", "ans": "Kimono", "wrongs": ["Áo dài", "Hanbok", "Sari", "Qipao", "Kilt", "Poncho"]},
+    {"category": "Asien & Verden", "q": "Hvad hedder den traditionelle, elegante vietnamesiske nationaldragt (lang tunika over bukser)?", "ans": "Áo dài", "wrongs": ["Kimono", "Hanbok", "Qipao", "Sari", "Kebaya", "Sarong"]},
+    {"category": "Asien & Verden", "q": "Hvad hedder den største by i Sydkorea?", "ans": "Seoul", "wrongs": ["Busan", "Incheon", "Daegu", "Tokyo", "Osaka", "Taipei"]},
+    {"category": "Asien & Verden", "q": "Hvad hedder det berømte nytår, der fejres i både Kina og Vietnam i januar/februar?", "ans": "Månenytår (Tết / Kinesisk nytår)", "wrongs": ["Songkran", "Diwali", "Eid", "Hanukkah", "Obon", "Holi"]},
+    {"category": "Asien & Verden", "q": "Hvad hedder de japanske tegneserier, som læses over hele verden?", "ans": "Manga", "wrongs": ["Anime", "Origami", "Haiku", "Kawaii", "Sushi", "Sumo"]},
+    {"category": "Asien & Verden", "q": "Hvad hedder det berømte, rige lille by-land ved spidsen af Malakkahalvøen (kendt for Marina Bay Sands)?", "ans": "Singapore", "wrongs": ["Hong Kong", "Brunei", "Macau", "Kuala Lumpur", "Bangkok", "Taiwan"]},
+    {"category": "Asien & Verden", "q": "Hvad hedder den store, traditionelle kampsport fra Japan, hvor to tunge brydere kæmper i en ring?", "ans": "Sumobrydning", "wrongs": ["Judo", "Karate", "Taekwondo", "Kung fu", "Kendo", "Aikido"]},
+    {"category": "Asien & Verden", "q": "Hvad hedder den kendte thailandske vandfestival, som fejres som thailandsk nytår i april?", "ans": "Songkran", "wrongs": ["Loy Krathong", "Tết", "Diwali", "Holi", "Wesak", "Obon"]},
+    {"category": "Asien & Verden", "q": "Hvad hedder verdens mest folkerige land (siden 2023)?", "ans": "Indien", "wrongs": ["Kina", "USA", "Indonesien", "Pakistan", "Brasilien", "Nigeria"]},
+    {"category": "Asien & Verden", "q": "Hvad hedder den berømte, lille, pink eller hvide blomst, som japanerne fejrer hvert forår (Hanami)?", "ans": "Kirsebærblomst (Sakura)", "wrongs": ["Lotus", "Orkidé", "Rose", "Tulipan", "Solsikke", "Jasmin"]}
   ];
 
   // Auto-genererede data
@@ -1013,24 +1855,128 @@
   }
 
   // =========================================================
-  // SOUND (WEB AUDIO API)
+  // SOUND & SPÆNDINGSMUSIK (WEB AUDIO API)
   // =========================================================
   let soundOn = localStorage.getItem(LS.sound) !== '0';
+  let musicEnabled = true; // Sættes automatisk til true for vært, false for spiller
   let audioCtx = null;
+  let noiseBuf = null;
+  let musicTimer = null;
+  let musicStep = 0;
+  let currentRemSec = 20;
+
+  function ensureAudio() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+
+  function unlockAudio() {
+    try { ensureAudio(); } catch {}
+    window.removeEventListener('pointerdown', unlockAudio);
+    window.removeEventListener('touchstart', unlockAudio);
+  }
+  window.addEventListener('pointerdown', unlockAudio, { passive: true });
+  window.addEventListener('touchstart', unlockAudio, { passive: true });
+
   function beep(freq, dur = 0.1, type = 'sine', vol = 0.12) {
     if (!soundOn) return;
     try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const o = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
+      const ctx = ensureAudio();
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
       o.type = type; o.frequency.value = freq;
-      g.gain.setValueAtTime(vol, audioCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-      o.connect(g); g.connect(audioCtx.destination);
-      o.start(); o.stop(audioCtx.currentTime + dur);
+      g.gain.setValueAtTime(vol, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + dur);
     } catch {}
   }
+
+  function playHiHat(vol = 0.04, dur = 0.03) {
+    try {
+      const ctx = ensureAudio();
+      if (!noiseBuf) {
+        noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 0.08, ctx.sampleRate);
+        const data = noiseBuf.getChannelData(0);
+        for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuf;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.value = 6500;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(vol, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+      src.connect(filter); filter.connect(g); g.connect(ctx.destination);
+      src.start(); src.stop(ctx.currentTime + dur);
+    } catch {}
+  }
+
+  function playKick(vol = 0.16) {
+    try {
+      const ctx = ensureAudio();
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(135, ctx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(42, ctx.currentTime + 0.11);
+      g.gain.setValueAtTime(vol, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.13);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + 0.13);
+    } catch {}
+  }
+
+  function updateMusicBtn() {
+    const b = document.getElementById('btnMusic');
+    if (!b) return;
+    const active = soundOn && musicEnabled;
+    b.style.opacity = active ? '1' : '0.4';
+    b.title = active ? 'Spændingsmusik: TIL (klik for at slå fra)' : 'Spændingsmusik: FRA (klik for at slå til)';
+  }
+
+  // Drivende quiz-bas & arpeggio i d-mol (hæves en halvtone ved panik <= 5 sek.)
+  const BASS_LINE = [146.83, 146.83, 174.61, 146.83, 164.81, 146.83, 130.81, 138.59];
+  const ARP_LINE  = [587.33, 698.46, 880.00, 698.46, 659.25, 880.00, 932.33, 880.00];
+
+  function startMusic() {
+    if (musicTimer || !soundOn || !musicEnabled) return;
+    musicStep = 0;
+    function tickMusic() {
+      if (!soundOn || !musicEnabled || !gameState || gameState.phase !== 'question') {
+        stopMusic();
+        return;
+      }
+      const panic = currentRemSec <= 5;
+      const tense = currentRemSec <= 10;
+      const mult = panic ? 1.05946 : 1; // +1 halvtone i de sidste 5 sek.
+      const bpm = panic ? 182 : (tense ? 152 : 128);
+      const stepMs = Math.round((60000 / bpm) / 2); // 8.-dele
+
+      const i = musicStep % 8;
+      if (i % 2 === 0) playKick(panic ? 0.18 : 0.13);
+      if (panic || i % 2 === 1) playHiHat(panic ? 0.055 : 0.032, 0.028);
+
+      // Pulserende bas
+      beep(BASS_LINE[i] * mult, stepMs * 0.00075, 'sawtooth', panic ? 0.055 : 0.042);
+
+      // Staccato spændings-synth
+      if (panic || tense || i % 2 === 0) {
+        beep(ARP_LINE[i] * mult, stepMs * 0.00055, 'triangle', panic ? 0.05 : 0.032);
+      }
+
+      musicStep++;
+      musicTimer = setTimeout(tickMusic, stepMs);
+    }
+    tickMusic();
+  }
+
+  function stopMusic() {
+    if (musicTimer) { clearTimeout(musicTimer); musicTimer = null; }
+  }
+
   function sfxTick() { beep(760, 0.06, 'triangle', 0.08); }
   function sfxOk() { beep(523, 0.1, 'sine', 0.14); setTimeout(() => beep(659, 0.1, 'sine', 0.14), 80); setTimeout(() => beep(784, 0.18, 'sine', 0.14), 160); }
   function sfxErr() { beep(240, 0.16, 'sawtooth', 0.08); setTimeout(() => beep(180, 0.24, 'sawtooth', 0.08), 120); }
@@ -1255,6 +2201,7 @@
   // =========================================================
   function disconnectAll() {
     clearInterval(timerInterval);
+    stopMusic();
     fbListeners.forEach(([ref, evt, fn]) => { try { ref.off(evt, fn); } catch {} });
     fbListeners = [];
     if (role === 'host' && mode === 'firebase' && fbDb && roomCode) {
@@ -1293,6 +2240,8 @@
       return;
     }
     role = 'host';
+    musicEnabled = true;
+    updateMusicBtn();
     roomCode = genCode();
     players = {};
     currentAnswers = {};
@@ -1553,6 +2502,8 @@
     }
 
     role = 'player';
+    musicEnabled = false;
+    updateMusicBtn();
     roomCode = code;
     $('btnJoin').disabled = true;
     $('btnJoin').textContent = 'Forbinder...';
@@ -1696,6 +2647,7 @@
   function renderState() {
     if (!gameState) return;
     if (gameState.phase === 'lobby') {
+      stopMusic();
       if (role === 'host') showView('viewHostLobby');
       else showView('viewPlayerLobby');
       return;
@@ -1703,18 +2655,20 @@
     if (gameState.phase === 'question' || gameState.phase === 'reveal') {
       showView('viewGame');
       renderQuestionScreen();
-      if (gameState.phase === 'question') startTimer();
-      else clearInterval(timerInterval);
+      if (gameState.phase === 'question') { startTimer(); startMusic(); }
+      else { clearInterval(timerInterval); stopMusic(); }
       return;
     }
     if (gameState.phase === 'leaderboard') {
       clearInterval(timerInterval);
+      stopMusic();
       showView('viewLeaderboard');
       renderLeaderboard();
       return;
     }
     if (gameState.phase === 'podium') {
       clearInterval(timerInterval);
+      stopMusic();
       showView('viewPodium');
       renderPodium();
       sfxFanfare();
@@ -1731,6 +2685,7 @@
       if (!gameState || gameState.phase !== 'question') { clearInterval(timerInterval); return; }
       const remMs = Math.max(0, end - Date.now());
       const remSec = Math.ceil(remMs / 1000);
+      currentRemSec = remSec;
       $('qTimer').textContent = remSec + 's';
       const pct = Math.max(0, Math.min(100, (remMs / (dur * 1000)) * 100));
       const bar = $('qTimerBar');
@@ -1924,6 +2879,7 @@
     initFirebase();
 
     $('btnSound').textContent = soundOn ? '🔊' : '🔇';
+    updateMusicBtn();
     $('joinName').value = localStorage.getItem(LS.name) || '';
     renderAvatars('joinAvatars', selectedAvatar, av => { selectedAvatar = av; localStorage.setItem(LS.avatar, av); });
 
@@ -1958,7 +2914,30 @@
       soundOn = !soundOn;
       localStorage.setItem(LS.sound, soundOn ? '1' : '0');
       $('btnSound').textContent = soundOn ? '🔊' : '🔇';
-      if (soundOn) beep(660, 0.08);
+      updateMusicBtn();
+      if (soundOn) {
+        beep(660, 0.08);
+        if (gameState && gameState.phase === 'question') startMusic();
+      } else {
+        stopMusic();
+      }
+    };
+    $('btnMusic').onclick = () => {
+      musicEnabled = !musicEnabled;
+      updateMusicBtn();
+      if (musicEnabled) {
+        if (!soundOn) {
+          soundOn = true;
+          localStorage.setItem(LS.sound, '1');
+          $('btnSound').textContent = '🔊';
+          updateMusicBtn();
+        }
+        toast('🎵 Spændingsmusik slået til');
+        if (gameState && gameState.phase === 'question') startMusic();
+      } else {
+        stopMusic();
+        toast('🎵 Spændingsmusik slået fra');
+      }
     };
     $('btnSettings').onclick = () => {
       $('fbJsonInput').value = JSON.stringify(getActiveFbConfig(), null, 2);
