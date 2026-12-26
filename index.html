@@ -1808,6 +1808,22 @@
       transform: translateY(-50%) scale(0.95);
     }
 
+  
+    body.tv-mode .tv-slot-av,
+    body.tv-mode .tv-slot.rank-1 .tv-slot-av,
+    body.tv-mode .tv-slot.rank-2 .tv-slot-av,
+    body.tv-mode .tv-slot.rank-3 .tv-slot-av {
+      filter: none !important;
+      background: transparent !important;
+      mix-blend-mode: normal !important;
+    }
+    body.tv-mode .tv-slot-av .av-img {
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.65)) !important;
+      background: transparent !important;
+      mix-blend-mode: normal !important;
+      opacity: 1 !important;
+    }
+
   </style>
 </head>
 <body>
@@ -2251,7 +2267,7 @@
     if (key) {
       const st = sizePx ? ` style="width:${sizePx}px;height:${sizePx}px;"` : '';
       const alt = (AVATAR_LABELS[lang] && AVATAR_LABELS[lang][key]) || key;
-      return `<img src="${AVATAR_MAP[key]}" class="av-img" alt="${escHtml(alt)}"${st} draggable="false" />`;
+      return `<img src="${AVATAR_MAP[key]}" class="av-img" alt="${escHtml(alt)}"${st} draggable="false" onerror="this.onerror=null;this.replaceWith(document.createTextNode('🙂'));" />`;
     }
     return escHtml(av || '');
   }
@@ -5449,7 +5465,7 @@
 
 
   (function initTvSideIcons() {
-    if (document.getElementById('tvSidePause')) return;
+    return;
     const pauseBtn = document.createElement('button');
     pauseBtn.type = 'button';
     pauseBtn.id = 'tvSidePause';
@@ -5514,71 +5530,98 @@
 
 })();
 </script>
-
     <script>
       (function() {
+        const VIEW_MAP = [
+          { view: 'viewQuestion',    pause: 'btnHostPause', next: 'btnHostNext' },
+          { view: 'viewWinners',     pause: 'btnWinPause',  next: 'btnWinNext'  },
+          { view: 'viewCountdown',   pause: 'btnCdPause',   next: 'btnCdSkip'   },
+          { view: 'viewLeaderboard', pause: 'btnLbPause',   next: 'btnLbNext'   }
+        ];
+
+        function getActiveControls() {
+          const activeView = document.querySelector('.view.active');
+          const viewId = activeView ? activeView.id : '';
+          const entry = VIEW_MAP.find(v => v.view === viewId);
+          if (!entry) return { pauseEl: null, nextEl: null };
+          const pauseEl = document.getElementById(entry.pause);
+          const nextEl  = document.getElementById(entry.next);
+          return {
+            pauseEl: (pauseEl && getComputedStyle(pauseEl).display !== 'none' && !pauseEl.disabled) ? pauseEl : null,
+            nextEl:  (nextEl  && !nextEl.disabled) ? nextEl : null
+          };
+        }
+
         function syncTvSideControls() {
           const isTv = document.body.classList.contains('tv-mode');
-          let pBtn = document.getElementById('tvSidePauseBtn');
-          let nBtn = document.getElementById('tvSideNextBtn');
+          const pBtn = document.getElementById('tvSidePauseBtn');
+          const nBtn = document.getElementById('tvSideNextBtn');
           if (!isTv) {
             if (pBtn) pBtn.style.display = 'none';
             if (nBtn) nBtn.style.display = 'none';
             return;
           }
-          const pauseSrc = ['#btnHostPause', '#btnWinPause', '#btnCdPause', '#btnLbPause']
-            .map(s => document.querySelector(s))
-            .find(el => el && el.offsetParent !== null) || document.querySelector('#btnHostPause, #btnWinPause, #btnCdPause, #btnLbPause');
-          const nextSrc = ['#btnHostNext', '#btnWinNext', '#btnCdSkip', '#btnLbNext']
-            .map(s => document.querySelector(s))
-            .find(el => el && el.offsetParent !== null) || document.querySelector('#btnHostNext, #btnWinNext, #btnCdSkip, #btnLbNext');
 
-          if (!pBtn) {
-            pBtn = document.createElement('button');
-            pBtn.id = 'tvSidePauseBtn';
-            pBtn.type = 'button';
-            pBtn.className = 'tv-rail-pause';
-            pBtn.title = 'Pause / Genoptag';
-            pBtn.setAttribute('aria-label', 'Pause / Genoptag');
-            pBtn.addEventListener('click', () => {
-              const target = ['#btnHostPause', '#btnWinPause', '#btnCdPause', '#btnLbPause']
-                .map(s => document.querySelector(s))
-                .find(el => el && !el.disabled);
-              if (target) target.click();
+          const { pauseEl, nextEl } = getActiveControls();
+
+          let p = pBtn;
+          if (!p) {
+            p = document.createElement('button');
+            p.id = 'tvSidePauseBtn';
+            p.type = 'button';
+            p.className = 'tv-rail-pause';
+            p.title = 'Pause / Genoptag';
+            p.setAttribute('aria-label', 'Pause / Genoptag');
+            p.addEventListener('click', () => {
+              const { pauseEl: target } = getActiveControls();
+              if (target) { target.click(); setTimeout(syncTvSideControls, 60); }
             });
-            document.body.appendChild(pBtn);
-          }
-          if (!nBtn) {
-            nBtn = document.createElement('button');
-            nBtn.id = 'tvSideNextBtn';
-            nBtn.type = 'button';
-            nBtn.className = 'tv-rail-next';
-            nBtn.textContent = '⏭';
-            nBtn.title = 'Videre';
-            nBtn.setAttribute('aria-label', 'Videre');
-            nBtn.addEventListener('click', () => {
-              const target = ['#btnHostNext', '#btnWinNext', '#btnCdSkip', '#btnLbNext']
-                .map(s => document.querySelector(s))
-                .find(el => el && !el.disabled);
-              if (target) target.click();
-            });
-            document.body.appendChild(nBtn);
+            document.body.appendChild(p);
           }
 
-          const pTxt = (pauseSrc && pauseSrc.textContent.trim()) || '⏸';
-          pBtn.textContent = pTxt.includes('▶') ? '▶' : '⏸';
-          pBtn.disabled = !pauseSrc || pauseSrc.disabled;
-          pBtn.style.display = 'inline-flex';
+          let n = nBtn;
+          if (!n) {
+            n = document.createElement('button');
+            n.id = 'tvSideNextBtn';
+            n.type = 'button';
+            n.className = 'tv-rail-next';
+            n.textContent = '⏭';
+            n.title = 'Videre';
+            n.setAttribute('aria-label', 'Videre');
+            n.addEventListener('click', () => {
+              const { nextEl: target } = getActiveControls();
+              if (target) { target.click(); setTimeout(syncTvSideControls, 120); }
+            });
+            document.body.appendChild(n);
+          }
 
-          nBtn.disabled = !nextSrc || nextSrc.disabled;
-          nBtn.style.display = 'inline-flex';
+          if (pauseEl) {
+            const txt = (pauseEl.textContent || '').toLowerCase();
+            const isPaused = txt.includes('genoptag') || txt.includes('fortsæt') || txt.includes('resume') || pauseEl.dataset.paused === '1';
+            p.textContent = isPaused ? '▶' : '⏸';
+            p.disabled = false;
+            p.style.display = 'inline-flex';
+          } else {
+            p.disabled = true;
+            p.style.display = 'none';
+          }
+
+          if (nextEl) {
+            n.disabled = false;
+            n.style.display = 'inline-flex';
+          } else {
+            n.disabled = true;
+            n.style.display = 'none';
+          }
         }
+
         window.addEventListener('DOMContentLoaded', () => {
           syncTvSideControls();
-          setInterval(syncTvSideControls, 350);
+          setInterval(syncTvSideControls, 300);
         });
       })();
     </script>
+
 
 </body>
 </html>
