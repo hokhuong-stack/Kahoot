@@ -1178,12 +1178,12 @@
       margin-bottom: -0.35cqw;
       position: relative;
       z-index: 2;
-      filter: drop-shadow(0 0.35cqw 0.6cqw rgba(0,0,0,0.65));
+      filter: none;
     }
     .tv-slot.rank-1 .tv-slot-av {
       font-size: 5cqw;
       height: 5.2cqw;
-      filter: drop-shadow(0 0 1cqw rgba(251,191,36,0.85)) drop-shadow(0 0.35cqw 0.6cqw rgba(0,0,0,0.65));
+      filter: none;
       animation: bounceWin .7s ease infinite alternate;
     }
     .tv-slot.rank-2 .tv-slot-av {
@@ -1813,15 +1813,15 @@
     body.tv-mode .tv-slot.rank-1 .tv-slot-av,
     body.tv-mode .tv-slot.rank-2 .tv-slot-av,
     body.tv-mode .tv-slot.rank-3 .tv-slot-av {
-      filter: none !important;
-      background: transparent !important;
-      mix-blend-mode: normal !important;
+      filter: none;
+      background: transparent;
+      mix-blend-mode: normal;
     }
     body.tv-mode .tv-slot-av .av-img {
-      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.65)) !important;
-      background: transparent !important;
-      mix-blend-mode: normal !important;
-      opacity: 1 !important;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.65));
+      background: transparent;
+      mix-blend-mode: normal;
+      opacity: 1;
     }
 
   </style>
@@ -5532,11 +5532,20 @@
 </script>
     <script>
       (function() {
+        
+        function getTvBackOrder(viewMode) {
+          if (viewMode === 'lobby') return [0, 1, 2, 3, 4, 5, 6, 7, 8];
+          if (viewMode === 'leaderboard' || viewMode === 'podium') return [8, 6, 4, 1, 0, 2, 3, 5, 7];
+          return [8, 6, 4, 2, 0, 1, 3, 5, 7];
+        }
+        window.getTvBackOrder = getTvBackOrder;
+
         const VIEW_MAP = [
           { view: 'viewQuestion',    pause: 'btnHostPause', next: 'btnHostNext' },
           { view: 'viewWinners',     pause: 'btnWinPause',  next: 'btnWinNext'  },
           { view: 'viewCountdown',   pause: 'btnCdPause',   next: 'btnCdSkip'   },
-          { view: 'viewLeaderboard', pause: 'btnLbPause',   next: 'btnLbNext'   }
+          { view: 'viewLeaderboard', pause: 'btnLbPause',   next: 'btnLbNext'   },
+          { view: 'viewPodium',      pause: null,           next: null          }
         ];
 
         function getActiveControls() {
