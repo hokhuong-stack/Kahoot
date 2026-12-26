@@ -1688,20 +1688,20 @@
       display: inline-flex !important;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       position: fixed;
       top: 10px;
-      left: 50%;
-      transform: translateX(-50%);
+      left: 12px;
+      transform: none;
       z-index: 220;
-      height: 30px;
+      height: 28px;
       width: auto;
-      padding: 0 11px;
+      padding: 0 10px;
       border-radius: 999px;
       background: rgba(15, 12, 30, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.25);
       color: #f5f3ff;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
       letter-spacing: 0.02em;
       white-space: nowrap;
@@ -1760,6 +1760,27 @@
       color: #fde68a;
     }
     body:not(.tv-mode) .tv-side-btn { display: none !important; }
+
+  
+    body.tv-mode #hostControls,
+    body.tv-mode #winHostCtrl,
+    body.tv-mode #cdHostCtrl,
+    body.tv-mode #lbHostCtrl,
+    body.tv-mode #btnHostNext,
+    body.tv-mode #btnWinNext,
+    body.tv-mode #btnCdSkip,
+    body.tv-mode #btnLbNext,
+    body.tv-mode #btnHostPause,
+    body.tv-mode #btnWinPause,
+    body.tv-mode #btnCdPause,
+    body.tv-mode #btnLbPause {
+      display: none !important;
+    }
+    body.tv-mode .tv-side-rail-btn,
+    body.tv-mode .tv-rail-btn {
+      top: 50% !important;
+      transform: translateY(-50%) !important;
+    }
 
   </style>
 </head>
