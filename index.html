@@ -1278,6 +1278,192 @@
       border-color: var(--cyan);
       box-shadow: 0 0 10px rgba(34, 211, 238, 0.35);
     }
+
+    /* ============================================================
+       v16: FAST 16:9 STUDIESCENE + #21 ↔ #20 SWAP + LOKAL KNAP
+    ============================================================ */
+    .tv-led-phase-q {
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      gap: 0.7cqw;
+      padding: 0.9cqw 1.8cqw;
+    }
+    .tv-led-qtop {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1cqw;
+      font-size: 1.05cqw;
+      font-weight: 900;
+      color: #e0f2fe;
+    }
+    .tv-led-qpill {
+      padding: 0.2cqw 0.8cqw;
+      border-radius: 999px;
+      background: rgba(10, 8, 26, 0.72);
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .tv-led-qtext {
+      font-size: clamp(1.1rem, 2.05cqw, 2.3rem);
+      font-weight: 900;
+      text-align: center;
+      color: #fff;
+      line-height: 1.18;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.88);
+    }
+    .tv-led-timer {
+      height: 0.55cqw;
+      min-height: 5px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      overflow: hidden;
+    }
+    .tv-led-timer-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #10b981, #22d3ee, #7c5cff);
+      transition: width .2s linear;
+    }
+    .tv-led-timer-bar.low {
+      background: linear-gradient(90deg, #ef4444, #f59e0b);
+    }
+    .tv-led-ans-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65cqw;
+      transition: opacity .35s ease, transform .35s ease;
+    }
+    .tv-led-ans-grid.delayed-hide {
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+    }
+    .tv-led-ans {
+      display: flex;
+      align-items: center;
+      gap: 0.6cqw;
+      padding: 0.45cqw 0.8cqw;
+      border-radius: 0.65cqw;
+      color: #fff;
+      font-weight: 800;
+      font-size: clamp(0.7rem, 1.18cqw, 1.35rem);
+      text-align: left;
+      box-shadow: 0 0.25cqw 0 rgba(0,0,0,0.35);
+      transition: opacity .25s ease, filter .25s ease, outline .2s ease;
+    }
+    .tv-led-ans.a0 { background: var(--ans0); }
+    .tv-led-ans.a1 { background: var(--ans1); }
+    .tv-led-ans.a2 { background: var(--ans2); }
+    .tv-led-ans.a3 { background: var(--ans3); }
+    .tv-led-ans.dim { opacity: 0.3; filter: grayscale(0.45); }
+    .tv-led-ans.correct {
+      opacity: 1 !important;
+      filter: none !important;
+      outline: 0.2cqw solid #fff;
+      box-shadow: 0 0 1.2cqw rgba(16, 185, 129, 0.9);
+    }
+    .tv-led-cd-num {
+      font-size: 7.5cqw;
+      font-weight: 900;
+      line-height: 1;
+      color: #fff;
+      text-shadow: 0 0 2cqw rgba(124,92,255,0.9), 0 0 3.5cqw rgba(34,211,238,0.55);
+      animation: cdPulse .85s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    /* Live stand states in TV studio */
+    .tv-slot.answered .tv-slot-desk {
+      border-color: #22d3ee;
+      box-shadow: 0 0 1.1cqw rgba(34, 211, 238, 0.72), 0 0.5cqw 1.1cqw rgba(0,0,0,0.65);
+    }
+    .tv-slot.correct .tv-slot-desk {
+      background: linear-gradient(180deg, #10b981 0%, #047857 55%, #064e3b 100%) !important;
+      border-color: #6ee7b7 !important;
+      box-shadow: 0 0 1.4cqw rgba(16, 185, 129, 0.85), 0 0.5cqw 1.1cqw rgba(0,0,0,0.65) !important;
+    }
+    .tv-slot.correct .tv-slot-av {
+      animation: bounceWin .6s ease infinite alternate;
+    }
+    .tv-slot.wrong .tv-slot-desk {
+      opacity: 0.62;
+      filter: grayscale(0.35);
+      border-color: rgba(239, 68, 68, 0.55) !important;
+    }
+
+    /* Live #21 ↔ #20 swap-in / swap-out animation */
+    .tv-slot.swap-in {
+      animation: tvSwapIn .75s cubic-bezier(.22, 1.3, .36, 1) both;
+    }
+    @keyframes tvSwapIn {
+      0% { opacity: 0; transform: translateX(-50%) translateY(28px) scale(0.8); filter: brightness(1.8); }
+      60% { opacity: 1; transform: translateX(-50%) translateY(-6px) scale(1.08); }
+      100% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); filter: brightness(1); }
+    }
+    .tv-swap-badge {
+      position: absolute;
+      top: -1.6cqw;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0.14cqw 0.45cqw;
+      border-radius: 999px;
+      font-size: 0.66cqw;
+      font-weight: 900;
+      white-space: nowrap;
+      z-index: 12;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.65);
+    }
+    .tv-swap-badge.up {
+      background: #10b981;
+      color: #022c22;
+      border: 1px solid #6ee7b7;
+    }
+    .bench-chip.swap-out {
+      background: rgba(239, 68, 68, 0.25);
+      border: 1px solid rgba(248, 113, 113, 0.65);
+      color: #fecaca;
+      animation: revealPop .45s ease;
+    }
+
+    /* Local TV-stage containers inside countdown/game/winners */
+    body.tv-mode #viewCountdown .cd-card > *:not(#tvCdStage):not(.auto-bar-wrap),
+    body.tv-mode #viewGame .card > *:not(#tvGameStage):not(#hostControls):not(#revealAutoWrap),
+    body.tv-mode #viewWinners .winners-card > *:not(#tvWinnersStage):not(#winAutoWrap):not(#winHostControls) {
+      display: none !important;
+    }
+    body.tv-mode #viewCountdown .cd-card,
+    body.tv-mode #viewGame .card,
+    body.tv-mode #viewWinners .winners-card {
+      padding: 12px 14px !important;
+      min-height: 0 !important;
+      aspect-ratio: auto !important;
+      background: var(--card) !important;
+      background-image: none !important;
+    }
+    .tv-phase-stage-box {
+      display: none;
+    }
+    body.tv-mode .tv-phase-stage-box {
+      display: block;
+    }
+
+    /* Local "Vis spørgsmål" toggle button for players in the back */
+    .local-show-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 0 auto 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      color: #a5f3fc;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .local-show-btn:hover { background: rgba(34, 211, 238, 0.24); }
   </style>
 </head>
 <body>
@@ -1512,6 +1698,8 @@
 
         <div id="gameBanner" class="banner" style="display:none;"></div>
 
+        <div id="tvGameStage" class="tv-phase-stage-box"></div>
+        <div style="text-align:center;"><button type="button" id="btnLocalShowText" class="local-show-btn" style="display:none;"></button></div>
         <div class="q-text" id="qText">Spørgsmål...</div>
 
         <div class="ans-grid" id="ansGrid"></div>
@@ -1535,6 +1723,7 @@
     <!-- WINNERS VIEW (ALL WHO ANSWERED CORRECTLY) -->
     <section class="view" id="viewWinners">
       <div class="card winners-card" id="winnersCard">
+        <div id="tvWinnersStage" class="tv-phase-stage-box"></div>
         <div>
           <div class="q-meta">
             <span class="pill" id="winCounter">1 / 10</span>
@@ -1565,6 +1754,7 @@
     <!-- COUNTDOWN VIEW (3-2-1) -->
     <section class="view" id="viewCountdown">
       <div class="card cd-card">
+        <div id="tvCdStage" class="tv-phase-stage-box"></div>
         <span class="pill" id="cdCounter">1 / 10</span>
         <div class="muted mt-12" id="cdLabel" style="font-size:0.86rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;">Klar til næste</div>
         <div class="cd-cat" id="cdCategory">Kategori</div>
@@ -1841,7 +2031,11 @@
       scan_to_join: 'Scan for at deltage',
       tv_room_lbl: 'RUM',
       tv_on: '📺 16:9 TV-tilstand slået til',
-      tv_off: '📱 Mobil-tilstand slået til'
+      tv_off: '📱 Mobil-tilstand slået til',
+      show_q_local: '👁️ Vis spørgsmål på min mobil',
+      hide_q_local: '🙈 Skjul spørgsmål',
+      swap_in_lbl: '↑ #{from}→#{to}',
+      swap_out_lbl: '↓ #{from}→#{to}'
     },
     en: {
       hero_title: 'Ready for a quiz?',
@@ -1952,7 +2146,11 @@
       scan_to_join: 'Scan to join',
       tv_room_lbl: 'ROOM',
       tv_on: '📺 16:9 TV mode enabled',
-      tv_off: '📱 Mobile mode enabled'
+      tv_off: '📱 Mobile mode enabled',
+      show_q_local: '👁️ Show question on my phone',
+      hide_q_local: '🙈 Hide question',
+      swap_in_lbl: '↑ #{from}→#{to}',
+      swap_out_lbl: '↓ #{from}→#{to}'
     },
     vi: {
       hero_title: 'Sẵn sàng đố vui?',
@@ -2063,7 +2261,11 @@
       scan_to_join: 'Quét để tham gia',
       tv_room_lbl: 'PHÒNG',
       tv_on: '📺 Đã bật chế độ TV 16:9',
-      tv_off: '📱 Đã bật chế độ điện thoại'
+      tv_off: '📱 Đã bật chế độ điện thoại',
+      show_q_local: '👁️ Hiện câu hỏi trên máy tôi',
+      hide_q_local: '🙈 Ẩn câu hỏi',
+      swap_in_lbl: '↑ #{from}→#{to}',
+      swap_out_lbl: '↓ #{from}→#{to}'
     }
   };
 
@@ -2712,6 +2914,12 @@
   // =========================================================
 
   let tvManualOverride = null; // null = auto, true = force on, false = force off
+  let localShowTextOverride = false;
+  let prevTop20Ranks = {}; // id -> rank (1-based) for #21 <-> #20 swap animation
+  let lastSwapKey = '';
+  let swapInMap = {};  // id -> { from, to }
+  let swapOutMap = {}; // id -> { from, to }
+  let tvAnsRevealTimer = null;
 
   function isTvMode() {
     if (role !== 'host') return false;
@@ -2735,14 +2943,46 @@
       else if (gameState.phase === 'leaderboard') renderLeaderboard();
       else if (gameState.phase === 'podium') renderPodium();
       else if (gameState.phase === 'winners') renderWinners();
+      else if (gameState.phase === 'countdown') renderCountdown();
+      else if (gameState.phase === 'question' || gameState.phase === 'reveal') renderQuestionScreen();
     }
   }
 
   function renderTv20Stage(containerId, opts = {}) {
     const box = $(containerId);
     if (!box) return;
-    const viewMode = opts.mode || 'lobby'; // 'lobby' | 'leaderboard' | 'podium'
+    const viewMode = opts.mode || 'lobby'; // 'lobby' | 'countdown' | 'question' | 'reveal' | 'winners' | 'leaderboard' | 'podium'
     const list = sortedPlayers();
+
+    // Detect #21 <-> #20 swaps when entering leaderboard
+    if (viewMode === 'leaderboard' && gameState) {
+      const sk = `lb_${gameState.qIndex}`;
+      if (lastSwapKey !== sk) {
+        lastSwapKey = sk;
+        swapInMap = {};
+        swapOutMap = {};
+        const prevKeys = Object.keys(prevTop20Ranks);
+        if (prevKeys.length > 0) {
+          list.forEach((p, idx) => {
+            const newRank = idx + 1;
+            const oldRank = prevTop20Ranks[p.id];
+            if (newRank <= 20 && oldRank && oldRank > 20) {
+              swapInMap[p.id] = { from: oldRank, to: newRank };
+            } else if (newRank > 20 && oldRank && oldRank <= 20) {
+              swapOutMap[p.id] = { from: oldRank, to: newRank };
+            }
+          });
+        }
+        const nextMap = {};
+        list.forEach((p, idx) => { nextMap[p.id] = idx + 1; });
+        prevTop20Ranks = nextMap;
+      }
+    } else if (viewMode === 'lobby') {
+      prevTop20Ranks = {};
+      lastSwapKey = '';
+      swapInMap = {};
+      swapOutMap = {};
+    }
 
     if (!seenStagePlayers[containerId]) seenStagePlayers[containerId] = new Set();
     const seen = seenStagePlayers[containerId];
@@ -2754,7 +2994,8 @@
 
     // 1. Curved LED Screen Header
     const led = document.createElement('div');
-    led.className = 'tv-led' + (viewMode === 'lobby' ? ' lobby' : '');
+    const isQPhase = viewMode === 'question' || viewMode === 'reveal';
+    led.className = 'tv-led' + (viewMode === 'lobby' ? ' lobby' : '') + (isQPhase ? ' tv-led-phase-q' : '');
 
     if (viewMode === 'lobby') {
       const joinUrl = `${location.origin}${location.pathname}?code=${roomCode}`;
@@ -2794,6 +3035,56 @@
         navigator.clipboard?.writeText(joinUrl).then(() => toast(t('link_copied'))).catch(() => toast(joinUrl));
       };
       led.appendChild(info);
+    } else if (viewMode === 'countdown') {
+      const st = gameState || {};
+      const info = document.createElement('div');
+      info.className = 'tv-led-info';
+      info.innerHTML = `
+        <div class="tv-led-sub" style="margin-top:0;color:#22d3ee;">${escHtml(catLabel(st.nextCategory || ''))} • ${(st.qIndex || 0) + 1} / ${st.totalQ || 10}</div>
+        <div class="tv-led-cd-num" id="tvCdNum">${escHtml(String(opts.cdNum || 3))}</div>
+      `;
+      led.appendChild(info);
+    } else if (isQPhase && gameState) {
+      const st = gameState;
+      const rq = resolveQuestion(st.question);
+      const isReveal = viewMode === 'reveal';
+      const delayAns = !isReveal && opts.delayAnswers;
+      led.innerHTML = `
+        <div class="tv-led-qtop">
+          <span class="tv-led-qpill">${(st.qIndex || 0) + 1} / ${st.totalQ || 10} • ${escHtml(rq.category)}</span>
+          <span class="tv-led-qpill" id="tvLedTimerTxt">${isReveal ? '✓' : Math.ceil((st.duration || 20)) + 's'}</span>
+        </div>
+        <div class="tv-led-qtext">${escHtml(rq.q)}</div>
+        <div class="tv-led-timer"><div class="tv-led-timer-bar" id="tvLedTimerBar"></div></div>
+        <div class="tv-led-ans-grid${delayAns ? ' delayed-hide' : ''}" id="tvLedAnsGrid">
+          ${rq.options.map((opt, i) => {
+            let cls = `tv-led-ans a${i}`;
+            if (isReveal) cls += (i === st.correctIndex ? ' correct' : ' dim');
+            return `<div class="${cls}"><span>${SHAPES[i]}</span><span>${escHtml(opt)}</span></div>`;
+          }).join('')}
+        </div>
+      `;
+      if (delayAns) {
+        clearTimeout(tvAnsRevealTimer);
+        tvAnsRevealTimer = setTimeout(() => {
+          const g = $('tvLedAnsGrid');
+          if (g) g.classList.remove('delayed-hide');
+        }, 1400);
+      }
+    } else if (viewMode === 'winners' && gameState) {
+      const st = gameState;
+      const rq = resolveQuestion(st.question);
+      const winners = list.filter(p => p.lastCorrect === true);
+      const cIdx = st.correctIndex ?? 0;
+      const info = document.createElement('div');
+      info.className = 'tv-led-info';
+      info.innerHTML = `
+        <div class="tv-led-title" style="font-size:3.2cqw;">${winners.length > 0 ? escHtml(t('win_title', { n: winners.length })) : escHtml(t('no_one_correct'))}</div>
+        <div class="tv-led-sub">
+          <span class="tv-led-code" style="font-size:1.55cqw;letter-spacing:0.04em;border-color:#6ee7b7;color:#a7f3d0;">${SHAPES[cIdx]} ${escHtml(rq.options[cIdx] || '')}</span>
+        </div>
+      `;
+      led.appendChild(info);
     } else if (viewMode === 'leaderboard') {
       const st = gameState || {};
       const info = document.createElement('div');
@@ -2815,8 +3106,7 @@
     }
     stage.appendChild(led);
 
-    // 2. 20 Fixed Podium Stands (10 back row on upper tier, 10 front row on lower tier)
-    // In leaderboard/podium, rank #1 sits dead center of back row, #2 left, #3 right, etc.
+    // 2. 20 Fixed Podium Stands (9 back row on upper tier, 11 front row on lower tier)
     const backOrder = viewMode === 'lobby'
       ? [0, 1, 2, 3, 4, 5, 6, 7, 8]
       : [8, 6, 4, 2, 0, 1, 3, 5, 7];
@@ -2830,31 +3120,47 @@
     const frontX = [14, 21.2, 28.4, 35.6, 42.8, 50, 57.2, 64.4, 71.6, 78.8, 86];
     const frontArc = [8.0, 9.2, 10.1, 10.7, 11.1, 11.3, 11.1, 10.7, 10.1, 9.2, 8.0];
 
+    const showRankStyle = viewMode === 'leaderboard' || viewMode === 'podium';
+    const showResultStyle = viewMode === 'reveal' || viewMode === 'winners';
+
     function buildSlot(playerIdx, posIdx, isBack) {
       const p = list[playerIdx];
       const rankNum = playerIdx + 1;
       const slot = document.createElement('div');
       let cls = `tv-slot ${isBack ? 'row-back' : 'row-front'} tone-${posIdx % 4}`;
+      let swapBadgeHtml = '';
       if (!p) {
         cls += ' empty';
       } else {
-        if (!seen.has(p.id)) {
+        if (viewMode === 'lobby' && !seen.has(p.id)) {
           cls += ' joined';
           seen.add(p.id);
         }
-        if (viewMode !== 'lobby') {
+        if (viewMode === 'leaderboard' && swapInMap[p.id]) {
+          cls += ' swap-in';
+          const sw = swapInMap[p.id];
+          swapBadgeHtml = `<div class="tv-swap-badge up">${escHtml(t('swap_in_lbl', { from: sw.from, to: sw.to }))}</div>`;
+        }
+        if (showRankStyle) {
           if (rankNum === 1) cls += ' rank-1';
           else if (rankNum === 2) cls += ' rank-2';
           else if (rankNum === 3) cls += ' rank-3';
+        }
+        if (viewMode === 'question' && currentAnswers && currentAnswers[p.id] !== undefined) {
+          cls += ' answered';
+        }
+        if (showResultStyle) {
+          if (p.lastCorrect === true) cls += ' correct';
+          else if (p.lastCorrect === false) cls += ' wrong';
         }
       }
       slot.className = cls;
       slot.style.left = (isBack ? backX[posIdx] : frontX[posIdx]) + '%';
       let bot = isBack ? backArc[posIdx] : frontArc[posIdx];
-      if (p && viewMode !== 'lobby' && rankNum === 1) bot += 2.2;
+      if (p && showRankStyle && rankNum === 1) bot += 2.2;
       slot.style.bottom = bot + '%';
 
-      const showCrown = p && viewMode !== 'lobby' && rankNum === 1;
+      const showCrown = p && showRankStyle && rankNum === 1;
       const avContent = p ? avatarHtml(p.avatar) : '—';
       const nameText = p ? p.name : '—';
       let metaText = '—';
@@ -2864,13 +3170,14 @@
           metaText = `#${rankNum}`;
         } else {
           metaText = `#${rankNum} • ${p.score || 0}`;
-          if (viewMode === 'leaderboard' && p.lastPoints > 0) {
+          if ((viewMode === 'leaderboard' || showResultStyle) && p.lastPoints > 0) {
             deltaHtml = `<div class="tv-slot-delta">+${p.lastPoints}</div>`;
           }
         }
       }
 
       slot.innerHTML = `
+        ${swapBadgeHtml}
         ${showCrown ? '<div class="tv-slot-crown">👑</div>' : ''}
         <div class="tv-slot-av">${avContent}</div>
         <div class="tv-slot-desk">
@@ -2899,8 +3206,10 @@
       benchBar.appendChild(lbl);
       bench.forEach((p, i) => {
         const chip = document.createElement('span');
-        chip.className = 'bench-chip';
-        chip.innerHTML = `#${i + 21} ${avatarHtml(p.avatar, 20)} ${escHtml(p.name)}${viewMode !== 'lobby' ? ` (${p.score || 0})` : ''}`;
+        const swOut = viewMode === 'leaderboard' ? swapOutMap[p.id] : null;
+        chip.className = 'bench-chip' + (swOut ? ' swap-out' : '');
+        const outBadge = swOut ? ` ${escHtml(t('swap_out_lbl', { from: swOut.from, to: swOut.to }))}` : '';
+        chip.innerHTML = `#${i + 21} ${avatarHtml(p.avatar, 20)} ${escHtml(p.name)}${viewMode !== 'lobby' ? ` (${p.score || 0})` : ''}${outBadge}`;
         benchBar.appendChild(chip);
       });
       wrap.appendChild(benchBar);
@@ -2909,7 +3218,6 @@
     box.innerHTML = '';
     box.appendChild(wrap);
   }
-
   function renderTop9Stage(containerId, opts = {}) {
     const box = $(containerId);
     if (!box) return;
@@ -3700,6 +4008,7 @@
       .filter(p => p.lastCorrect === true)
       .sort((a, b) => (b.lastPoints || 0) - (a.lastPoints || 0) || (b.score || 0) - (a.score || 0));
 
+    if (isTvMode()) renderTv20Stage('tvWinnersStage', { mode: 'winners' });
     $('winCounter').textContent = `${st.qIndex + 1} / ${st.totalQ}`;
     $('winCountPill').textContent = t('winners_count', { n: winners.length });
 
@@ -3770,6 +4079,7 @@
     $('cdCounter').textContent = `${st.qIndex + 1} / ${st.totalQ}`;
     $('cdLabel').textContent = t('cd_ready');
     $('cdCategory').textContent = catLabel(st.nextCategory || '');
+    if (isTvMode()) renderTv20Stage('tvCdStage', { mode: 'countdown', cdNum: 3 });
     const dur = st.autoDuration || 3000;
     const stepMs = dur / 3;
 
@@ -3782,6 +4092,13 @@
         el.style.animation = 'none';
         void el.offsetWidth;
         el.style.animation = '';
+        const tvCd = $('tvCdNum');
+        if (tvCd) {
+          tvCd.textContent = String(n);
+          tvCd.style.animation = 'none';
+          void tvCd.offsetWidth;
+          tvCd.style.animation = '';
+        }
         if (!st.paused) sfxCountdown(n);
       }
     }
@@ -3914,6 +4231,13 @@
       const bar = $('qTimerBar');
       bar.style.width = pct + '%';
       bar.classList.toggle('low', remSec <= 5);
+      const tvTb = $('tvLedTimerBar');
+      if (tvTb) {
+        tvTb.style.width = pct + '%';
+        tvTb.classList.toggle('low', remSec <= 5);
+      }
+      const tvTt = $('tvLedTimerTxt');
+      if (tvTt) tvTt.textContent = remSec + 's';
       if (remSec <= 5 && remSec > 0 && remSec !== lastTickSec) {
         lastTickSec = remSec;
         sfxTick();
@@ -3937,7 +4261,19 @@
     const isReveal = st.phase === 'reveal';
     const isPlayingHost = role === 'host' && $('chkHostPlay').checked;
     const isParticipant = role === 'player' || isPlayingHost;
-    const showText = role === 'host' || st.showOnMobile;
+    const showText = role === 'host' || st.showOnMobile || localShowTextOverride;
+    const btnLocal = $('btnLocalShowText');
+    if (btnLocal) {
+      if (role === 'player' && !st.showOnMobile) {
+        btnLocal.style.display = 'inline-flex';
+        btnLocal.textContent = localShowTextOverride ? t('hide_q_local') : t('show_q_local');
+      } else {
+        btnLocal.style.display = 'none';
+      }
+    }
+    if (isTvMode()) {
+      renderTv20Stage('tvGameStage', { mode: isReveal ? 'reveal' : 'question', delayAnswers: !isReveal });
+    }
 
     const rq = resolveQuestion(st.question);
     updatePlayerBar();
@@ -4545,6 +4881,12 @@
       _tvResizeTm = setTimeout(() => updateTvMode(true), 120);
     });
     window.addEventListener('orientationchange', () => setTimeout(() => updateTvMode(true), 200));
+    if ($('btnLocalShowText')) {
+      $('btnLocalShowText').onclick = () => {
+        localShowTextOverride = !localShowTextOverride;
+        if (gameState && (gameState.phase === 'question' || gameState.phase === 'reveal')) renderQuestionScreen();
+      };
+    }
     $('btnMusic').onclick = () => {
       musicEnabled = !musicEnabled;
       updateMusicBtn();
