@@ -1205,9 +1205,12 @@
       margin-bottom: 18px;
     }
     body.tv-mode .q-text {
-      font-size: clamp(1.9rem, 3.1vw, 2.75rem);
-      margin: 22px 0 30px;
-      line-height: 1.25;
+      font-size: clamp(1.15rem, 2.15cqw, 2.25rem);
+      margin: 6px 0 12px;
+      line-height: 1.18;
+      max-height: 28%;
+      overflow-y: auto;
+      overflow-wrap: anywhere;
     }
     body.tv-mode .ans-grid {
       grid-template-columns: 1fr 1fr;
@@ -2003,7 +2006,7 @@
   </div>
 
   <button type="button" class="tv-fs-exit-btn" id="btnTvExitFs">✕ Fuldskærm</button>
-  <footer class="version-footer" id="versionFooter">QuizLive v21</footer>
+  <footer class="version-footer" id="versionFooter">QuizLive v22</footer>
   <div class="toast" id="toast"></div>
 
 <script>
@@ -5033,8 +5036,10 @@
       document.addEventListener('fullscreenchange', () => {
         const isFs = !!document.fullscreenElement;
         document.body.classList.toggle('tv-fullscreen', isFs && isTvMode());
-        if (!isFs && role === 'host' && tvManualOverride === true) {
+        if (!isFs && role === 'host') {
           document.body.classList.remove('tv-fullscreen');
+          if (tvManualOverride === true) tvManualOverride = false;
+          updateTvMode(false);
         }
       });
       if ($('btnTvStartGame')) {
@@ -5045,6 +5050,7 @@
         $('btnTvExitFs').onclick = async () => {
           tvManualOverride = false;
           document.body.classList.remove('tv-fullscreen');
+          document.body.classList.remove('tv-mode');
           updateTvMode(false);
           try {
             if (document.fullscreenElement && document.exitFullscreen) {
