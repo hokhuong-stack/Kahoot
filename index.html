@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>QuizLive — Multiplayer Quiz</title>
+  <title>QuizLive — Multiplayer Quiz (v30)</title>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -76,6 +76,17 @@
       background: linear-gradient(135deg, #7c5cff, #22d3ee);
       display: grid; place-items: center; font-size: 1rem;
       box-shadow: 0 4px 14px var(--accent-glow);
+    }
+    .brand-ver {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.32);
+      padding: 1px 6px;
+      border-radius: 999px;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
     }
     .top-actions { display: flex; align-items: center; gap: 6px; }
     .icon-btn {
@@ -1594,14 +1605,14 @@
     .lb-pod-top.r2 { left: 19%; bottom: 37.5%; width: 24%; }
     .lb-pod-top.r3 { left: 81%; bottom: 34.5%; width: 24%; }
     .lb-pod-top.r2 .lb-pod-av, .lb-pod-top.r3 .lb-pod-av { font-size: 2.45rem; }
-    .lb-pod-plate.r1 { left: 50%; top: 64.5%; min-width: 72px; }
+    
     .lb-pod-plate.r2 { left: 18.5%; top: 66.2%; min-width: 68px; background: rgba(15, 23, 42, 0.9); border-color: rgba(226, 232, 240, 0.78); }
     .lb-pod-plate.r3 { left: 81.5%; top: 68.0%; min-width: 68px; background: rgba(28, 25, 23, 0.9); border-color: rgba(251, 146, 60, 0.78); }
-    .lb-pod-plate.r2 .lb-pod-rank { color: #e2e8f0; }
-    .lb-pod-plate.r3 .lb-pod-rank { color: #fdba74; }
-    .crying-card { bottom: 3.5%; width: 31%; }
-    .crying-card.c1 { left: 18%; }
-    .crying-card.c2 { left: 82%; }
+    
+    
+    
+    
+    
 
     /* v21: Landscape/TV framing without breaking touch targets or hiding controls */
     .tv-fs-start-bar {
@@ -1709,21 +1720,7 @@
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
     }
 
-    .version-footer {
-      text-align: center;
-      margin: 18px auto 12px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      opacity: 0.75;
-    }
-    body.tv-mode .version-footer,
-    body.tv-mode:fullscreen .version-footer {
-      display: none;
-    }
-  
-    /* TV large icon-only side buttons */
+    body.tv-mode /* TV large icon-only side buttons */
     body.tv-mode .tv-side-btn {
       position: fixed;
       top: 50%;
@@ -1833,6 +1830,7 @@
     <div class="brand" id="btnHome" title="Til forsiden">
       <div class="brand-badge">⚡</div>
       <span>QuizLive</span>
+      <span class="brand-ver" id="brandVer">v30</span>
     </div>
     <div class="top-actions">
       <select id="langSelect" class="lang-select" aria-label="Sprog / Language">
@@ -2234,7 +2232,7 @@
   </div>
 
   <button type="button" class="tv-fs-exit-btn" id="btnTvExitFs" title="Luk fuldskærm">✕ Fuldskærm</button>
-  <footer class="version-footer" id="versionFooter">QuizLive v29</footer>
+  
   <div class="toast" id="toast"></div>
 
 <script>
@@ -5632,5 +5630,6 @@
     </script>
 
 
+<script>window.QUIZLIVE_VERSION = "v30";</script>
 </body>
 </html>
