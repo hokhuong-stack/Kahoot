@@ -6,7 +6,6 @@
   <title>QuizLive — Multiplayer Quiz</title>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
     :root {
       --bg: #090714;
@@ -225,29 +224,6 @@
     .btn-danger { background: rgba(239,68,68,0.16); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
     .btn-sm { padding: 8px 12px; font-size: 0.84rem; border-radius: 10px; }
 
-    /* Mode segmented switch */
-    .seg {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-      background: rgba(10, 8, 20, 0.7);
-      padding: 5px; border-radius: 14px;
-      border: 1px solid var(--border);
-    }
-    .seg-btn {
-      padding: 9px 8px; border-radius: 10px;
-      font-weight: 700; font-size: 0.86rem;
-      color: var(--muted); transition: all .15s;
-      display: flex; align-items: center; justify-content: center; gap: 6px;
-    }
-    .seg-btn.active {
-      background: var(--accent); color: #fff;
-      box-shadow: 0 4px 12px var(--accent-glow);
-    }
-    .dot {
-      width: 8px; height: 8px; border-radius: 50%; display: inline-block;
-      background: var(--ok);
-    }
-    .dot.off { background: #64748b; }
-
     /* Avatar grid (14 Zodiac stickers, centered rows) */
     .avatar-grid {
       display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
@@ -400,6 +376,10 @@
     @keyframes spotIn {
       0% { opacity: 0; transform: translateY(-16px) scale(0.88); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes spotInCenter {
+      0% { opacity: 0; transform: translateX(-50%) translateY(-16px) scale(0.88); }
+      100% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
     }
     .podium-slot.rank-1 {
       transform: translateY(-6px);
@@ -622,7 +602,7 @@
     .size-sm .win-pts { font-size: 0.64rem; }
 
     .size-xs .win-item { padding: 5px 2px 4px; border-radius: 9px; }
-    .size-xs .win-av { font-size: 1.35rem; }
+    .size-xs .win-av { font-size: 1.85rem; }
     .size-xs .win-name { font-size: 0.6rem; }
     .size-xs .win-pts { font-size: 0.56rem; }
 
@@ -653,7 +633,7 @@
       display: flex; flex-direction: column; align-items: center;
       text-align: center;
       width: 28%;
-      animation: spotIn .45s cubic-bezier(.22, 1.3, .36, 1) both;
+      animation: spotInCenter .45s cubic-bezier(.22, 1.3, .36, 1) both;
       z-index: 3;
     }
     .lb-pod-top.r1 { left: 50%; bottom: 41.2%; }
@@ -850,24 +830,6 @@
     .lb-sub { font-size: 0.76rem; color: var(--muted); }
     .lb-score { font-weight: 900; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
 
-    /* Podium */
-    .podium {
-      display: flex; align-items: flex-end; justify-content: center; gap: 8px;
-      margin: 20px 0 16px; min-height: 210px;
-    }
-    .pod-col { flex: 1; max-width: 130px; text-align: center; }
-    .pod-av { font-size: 2.5rem; line-height: 1.1; }
-    .pod-name { font-weight: 800; font-size: 0.9rem; margin: 4px 0 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .pod-pts { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; font-weight: 700; }
-    .pod-bar {
-      border-radius: 14px 14px 6px 6px;
-      font-weight: 900; font-size: 1.4rem;
-      display: grid; place-items: center; color: rgba(255,255,255,0.92);
-    }
-    .pod-1 { height: 116px; background: linear-gradient(180deg, #f59e0b, #b45309); }
-    .pod-2 { height: 86px; background: linear-gradient(180deg, #94a3b8, #475569); }
-    .pod-3 { height: 64px; background: linear-gradient(180deg, #d97706, #78350f); }
-
     /* Modal */
     .modal-bg {
       position: fixed; inset: 0; z-index: 200;
@@ -972,19 +934,6 @@
       </div>
 
       <div class="card">
-        <span class="label">Netværk</span>
-        <div class="seg" id="modeSwitch">
-          <button class="seg-btn active" data-mode="firebase">
-            <span class="dot" id="fbDot"></span> Firebase (5G)
-          </button>
-          <button class="seg-btn" data-mode="peer">
-            <span class="dot"></span> PeerJS (Wi-Fi)
-          </button>
-        </div>
-        <p class="muted mt-8" id="modeHint" style="margin-bottom:0;font-size:0.82rem;"></p>
-      </div>
-
-      <div class="card">
         <h2>Deltag i et spil</h2>
         <div class="mt-8">
           <label class="label" for="joinCode">Rumkode</label>
@@ -1011,6 +960,7 @@
         <div class="divider">ELLER</div>
 
         <button class="btn btn-secondary btn-block" id="btnCreate">👑 Opret nyt rum som vært</button>
+        <button class="btn btn-ok btn-block mt-8" id="btnResumeRoom" style="display:none;">🔄 Genoptag rum</button>
       </div>
     </section>
 
@@ -1022,7 +972,6 @@
           <div class="room-code" id="hostCode">----</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;">
-          <span class="pill" id="hostModePill">Firebase</span>
           <button class="btn btn-secondary btn-sm" id="btnCopyLink">🔗 Kopiér link</button>
         </div>
       </div>
@@ -1395,19 +1344,14 @@
     avatar: 'quizlive_avatar',
     year: 'quizlive_year',
     sound: 'quizlive_sound',
-    lang: 'quizlive_lang'
+    lang: 'quizlive_lang',
+    hostSession: 'quizlive_host_session'
   };
 
   const I18N = {
     da: {
       hero_title: 'Klar til quiz?',
       hero_stats: '{total}+ spørgsmål + uendelig hovedregning • {cats} kategorier',
-      net_label: 'Netværk',
-      mode_fb: 'Firebase (5G)',
-      mode_peer: 'PeerJS (Wi-Fi)',
-      hint_fb_ok: 'Firebase er klar — virker stabilt på tværs af 5G, 4G og Wi-Fi.',
-      hint_fb_missing: 'Firebase mangler konfiguration. Tryk på ⚙️ for at opsætte det.',
-      hint_peer: 'PeerJS er bedst når alle er på samme Wi-Fi eller hotspot.',
       join_title: 'Deltag i et spil',
       room_code: 'Rumkode',
       your_name: 'Dit navn',
@@ -1508,17 +1452,13 @@
       btn_resume: '▶ Fortsæt',
       btn_skip: 'Spring over →',
       cd_ready: 'Klar til næste',
-      new_leader: '👑 Ny #1! {av} {name} tager føringen!'
+      new_leader: '👑 Ny #1! {av} {name} tager føringen!',
+      btn_resume_room: '🔄 Genoptag rum {code}',
+      loading_qs: 'Indlæser spørgsmål...'
     },
     en: {
       hero_title: 'Ready for a quiz?',
       hero_stats: '{total}+ questions + infinite mental math • {cats} categories',
-      net_label: 'Network',
-      mode_fb: 'Firebase (5G)',
-      mode_peer: 'PeerJS (Wi-Fi)',
-      hint_fb_ok: 'Firebase is ready — works reliably across 5G, 4G and Wi-Fi.',
-      hint_fb_missing: 'Firebase config is missing. Tap ⚙️ to set it up.',
-      hint_peer: 'PeerJS works best when everyone is on the same Wi-Fi or hotspot.',
       join_title: 'Join a game',
       room_code: 'Room code',
       your_name: 'Your name',
@@ -1619,17 +1559,13 @@
       btn_resume: '▶ Resume',
       btn_skip: 'Skip →',
       cd_ready: 'Get ready',
-      new_leader: '👑 New #1! {av} {name} takes the lead!'
+      new_leader: '👑 New #1! {av} {name} takes the lead!',
+      btn_resume_room: '🔄 Resume room {code}',
+      loading_qs: 'Loading questions...'
     },
     vi: {
       hero_title: 'Sẵn sàng đố vui?',
       hero_stats: '{total}+ câu hỏi + tính nhẩm vô hạn • {cats} chủ đề',
-      net_label: 'Mạng',
-      mode_fb: 'Firebase (5G)',
-      mode_peer: 'PeerJS (Wi-Fi)',
-      hint_fb_ok: 'Firebase đã sẵn sàng — chạy ổn định trên 5G, 4G và Wi-Fi.',
-      hint_fb_missing: 'Thiếu cấu hình Firebase. Nhấn ⚙️ để thiết lập.',
-      hint_peer: 'PeerJS tốt nhất khi mọi người dùng chung Wi-Fi hoặc điểm phát sóng.',
       join_title: 'Tham gia trò chơi',
       room_code: 'Mã phòng',
       your_name: 'Tên của bạn',
@@ -1730,7 +1666,9 @@
       btn_resume: '▶ Tiếp tục',
       btn_skip: 'Bỏ qua →',
       cd_ready: 'Chuẩn bị câu tiếp',
-      new_leader: '👑 #1 mới! {av} {name} vươn lên dẫn đầu!'
+      new_leader: '👑 #1 mới! {av} {name} vươn lên dẫn đầu!',
+      btn_resume_room: '🔄 Tiếp tục phòng {code}',
+      loading_qs: 'Đang tải câu hỏi...'
     }
   };
 
@@ -2032,14 +1970,23 @@
 
   function ensureAudio() {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
+    if (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted') {
+      audioCtx.resume().catch(() => {});
+    }
     return audioCtx;
   }
 
   function unlockAudio() {
-    try { ensureAudio(); } catch {}
-    window.removeEventListener('pointerdown', unlockAudio);
-    window.removeEventListener('touchstart', unlockAudio);
+    try {
+      if (audioCtx && (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted')) {
+        audioCtx.resume().catch(() => {});
+      } else if (!audioCtx && soundOn) {
+        ensureAudio();
+      }
+      if (soundOn && musicEnabled && gameState && gameState.phase === 'question' && !musicTimer) {
+        startMusic();
+      }
+    } catch {}
   }
   window.addEventListener('pointerdown', unlockAudio, { passive: true });
   window.addEventListener('touchstart', unlockAudio, { passive: true });
@@ -2205,7 +2152,6 @@
   const $ = id => document.getElementById(id);
   let customQuestions = [];
   let externalQuestions = [];
-  let mode = 'firebase';
   let role = null;
   let roomCode = '';
   let myId = 'p_' + Math.random().toString(36).slice(2, 10);
@@ -2231,6 +2177,28 @@
   let prevLeaderId = null;
   let lastEffectsKey = '';
   let isRevealing = false;
+  let isStarting = false;
+  let resumeRoomCode = '';
+
+  function saveHostSession() {
+    if (role !== 'host' || !roomCode) return;
+    try {
+      localStorage.setItem(LS.hostSession, JSON.stringify({
+        code: roomCode,
+        myId,
+        deck,
+        hostPlay: !!($('chkHostPlay') && $('chkHostPlay').checked),
+        hostName: ($('hostName') && $('hostName').value) || 'Vært',
+        hostAvatar,
+        savedAt: Date.now()
+      }));
+    } catch {}
+  }
+  function clearHostSession() {
+    try { localStorage.removeItem(LS.hostSession); } catch {}
+    resumeRoomCode = '';
+    if ($('btnResumeRoom')) $('btnResumeRoom').style.display = 'none';
+  }
 
   const TEMPOS = {
     fast:   { flash: 1000, winners: 4500, leaderboard: 5000, countdown: 2700 },
@@ -2253,9 +2221,6 @@
   let fbApp = null;
   let fbDb = null;
   let fbListeners = [];
-  let peer = null;
-  let peerConns = {};
-  let hostConn = null;
 
   function getActiveFbConfig() {
     try {
@@ -2328,7 +2293,7 @@
 
   function refreshStats() {
     if (!daLoaded && !daLoadFailed && BUILTIN_QUESTIONS.length === 0) {
-      $('heroStats').textContent = 'Indlæser spørgsmål...';
+      $('heroStats').textContent = t('loading_qs');
       return;
     }
     const staticCount = BUILTIN_QUESTIONS.length + externalQuestions.length + customQuestions.length;
@@ -2493,7 +2458,7 @@
     return { primary: base, alt: null };
   }
 
-  function applyYearToAvatars(inputId, containerId, hintId, onSelect) {
+  function applyYearToAvatars(inputId, containerId, hintId, onSelect, updateSelection = true) {
     const inp = $(inputId);
     const box = $(containerId);
     const hint = $(hintId);
@@ -2513,14 +2478,20 @@
       return;
     }
     const { primary, alt } = zodiacFromYear(y);
-    onSelect(primary);
     let primaryBtn = null;
+    if (updateSelection) {
+      onSelect(primary);
+    }
     box.querySelectorAll('.avatar-btn').forEach(x => {
       const av = x.dataset.av;
-      const isP = av === primary;
-      x.classList.toggle('selected', isP);
-      if (isP) primaryBtn = x;
-      if (alt && av === alt) x.classList.add('alt-match');
+      if (updateSelection) {
+        const isP = av === primary;
+        x.classList.toggle('selected', isP);
+        if (isP) primaryBtn = x;
+      }
+      if (alt && (av === alt || av === primary) && !x.classList.contains('selected')) {
+        x.classList.add('alt-match');
+      }
     });
     if (hint) {
       if (alt) {
@@ -2560,19 +2531,6 @@
     });
   }
 
-  function updateModeUI() {
-    const ok = hasFbConfig();
-    $('fbDot').className = 'dot' + (ok ? '' : ' off');
-    document.querySelectorAll('#modeSwitch .seg-btn').forEach(b => {
-      b.classList.toggle('active', b.dataset.mode === mode);
-    });
-    if (mode === 'firebase') {
-      $('modeHint').textContent = ok ? t('hint_fb_ok') : t('hint_fb_missing');
-    } else {
-      $('modeHint').textContent = t('hint_peer');
-    }
-  }
-
   // =========================================================
   // NETWORK CLEANUP
   // =========================================================
@@ -2584,14 +2542,13 @@
     stopMusic();
     fbListeners.forEach(([ref, evt, fn]) => { try { ref.off(evt, fn); } catch {} });
     fbListeners = [];
-    if (role === 'host' && mode === 'firebase' && fbDb && roomCode) {
+    if (role === 'host' && fbDb && roomCode) {
       try {
-        const rRef = fbDb.ref(`quizlive/rooms/${roomCode}`);
-        rRef.onDisconnect().cancel();
-        rRef.remove();
+        fbDb.ref(`quizlive/rooms/${roomCode}`).remove();
       } catch {}
+      clearHostSession();
     }
-    if (role === 'player' && mode === 'firebase' && fbDb && roomCode) {
+    if (role === 'player' && fbDb && roomCode) {
       try {
         const pRef = fbDb.ref(`quizlive/rooms/${roomCode}/players/${myId}`);
         pRef.onDisconnect().cancel();
@@ -2599,10 +2556,6 @@
         else pRef.update({ online: false });
       } catch {}
     }
-    Object.values(peerConns).forEach(c => { try { c.close(); } catch {} });
-    peerConns = {};
-    if (hostConn) { try { hostConn.close(); } catch {} hostConn = null; }
-    if (peer) { try { peer.destroy(); } catch {} peer = null; }
     role = null; roomCode = ''; players = {}; gameState = null; myChoice = null; lastRevealSfxIdx = -1; prevLeaderId = null; lastEffectsKey = ''; lastCdNum = -1; isRevealing = false;
     Object.keys(seenStagePlayers).forEach(k => delete seenStagePlayers[k]);
   }
@@ -2624,7 +2577,7 @@
   // =========================================================
   async function createRoom() {
     disconnectAll();
-    if (mode === 'firebase' && !initFirebase()) {
+    if (!initFirebase()) {
       toast('Firebase er ikke konfigureret');
       openModal('modalSettings');
       return;
@@ -2638,7 +2591,6 @@
     gameState = { phase: 'lobby', hostId: myId };
 
     $('hostCode').textContent = roomCode;
-    $('hostModePill').textContent = mode === 'firebase' ? '🔥 Firebase (5G)' : '📡 PeerJS (Wi-Fi)';
     if (daLoadFailed && BUILTIN_QUESTIONS.length === 0) {
       $('hostErr').className = 'banner banner-info mt-12';
       $('hostErr').textContent = t('qda_missing_lobby');
@@ -2656,89 +2608,27 @@
     updateHostLobbyPlayers();
     showView('viewHostLobby');
 
-    if (mode === 'firebase') {
-      const roomRef = fbDb.ref(`quizlive/rooms/${roomCode}`);
-      try {
-        await roomRef.set({ state: gameState, createdAt: Date.now() });
-        try { roomRef.onDisconnect().remove(); } catch {}
-      } catch (e) {
-        $('hostErr').className = 'banner banner-err mt-12';
-        $('hostErr').textContent = 'Kunne ikke oprette rum i Firebase. Tjek dine Rules i Firebase-konsollen.';
-        $('hostErr').style.display = 'block';
-        return;
-      }
-      fbOn(roomRef.child('players'), 'value', snap => {
-        players = snap.val() || {};
-        updateHostLobbyPlayers();
-        updateAnswerCounter();
-      });
-      fbOn(roomRef.child('answers'), 'value', snap => {
-        if (!gameState || gameState.phase !== 'question') return;
-        const all = snap.val() || {};
-        currentAnswers = all[gameState.qIndex] || {};
-        updateAnswerCounter();
-      });
-    } else {
-      $('lobbyStatus').textContent = 'Forbinder til PeerJS...';
-      peer = new Peer('quizlive-dk-' + roomCode);
-      peer.on('open', () => {
-        $('lobbyStatus').textContent = 'Klar! Del rumkoden';
-      });
-      peer.on('error', err => {
-        $('hostErr').className = 'banner banner-err mt-12';
-        $('hostErr').textContent = 'PeerJS-fejl: ' + (err.type || err.message);
-        $('hostErr').style.display = 'block';
-      });
-      peer.on('connection', conn => {
-        peerConns[conn.peer] = conn;
-        conn.on('data', msg => handlePeerHostMsg(conn, msg));
-        conn.on('close', () => {
-          delete peerConns[conn.peer];
-          if (players[conn.peer]) {
-            if (gameState && gameState.phase === 'lobby') {
-              delete players[conn.peer];
-              updateHostLobbyPlayers();
-            } else {
-              players[conn.peer].online = false;
-              updateAnswerCounter();
-            }
-            broadcastPeer({ type: 'players', players });
-          }
-        });
-      });
+    const roomRef = fbDb.ref(`quizlive/rooms/${roomCode}`);
+    try {
+      await roomRef.set({ state: gameState, createdAt: Date.now() });
+      saveHostSession();
+    } catch (e) {
+      $('hostErr').className = 'banner banner-err mt-12';
+      $('hostErr').textContent = 'Kunne ikke oprette rum i Firebase. Tjek dine Rules i Firebase-konsollen.';
+      $('hostErr').style.display = 'block';
+      return;
     }
-  }
-
-  function handlePeerHostMsg(conn, msg) {
-    if (!msg || !msg.type) return;
-    if (msg.type === 'join') {
-      if (gameState.phase !== 'lobby' && !players[conn.peer]) {
-        conn.send({ type: 'error', message: 'Spillet er allerede i gang.' });
-        return;
-      }
-      players[conn.peer] = {
-        name: String(msg.name || 'Spiller').slice(0, 18),
-        avatar: normAvatar(msg.avatar),
-        isHost: false,
-        score: players[conn.peer]?.score || 0,
-        streak: players[conn.peer]?.streak || 0,
-        lastPoints: 0,
-        lastCorrect: null,
-        online: true
-      };
+    fbOn(roomRef.child('players'), 'value', snap => {
+      players = snap.val() || {};
       updateHostLobbyPlayers();
-      conn.send({ type: 'joined', code: roomCode, id: conn.peer, players, state: gameState });
-      broadcastPeer({ type: 'players', players });
-    } else if (msg.type === 'answer') {
-      if (gameState.phase === 'question' && msg.qIndex === gameState.qIndex && !currentAnswers[conn.peer]) {
-        currentAnswers[conn.peer] = { choice: msg.choice, timeMs: msg.timeMs };
-        updateAnswerCounter();
-      }
-    }
-  }
-
-  function broadcastPeer(data) {
-    Object.values(peerConns).forEach(c => { try { if (c.open) c.send(data); } catch {} });
+      updateAnswerCounter();
+    });
+    fbOn(roomRef.child('answers'), 'value', snap => {
+      if (!gameState || gameState.phase !== 'question') return;
+      const all = snap.val() || {};
+      currentAnswers = { ...(all[gameState.qIndex] || {}), ...(currentAnswers[myId] ? { [myId]: currentAnswers[myId] } : {}) };
+      updateAnswerCounter();
+    });
   }
 
   function syncHostPlayer() {
@@ -2747,13 +2637,12 @@
     const name = ($('hostName').value || 'Vært').trim().slice(0, 18) || 'Vært';
     localStorage.setItem(LS.name, name);
     localStorage.setItem(LS.avatar, hostAvatar);
+    saveHostSession();
     if (playing) {
       const p = { name, avatar: hostAvatar, isHost: true, score: 0, streak: 0, lastPoints: 0, lastCorrect: null, online: true };
-      if (mode === 'firebase') fbDb.ref(`quizlive/rooms/${roomCode}/players/${myId}`).set(p);
-      else { players[myId] = p; updateHostLobbyPlayers(); broadcastPeer({ type: 'players', players }); }
+      fbDb.ref(`quizlive/rooms/${roomCode}/players/${myId}`).set(p);
     } else {
-      if (mode === 'firebase') fbDb.ref(`quizlive/rooms/${roomCode}/players/${myId}`).remove();
-      else { delete players[myId]; updateHostLobbyPlayers(); broadcastPeer({ type: 'players', players }); }
+      fbDb.ref(`quizlive/rooms/${roomCode}/players/${myId}`).remove();
     }
   }
 
@@ -2766,15 +2655,12 @@
 
   function pushState(st) {
     gameState = st;
-    if (mode === 'firebase') {
-      fbDb.ref(`quizlive/rooms/${roomCode}/state`).set(st);
-    } else {
-      broadcastPeer({ type: 'state', state: st });
-    }
+    fbDb.ref(`quizlive/rooms/${roomCode}/state`).set(st);
     renderState();
   }
 
   async function startGame() {
+    if (isStarting) return;
     $('hostErr').className = 'banner banner-err mt-12';
     $('hostErr').style.display = 'none';
     const cnt = Object.keys(players).length;
@@ -2789,49 +2675,53 @@
       return;
     }
 
-    if (!daLoaded) await loadDanishQuestions();
-    const onlyTr = $('chkOnlyTranslated') && $('chkOnlyTranslated').checked;
-    if (onlyTr) {
-      await Promise.all([loadTranslationFile('en'), loadTranslationFile('vi')]);
-    }
-    const taggedBuiltin = BUILTIN_QUESTIONS.map((q, _bi) => ({ ...q, _bi }));
-    let pool = [...taggedBuiltin, ...externalQuestions, ...customQuestions].filter(q => {
-      if (!selectedCats.has(q.category)) return false;
+    isStarting = true;
+    $('btnStartGame').disabled = true;
+    try {
+      if (!daLoaded) await loadDanishQuestions();
+      const onlyTr = $('chkOnlyTranslated') && $('chkOnlyTranslated').checked;
       if (onlyTr) {
-        if (q._bi === undefined) return false;
-        const k = String(q._bi);
-        return !!(qTranslations.en && qTranslations.en[k] && qTranslations.vi && qTranslations.vi[k]);
+        await Promise.all([loadTranslationFile('en'), loadTranslationFile('vi')]);
       }
-      return true;
-    });
-    const want = parseInt($('selCount').value, 10) || 10;
-    const genN = Math.max(25, want);
-    if (selectedCats.has('Hovedstæder')) pool = pool.concat(genCapitals(genN));
-    if (selectedCats.has('Verdens Flag')) pool = pool.concat(genFlags(genN));
-    if (selectedCats.has('Hovedregning')) pool = pool.concat(genMath(genN));
-    deck = shuffle(pool).slice(0, want).map(prepareQuestion);
-    if (deck.length === 0) {
-      $('hostErr').textContent = onlyTr ? t('err_no_tr') : 'Ingen spørgsmål i de valgte kategorier.';
-      $('hostErr').style.display = 'block';
-      return;
-    }
+      const taggedBuiltin = BUILTIN_QUESTIONS.map((q, _bi) => ({ ...q, _bi }));
+      let pool = [...taggedBuiltin, ...externalQuestions, ...customQuestions].filter(q => {
+        if (!selectedCats.has(q.category)) return false;
+        if (onlyTr) {
+          if (q._bi === undefined) return false;
+          const k = String(q._bi);
+          return !!(qTranslations.en && qTranslations.en[k] && qTranslations.vi && qTranslations.vi[k]);
+        }
+        return true;
+      });
+      const want = parseInt($('selCount').value, 10) || 10;
+      const genN = Math.max(25, want);
+      if (selectedCats.has('Hovedstæder')) pool = pool.concat(genCapitals(genN));
+      if (selectedCats.has('Verdens Flag')) pool = pool.concat(genFlags(genN));
+      if (selectedCats.has('Hovedregning')) pool = pool.concat(genMath(genN));
+      deck = shuffle(pool).slice(0, want).map(prepareQuestion);
+      if (deck.length === 0) {
+        $('hostErr').textContent = onlyTr ? t('err_no_tr') : 'Ingen spørgsmål i de valgte kategorier.';
+        $('hostErr').style.display = 'block';
+        return;
+      }
 
-    Object.keys(players).forEach(id => {
-      players[id].score = 0; players[id].streak = 0;
-      players[id].lastPoints = 0; players[id].lastCorrect = null;
-    });
-    if (mode === 'firebase') {
+      saveHostSession();
+      Object.keys(players).forEach(id => {
+        players[id].score = 0; players[id].streak = 0;
+        players[id].lastPoints = 0; players[id].lastCorrect = null;
+      });
       fbDb.ref(`quizlive/rooms/${roomCode}/players`).set(players);
       fbDb.ref(`quizlive/rooms/${roomCode}/answers`).remove();
-    } else {
-      broadcastPeer({ type: 'players', players });
-    }
 
-    prevLeaderId = null;
-    lastEffectsKey = '';
-    lastCdNum = -1;
-    if (isAutoShow()) startCountdown(0);
-    else sendQuestion(0);
+      prevLeaderId = null;
+      lastEffectsKey = '';
+      lastCdNum = -1;
+      if (isAutoShow()) startCountdown(0);
+      else sendQuestion(0);
+    } finally {
+      isStarting = false;
+      $('btnStartGame').disabled = false;
+    }
   }
 
   function startCountdown(idx) {
@@ -2865,6 +2755,9 @@
     currentAnswers = {};
     myChoice = null;
     lastRevealSfxIdx = -1;
+    Object.keys(players).forEach(id => {
+      if (players[id]) { players[id].lastCorrect = null; players[id].lastPoints = 0; }
+    });
     pushState({
       phase: 'question',
       hostId: myId,
@@ -2891,8 +2784,17 @@
     revealTimer = null;
     clearAutoTimers();
     const q = deck[gameState.qIndex];
+    if (!q) { isRevealing = false; return; }
     const durMs = gameState.duration * 1000;
     let streakCelebration = false;
+
+    try {
+      const snap = await fbDb.ref(`quizlive/rooms/${roomCode}/answers/${gameState.qIndex}`).once('value');
+      const remote = snap.val() || {};
+      currentAnswers = { ...remote, ...currentAnswers };
+    } catch (e) {
+      console.error(e);
+    }
 
     Object.keys(players).forEach(id => {
       const p = players[id];
@@ -2915,11 +2817,7 @@
     });
 
     try {
-      if (mode === 'firebase') {
-        await fbDb.ref(`quizlive/rooms/${roomCode}/players`).set(players);
-      } else {
-        broadcastPeer({ type: 'players', players });
-      }
+      await fbDb.ref(`quizlive/rooms/${roomCode}/players`).set(players);
     } catch (e) {
       console.error(e);
     } finally {
@@ -2953,6 +2851,7 @@
   }
 
   function showWinnersScene() {
+    if (!gameState) return;
     clearAutoTimers();
     const auto = isAutoShow();
     pushState({
@@ -2967,6 +2866,7 @@
   }
 
   function nextAfterWinners() {
+    if (!gameState) return;
     clearAutoTimers();
     if (gameState.qIndex + 1 >= gameState.totalQ) {
       pushState({ ...gameState, phase: 'podium', autoShow: false });
@@ -3079,7 +2979,7 @@
     localStorage.setItem(LS.avatar, selectedAvatar);
 
     disconnectAll();
-    if (mode === 'firebase' && !initFirebase()) {
+    if (!initFirebase()) {
       showJoinErr('Firebase er ikke konfigureret.');
       return;
     }
@@ -3091,124 +2991,67 @@
     $('btnJoin').disabled = true;
     $('btnJoin').textContent = t('btn_joining');
 
-    if (mode === 'firebase') {
-      const roomRef = fbDb.ref(`quizlive/rooms/${roomCode}`);
-      try {
-        const snap = await roomRef.child('state').once('value');
-        const st = snap.val();
-        if (!st) {
-          showJoinErr(t('err_not_found', { code: roomCode }));
-          resetJoinBtn(); disconnectAll(); return;
-        }
-        if (st.phase !== 'lobby') {
-          showJoinErr(t('err_started'));
-          resetJoinBtn(); disconnectAll(); return;
-        }
-        const me = { name, avatar: selectedAvatar, isHost: false, score: 0, streak: 0, lastPoints: 0, lastCorrect: null, online: true };
-        const myRef = roomRef.child(`players/${myId}`);
-        await myRef.set(me);
-        try { myRef.onDisconnect().remove(); } catch {}
-
-        fbOn(roomRef.child('players'), 'value', s => {
-          players = s.val() || {};
-          renderTop9Stage('plLobbyList', { showScores: false, showReveal: false });
-          updatePlayerBar();
-          if (gameState && gameState.phase === 'reveal') {
-            renderQuestionScreen();
-          }
-          if (gameState && gameState.phase === 'winners') {
-            renderWinners();
-          }
-          if (gameState && (gameState.phase === 'leaderboard' || gameState.phase === 'podium')) renderState();
-        });
-        let lastOdPhase = 'lobby';
-        fbOn(roomRef.child('state'), 'value', s => {
-          const newSt = s.val();
-          if (!newSt) {
-            toast(t('host_closed'));
-            disconnectAll(); showView('viewHome');
-            return;
-          }
-          if (newSt.phase !== lastOdPhase) {
-            lastOdPhase = newSt.phase;
-            try {
-              const pRef = roomRef.child(`players/${myId}`);
-              if (newSt.phase === 'lobby') {
-                pRef.onDisconnect().remove();
-              } else {
-                pRef.onDisconnect().update({ online: false });
-              }
-            } catch {}
-          }
-          const isNewQ = newSt.phase === 'question' && (!gameState || gameState.qIndex !== newSt.qIndex || gameState.phase !== 'question');
-          if (isNewQ) myChoice = null;
-          gameState = newSt;
-          renderState();
-        });
-        resetJoinBtn();
-        $('plWaitAvatar').innerHTML = avatarHtml(selectedAvatar, 54);
-        $('plWaitName').textContent = name;
-        $('plWaitCode').textContent = roomCode;
-        showView('viewPlayerLobby');
-      } catch (e) {
-        showJoinErr('Forbindelsesfejl til Firebase.');
-        resetJoinBtn(); disconnectAll();
+    const roomRef = fbDb.ref(`quizlive/rooms/${roomCode}`);
+    try {
+      const snap = await roomRef.child('state').once('value');
+      const st = snap.val();
+      if (!st) {
+        showJoinErr(t('err_not_found', { code: roomCode }));
+        resetJoinBtn(); disconnectAll(); return;
       }
-    } else {
-      peer = new Peer();
-      const timeout = setTimeout(() => {
-        if (!hostConn || !hostConn.open) {
-          showJoinErr('Kunne ikke finde rummet over PeerJS. Prøv Firebase til 5G.');
-          resetJoinBtn(); disconnectAll();
+      if (st.phase !== 'lobby') {
+        showJoinErr(t('err_started'));
+        resetJoinBtn(); disconnectAll(); return;
+      }
+      const me = { name, avatar: selectedAvatar, isHost: false, score: 0, streak: 0, lastPoints: 0, lastCorrect: null, online: true };
+      const myRef = roomRef.child(`players/${myId}`);
+      await myRef.set(me);
+      try { myRef.onDisconnect().remove(); } catch {}
+
+      fbOn(roomRef.child('players'), 'value', s => {
+        players = s.val() || {};
+        renderTop9Stage('plLobbyList', { showScores: false, showReveal: false });
+        updatePlayerBar();
+        if (gameState && gameState.phase === 'reveal') {
+          renderQuestionScreen();
         }
-      }, 8000);
-      peer.on('open', id => {
-        myId = id;
-        hostConn = peer.connect('quizlive-dk-' + roomCode);
-        hostConn.on('open', () => {
-          hostConn.send({ type: 'join', name, avatar: selectedAvatar });
-        });
-        hostConn.on('data', msg => {
-          clearTimeout(timeout);
-          if (msg.type === 'error') {
-            showJoinErr(msg.message); resetJoinBtn(); disconnectAll();
-          } else if (msg.type === 'joined') {
-            players = msg.players || {};
-            gameState = msg.state;
-            resetJoinBtn();
-            $('plWaitAvatar').innerHTML = avatarHtml(selectedAvatar, 54);
-            $('plWaitName').textContent = name;
-            $('plWaitCode').textContent = roomCode;
-            renderTop9Stage('plLobbyList', { showScores: false, showReveal: false });
-            renderState();
-          } else if (msg.type === 'players') {
-            players = msg.players || {};
-            renderTop9Stage('plLobbyList', { showScores: false, showReveal: false });
-            updatePlayerBar();
-            if (gameState && gameState.phase === 'reveal') {
-              renderQuestionScreen();
-            }
-            if (gameState && gameState.phase === 'winners') {
-              renderWinners();
-            }
-            if (gameState && (gameState.phase === 'leaderboard' || gameState.phase === 'podium')) renderState();
-          } else if (msg.type === 'state') {
-            const isNewQ = msg.state.phase === 'question' && (!gameState || gameState.qIndex !== msg.state.qIndex || gameState.phase !== 'question');
-            if (isNewQ) myChoice = null;
-            gameState = msg.state;
-            renderState();
-          }
-        });
-        hostConn.on('close', () => {
-          toast('Forbindelsen til værten blev afbrudt');
+        if (gameState && gameState.phase === 'winners') {
+          renderWinners();
+        }
+        if (gameState && (gameState.phase === 'leaderboard' || gameState.phase === 'podium')) renderState();
+      });
+      let lastOdPhase = 'lobby';
+      fbOn(roomRef.child('state'), 'value', s => {
+        const newSt = s.val();
+        if (!newSt) {
+          toast(t('host_closed'));
           disconnectAll(); showView('viewHome');
-        });
+          return;
+        }
+        if (newSt.phase !== lastOdPhase) {
+          lastOdPhase = newSt.phase;
+          try {
+            const pRef = roomRef.child(`players/${myId}`);
+            if (newSt.phase === 'lobby') {
+              pRef.onDisconnect().remove();
+            } else {
+              pRef.onDisconnect().update({ online: false });
+            }
+          } catch {}
+        }
+        const isNewQ = newSt.phase === 'question' && (!gameState || gameState.qIndex !== newSt.qIndex || gameState.phase !== 'question');
+        if (isNewQ) { myChoice = null; Object.keys(players).forEach(id => { if (players[id]) { players[id].lastCorrect = null; players[id].lastPoints = 0; } }); }
+        gameState = newSt;
+        renderState();
       });
-      peer.on('error', () => {
-        clearTimeout(timeout);
-        showJoinErr('PeerJS-fejl. Tjek rumkoden eller skift til Firebase.');
-        resetJoinBtn(); disconnectAll();
-      });
+      resetJoinBtn();
+      $('plWaitAvatar').innerHTML = avatarHtml(selectedAvatar, 54);
+      $('plWaitName').textContent = name;
+      $('plWaitCode').textContent = roomCode;
+      showView('viewPlayerLobby');
+    } catch (e) {
+      showJoinErr('Forbindelsesfejl til Firebase.');
+      resetJoinBtn(); disconnectAll();
     }
   }
 
@@ -3222,18 +3065,11 @@
     beep(620, 0.08, 'sine', 0.1);
     const timeMs = Math.max(0, Date.now() - (gameState.startTime || Date.now()));
     if (role === 'host') {
-      if (mode === 'firebase') {
-        fbDb.ref(`quizlive/rooms/${roomCode}/answers/${gameState.qIndex}/${myId}`).set({ choice: idx, timeMs });
-      } else {
-        currentAnswers[myId] = { choice: idx, timeMs };
-        updateAnswerCounter();
-      }
+      currentAnswers[myId] = { choice: idx, timeMs };
+      updateAnswerCounter();
+      fbDb.ref(`quizlive/rooms/${roomCode}/answers/${gameState.qIndex}/${myId}`).set({ choice: idx, timeMs }).catch(() => {});
     } else {
-      if (mode === 'firebase') {
-        fbDb.ref(`quizlive/rooms/${roomCode}/answers/${gameState.qIndex}/${myId}`).set({ choice: idx, timeMs });
-      } else if (hostConn && hostConn.open) {
-        hostConn.send({ type: 'answer', qIndex: gameState.qIndex, choice: idx, timeMs });
-      }
+      fbDb.ref(`quizlive/rooms/${roomCode}/answers/${gameState.qIndex}/${myId}`).set({ choice: idx, timeMs });
     }
     renderQuestionScreen();
   }
@@ -3511,17 +3347,19 @@
     banner.style.display = 'none';
     if (isReveal && isParticipant) {
       const me = players[myId];
-      const playSfx = lastRevealSfxIdx !== st.qIndex;
-      if (me && me.lastCorrect) {
-        banner.className = 'banner banner-ok';
-        banner.textContent = t('ans_ok', { pts: me.lastPoints }) + (me.streak >= 2 ? t('ans_streak', { n: me.streak }) : '');
-        banner.style.display = 'block';
-        if (playSfx) { lastRevealSfxIdx = st.qIndex; sfxOk(); }
-      } else {
-        banner.className = 'banner banner-err';
-        banner.textContent = myChoice === null ? t('ans_timeout') : t('ans_err');
-        banner.style.display = 'block';
-        if (playSfx) { lastRevealSfxIdx = st.qIndex; sfxErr(); }
+      if (me && me.lastCorrect !== null && me.lastCorrect !== undefined) {
+        const playSfx = lastRevealSfxIdx !== st.qIndex;
+        if (me.lastCorrect) {
+          banner.className = 'banner banner-ok';
+          banner.textContent = t('ans_ok', { pts: me.lastPoints }) + (me.streak >= 2 ? t('ans_streak', { n: me.streak }) : '');
+          banner.style.display = 'block';
+          if (playSfx) { lastRevealSfxIdx = st.qIndex; sfxOk(); }
+        } else {
+          banner.className = 'banner banner-err';
+          banner.textContent = myChoice === null ? t('ans_timeout') : t('ans_err');
+          banner.style.display = 'block';
+          if (playSfx) { lastRevealSfxIdx = st.qIndex; sfxErr(); }
+        }
       }
     } else if (!isReveal && isParticipant && myChoice !== null) {
       banner.className = 'banner banner-info';
@@ -3679,7 +3517,7 @@
         <div class="lb-av">${avatarHtml(p.avatar, 32)}</div>
         <div class="lb-info">
           <div class="lb-name"><span class="nm"></span>${p.isHost ? `<span class="pill pill-host">${escHtml(t('host_tag'))}</span>` : ''}</div>
-          <div class="lb-sub">${p.lastPoints > 0 ? `+${p.lastPoints} pt` : '+0 pt'}${p.streak >= 2 ? ` • 🔥 ${p.streak} i træk` : ''}</div>
+          <div class="lb-sub">${p.lastPoints > 0 ? `+${p.lastPoints} ${t('pt')}` : `+0 ${t('pt')}`}${p.streak >= 2 ? ` •${t('ans_streak', { n: p.streak })}` : ''}</div>
         </div>
         <div class="lb-score">${p.score || 0}</div>
       `;
@@ -3721,17 +3559,17 @@
     $('btnPlayAgain').style.display = role === 'host' ? 'inline-flex' : 'none';
     $('btnPlayAgain').onclick = () => {
       Object.keys(players).forEach(id => {
+        if (players[id] && players[id].online === false) {
+          delete players[id];
+          return;
+        }
         players[id].score = 0;
         players[id].streak = 0;
         players[id].lastPoints = 0;
         players[id].lastCorrect = null;
       });
-      if (mode === 'firebase') {
-        fbDb.ref(`quizlive/rooms/${roomCode}/players`).set(players);
-        fbDb.ref(`quizlive/rooms/${roomCode}/answers`).remove();
-      } else {
-        broadcastPeer({ type: 'players', players });
-      }
+      fbDb.ref(`quizlive/rooms/${roomCode}/players`).set(players);
+      fbDb.ref(`quizlive/rooms/${roomCode}/answers`).remove();
       prevLeaderId = null;
       lastEffectsKey = '';
       lastCdNum = -1;
@@ -3814,8 +3652,6 @@
 
     const h1 = document.querySelector('#viewHome .hero h1');
     if (h1) h1.textContent = t('hero_title');
-    const netLbl = document.querySelector('#viewHome .card .label');
-    if (netLbl) netLbl.textContent = t('net_label');
     const jh2 = document.querySelectorAll('#viewHome .card h2')[0];
     if (jh2) jh2.textContent = t('join_title');
     const setLbl = (f, txt) => { const e = document.querySelector(`label[for="${f}"]`); if (e) e.textContent = txt; };
@@ -3830,6 +3666,7 @@
     const div = document.querySelector('#viewHome .divider');
     if (div) div.textContent = t('or');
     $('btnCreate').textContent = t('btn_create');
+    if ($('btnResumeRoom') && resumeRoomCode) $('btnResumeRoom').textContent = t('btn_resume_room', { code: resumeRoomCode });
 
     $('btnCopyLink').textContent = t('btn_copy_link');
     if ($('stageTitle')) $('stageTitle').textContent = t('stage_title');
@@ -3889,17 +3726,16 @@
     Array.from($('selCount').options).forEach(o => { o.textContent = `${o.value} ${t('q_unit')}`; });
     Array.from($('selTime').options).forEach(o => { o.textContent = `${o.value} ${t('sec_unit')}`; });
 
-    updateModeUI();
     updateMusicBtn();
     refreshStats();
     renderAvatars('joinAvatars', selectedAvatar, av => { selectedAvatar = av; localStorage.setItem(LS.avatar, av); });
     if ($('joinYear') && $('joinYear').value.replace(/\D/g, '').length === 4) {
-      applyYearToAvatars('joinYear', 'joinAvatars', 'joinYearHint', av => { selectedAvatar = av; localStorage.setItem(LS.avatar, av); });
+      applyYearToAvatars('joinYear', 'joinAvatars', 'joinYearHint', () => {}, false);
     }
     if (role === 'host') {
       renderAvatars('hostAvatars', hostAvatar, av => { hostAvatar = av; syncHostPlayer(); });
       if ($('hostYear') && $('hostYear').value.replace(/\D/g, '').length === 4) {
-        applyYearToAvatars('hostYear', 'hostAvatars', 'hostYearHint', av => { hostAvatar = av; syncHostPlayer(); });
+        applyYearToAvatars('hostYear', 'hostAvatars', 'hostYearHint', () => {}, false);
       }
       updateHostLobbyPlayers();
     }
@@ -3913,6 +3749,119 @@
     if (gameState && gameState.phase === 'podium') renderPodium();
   }
 
+
+  async function checkResumeRoom() {
+    if (!hasFbConfig() || !initFirebase()) return;
+    try {
+      const raw = localStorage.getItem(LS.hostSession);
+      if (!raw) return;
+      const sess = JSON.parse(raw);
+      if (!sess || !sess.code || (Date.now() - (sess.savedAt || 0)) > 12 * 3600 * 1000) {
+        clearHostSession();
+        return;
+      }
+      const snap = await fbDb.ref(`quizlive/rooms/${sess.code}/state`).once('value');
+      if (snap.val()) {
+        resumeRoomCode = sess.code;
+        const btn = $('btnResumeRoom');
+        if (btn) {
+          btn.textContent = t('btn_resume_room', { code: sess.code });
+          btn.style.display = 'inline-flex';
+        }
+      } else {
+        clearHostSession();
+      }
+    } catch {}
+  }
+
+  async function resumeHostRoom() {
+    let sess = null;
+    try { sess = JSON.parse(localStorage.getItem(LS.hostSession) || 'null'); } catch {}
+    if (!sess || !sess.code) { clearHostSession(); return; }
+    if (!initFirebase()) { toast('Firebase er ikke konfigureret'); return; }
+
+    role = 'host';
+    musicEnabled = true;
+    updateMusicBtn();
+    roomCode = sess.code;
+    if (sess.myId) myId = sess.myId;
+    deck = Array.isArray(sess.deck) ? sess.deck : [];
+    hostAvatar = normAvatar(sess.hostAvatar);
+
+    $('hostCode').textContent = roomCode;
+    $('hostErr').style.display = 'none';
+    $('chkHostPlay').checked = !!sess.hostPlay;
+    $('hostPlaySetup').style.display = sess.hostPlay ? 'block' : 'none';
+    $('hostName').value = sess.hostName || 'Vært';
+    renderAvatars('hostAvatars', hostAvatar, av => { hostAvatar = av; syncHostPlayer(); });
+
+    const roomRef = fbDb.ref(`quizlive/rooms/${roomCode}`);
+    try {
+      const [stSnap, plSnap, ansSnap] = await Promise.all([
+        roomRef.child('state').once('value'),
+        roomRef.child('players').once('value'),
+        roomRef.child('answers').once('value')
+      ]);
+      const st = stSnap.val();
+      if (!st) {
+        toast('Rummet findes ikke længere');
+        clearHostSession();
+        role = null; roomCode = '';
+        return;
+      }
+      players = plSnap.val() || {};
+      gameState = st;
+      const allAns = ansSnap.val() || {};
+      currentAnswers = (st.phase === 'question' && allAns[st.qIndex]) ? allAns[st.qIndex] : {};
+      if (players[myId] && players[myId].online === false) {
+        roomRef.child(`players/${myId}/online`).set(true).catch(() => {});
+        players[myId].online = true;
+      }
+
+      fbOn(roomRef.child('players'), 'value', snap => {
+        players = snap.val() || {};
+        updateHostLobbyPlayers();
+        updateAnswerCounter();
+      });
+      fbOn(roomRef.child('answers'), 'value', snap => {
+        if (!gameState || gameState.phase !== 'question') return;
+        const all = snap.val() || {};
+        currentAnswers = { ...(all[gameState.qIndex] || {}), ...(currentAnswers[myId] ? { [myId]: currentAnswers[myId] } : {}) };
+        updateAnswerCounter();
+      });
+
+      updateHostLobbyPlayers();
+      renderState();
+    } catch (e) {
+      toast('Kunne ikke genoptage rummet');
+      role = null; roomCode = '';
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    unlockAudio();
+    if (fbDb && roomCode && role) {
+      if (role === 'player' && players[myId]) {
+        const pRef = fbDb.ref(`quizlive/rooms/${roomCode}/players/${myId}`);
+        pRef.update({ online: true }).catch(() => {});
+        try {
+          if (!gameState || gameState.phase === 'lobby') pRef.onDisconnect().remove();
+          else pRef.onDisconnect().update({ online: false });
+        } catch {}
+      } else if (role === 'host') {
+        if (players[myId] && players[myId].online === false) {
+          fbDb.ref(`quizlive/rooms/${roomCode}/players/${myId}/online`).set(true).catch(() => {});
+        }
+        updateAnswerCounter();
+        if (gameState && gameState.phase === 'question') {
+          startTimer();
+          startMusic();
+        }
+      }
+    }
+  });
+
   function init() {
     loadCustom();
     initFirebase();
@@ -3925,9 +3874,6 @@
 
     const params = new URLSearchParams(window.location.search);
     const pCode = params.get('code');
-    const pMode = params.get('mode');
-    if (pMode === 'peer' || pMode === 'firebase') mode = pMode;
-    else mode = hasFbConfig() ? 'firebase' : 'peer';
     if (pCode) $('joinCode').value = pCode.toUpperCase();
     try {
       const savedLang = localStorage.getItem(LS.lang);
@@ -3949,6 +3895,7 @@
     renderEditorList();
 
     loadDanishQuestions();
+    checkResumeRoom();
 
     fetch('./sporgsmal.json')
       .then(r => r.ok ? r.json() : null)
@@ -4008,19 +3955,13 @@
       bg.onclick = e => { if (e.target === bg) bg.classList.remove('open'); };
     });
 
-    document.querySelectorAll('#modeSwitch .seg-btn').forEach(b => {
-      b.onclick = () => {
-        mode = b.dataset.mode;
-        updateModeUI();
-      };
-    });
-
     $('btnCreate').onclick = createRoom;
+    if ($('btnResumeRoom')) $('btnResumeRoom').onclick = resumeHostRoom;
     $('btnJoin').onclick = joinRoom;
     $('joinCode').oninput = () => { $('joinCode').value = $('joinCode').value.toUpperCase(); };
 
     $('btnCopyLink').onclick = () => {
-      const url = `${location.origin}${location.pathname}?code=${roomCode}&mode=${mode}`;
+      const url = `${location.origin}${location.pathname}?code=${roomCode}`;
       navigator.clipboard?.writeText(url).then(() => toast(t('link_copied'))).catch(() => toast(url));
     };
     $('chkHostPlay').onchange = () => {
