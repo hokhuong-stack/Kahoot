@@ -1765,21 +1765,47 @@
     body.tv-mode #hostControls,
     body.tv-mode #winHostCtrl,
     body.tv-mode #cdHostCtrl,
-    body.tv-mode #lbHostCtrl,
-    body.tv-mode #btnHostNext,
-    body.tv-mode #btnWinNext,
-    body.tv-mode #btnCdSkip,
-    body.tv-mode #btnLbNext,
-    body.tv-mode #btnHostPause,
-    body.tv-mode #btnWinPause,
-    body.tv-mode #btnCdPause,
-    body.tv-mode #btnLbPause {
+    body.tv-mode #lbHostCtrl {
       display: none !important;
     }
     body.tv-mode .tv-side-rail-btn,
     body.tv-mode .tv-rail-btn {
       top: 50% !important;
       transform: translateY(-50%) !important;
+    }
+
+  
+    body.tv-mode .tv-rail-pause,
+    body.tv-mode .tv-rail-next {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 215;
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 12, 30, 0.84);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      color: #f5f3ff;
+      font-size: 1.45rem;
+      font-weight: 900;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      transition: transform .12s, background .15s;
+    }
+    body.tv-mode .tv-rail-pause { left: 14px; }
+    body.tv-mode .tv-rail-next { right: 14px; }
+    body.tv-mode .tv-rail-pause:hover,
+    body.tv-mode .tv-rail-next:hover {
+      background: rgba(124, 92, 255, 0.38);
+      transform: translateY(-50%) scale(1.06);
+    }
+    body.tv-mode .tv-rail-pause:active,
+    body.tv-mode .tv-rail-next:active {
+      transform: translateY(-50%) scale(0.95);
     }
 
   </style>
@@ -3437,7 +3463,9 @@
     // 2. 20 Fixed Podium Stands (9 back row on upper tier, 11 front row on lower tier)
     const backOrder = viewMode === 'lobby'
       ? [0, 1, 2, 3, 4, 5, 6, 7, 8]
-      : [8, 6, 4, 2, 0, 1, 3, 5, 7];
+      : (viewMode === 'leaderboard' || viewMode === 'podium')
+        ? [8, 6, 4, 1, 0, 2, 3, 5, 7]
+        : [8, 6, 4, 2, 0, 1, 3, 5, 7];
     const frontOrder = viewMode === 'lobby'
       ? [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
       : [19, 17, 15, 13, 11, 9, 10, 12, 14, 16, 18];
@@ -5486,5 +5514,71 @@
 
 })();
 </script>
+
+    <script>
+      (function() {
+        function syncTvSideControls() {
+          const isTv = document.body.classList.contains('tv-mode');
+          let pBtn = document.getElementById('tvSidePauseBtn');
+          let nBtn = document.getElementById('tvSideNextBtn');
+          if (!isTv) {
+            if (pBtn) pBtn.style.display = 'none';
+            if (nBtn) nBtn.style.display = 'none';
+            return;
+          }
+          const pauseSrc = ['#btnHostPause', '#btnWinPause', '#btnCdPause', '#btnLbPause']
+            .map(s => document.querySelector(s))
+            .find(el => el && el.offsetParent !== null) || document.querySelector('#btnHostPause, #btnWinPause, #btnCdPause, #btnLbPause');
+          const nextSrc = ['#btnHostNext', '#btnWinNext', '#btnCdSkip', '#btnLbNext']
+            .map(s => document.querySelector(s))
+            .find(el => el && el.offsetParent !== null) || document.querySelector('#btnHostNext, #btnWinNext, #btnCdSkip, #btnLbNext');
+
+          if (!pBtn) {
+            pBtn = document.createElement('button');
+            pBtn.id = 'tvSidePauseBtn';
+            pBtn.type = 'button';
+            pBtn.className = 'tv-rail-pause';
+            pBtn.title = 'Pause / Genoptag';
+            pBtn.setAttribute('aria-label', 'Pause / Genoptag');
+            pBtn.addEventListener('click', () => {
+              const target = ['#btnHostPause', '#btnWinPause', '#btnCdPause', '#btnLbPause']
+                .map(s => document.querySelector(s))
+                .find(el => el && !el.disabled);
+              if (target) target.click();
+            });
+            document.body.appendChild(pBtn);
+          }
+          if (!nBtn) {
+            nBtn = document.createElement('button');
+            nBtn.id = 'tvSideNextBtn';
+            nBtn.type = 'button';
+            nBtn.className = 'tv-rail-next';
+            nBtn.textContent = '⏭';
+            nBtn.title = 'Videre';
+            nBtn.setAttribute('aria-label', 'Videre');
+            nBtn.addEventListener('click', () => {
+              const target = ['#btnHostNext', '#btnWinNext', '#btnCdSkip', '#btnLbNext']
+                .map(s => document.querySelector(s))
+                .find(el => el && !el.disabled);
+              if (target) target.click();
+            });
+            document.body.appendChild(nBtn);
+          }
+
+          const pTxt = (pauseSrc && pauseSrc.textContent.trim()) || '⏸';
+          pBtn.textContent = pTxt.includes('▶') ? '▶' : '⏸';
+          pBtn.disabled = !pauseSrc || pauseSrc.disabled;
+          pBtn.style.display = 'inline-flex';
+
+          nBtn.disabled = !nextSrc || nextSrc.disabled;
+          nBtn.style.display = 'inline-flex';
+        }
+        window.addEventListener('DOMContentLoaded', () => {
+          syncTvSideControls();
+          setInterval(syncTvSideControls, 350);
+        });
+      })();
+    </script>
+
 </body>
 </html>
