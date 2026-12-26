@@ -946,6 +946,69 @@
       background: transparent;
       box-shadow: none;
     }
+
+    /* TV side-rail controls: Pause left, other host buttons right */
+    body.tv-mode #hostControls .row,
+    body.tv-mode #winHostCtrl .row,
+    body.tv-mode #cdHostCtrl.row,
+    body.tv-mode #lbHostCtrl .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: nowrap;
+    }
+    body.tv-mode #hostControls .row > div,
+    body.tv-mode #winHostCtrl .row,
+    body.tv-mode #cdHostCtrl.row,
+    body.tv-mode #lbHostCtrl .row {
+      width: 100%;
+    }
+    body.tv-mode #btnHostPause,
+    body.tv-mode #btnWinPause,
+    body.tv-mode #btnCdPause,
+    body.tv-mode #btnLbPause {
+      order: -1;
+      margin-right: auto;
+      flex: 0 0 auto;
+    }
+    body.tv-mode #btnHostNext,
+    body.tv-mode #btnWinNext,
+    body.tv-mode #btnCdSkip,
+    body.tv-mode #btnLbNext {
+      order: 1;
+      margin-left: auto;
+      flex: 0 0 auto;
+    }
+    body.tv-mode.tv-fill #hostControls,
+    body.tv-mode.tv-fill #winHostCtrl,
+    body.tv-mode.tv-fill #cdHostCtrl,
+    body.tv-mode.tv-fill #lbHostCtrl {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 12px;
+      padding: 0 18px;
+      margin-top: 0 !important;
+      z-index: 120;
+      pointer-events: none;
+    }
+    body.tv-mode.tv-fill #hostControls .row,
+    body.tv-mode.tv-fill #winHostCtrl .row,
+    body.tv-mode.tv-fill #cdHostCtrl.row,
+    body.tv-mode.tv-fill #lbHostCtrl .row {
+      max-width: 100vw;
+    }
+    body.tv-mode.tv-fill #hostControls button,
+    body.tv-mode.tv-fill #winHostCtrl button,
+    body.tv-mode.tv-fill #cdHostCtrl button,
+    body.tv-mode.tv-fill #lbHostCtrl button {
+      pointer-events: auto;
+      background: rgba(15, 12, 30, 0.88);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+
     /* 16:9 20-podium TV Studio Stage */
     .tv-stage {
       position: relative;
@@ -2048,7 +2111,7 @@
   </div>
 
   <button type="button" class="tv-fs-exit-btn" id="btnTvExitFs">✕ Fuldskærm</button>
-  <footer class="version-footer" id="versionFooter">QuizLive v26</footer>
+  <footer class="version-footer" id="versionFooter">QuizLive v27</footer>
   <div class="toast" id="toast"></div>
 
 <script>
