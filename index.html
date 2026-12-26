@@ -2813,6 +2813,7 @@
     clearTimeout(autoTimer); autoTimer = null;
     clearInterval(autoBarInterval); autoBarInterval = null;
     clearInterval(cdInterval); cdInterval = null;
+    clearTimeout(tvAnsRevealTimer); tvAnsRevealTimer = null;
   }
 
   let fbApp = null;
@@ -2954,9 +2955,9 @@
     const viewMode = opts.mode || 'lobby'; // 'lobby' | 'countdown' | 'question' | 'reveal' | 'winners' | 'leaderboard' | 'podium'
     const list = sortedPlayers();
 
-    // Detect #21 <-> #20 swaps when entering leaderboard
-    if (viewMode === 'leaderboard' && gameState) {
-      const sk = `lb_${gameState.qIndex}`;
+    // Detect #21 <-> #20 swaps when entering leaderboard or podium
+    if ((viewMode === 'leaderboard' || viewMode === 'podium') && gameState) {
+      const sk = `${viewMode}_${gameState.qIndex}`;
       if (lastSwapKey !== sk) {
         lastSwapKey = sk;
         swapInMap = {};
@@ -3136,7 +3137,7 @@
           cls += ' joined';
           seen.add(p.id);
         }
-        if (viewMode === 'leaderboard' && swapInMap[p.id]) {
+        if ((viewMode === 'leaderboard' || viewMode === 'podium') && swapInMap[p.id]) {
           cls += ' swap-in';
           const sw = swapInMap[p.id];
           swapBadgeHtml = `<div class="tv-swap-badge up">${escHtml(t('swap_in_lbl', { from: sw.from, to: sw.to }))}</div>`;
@@ -3206,7 +3207,7 @@
       benchBar.appendChild(lbl);
       bench.forEach((p, i) => {
         const chip = document.createElement('span');
-        const swOut = viewMode === 'leaderboard' ? swapOutMap[p.id] : null;
+        const swOut = (viewMode === 'leaderboard' || viewMode === 'podium') ? swapOutMap[p.id] : null;
         chip.className = 'bench-chip' + (swOut ? ' swap-out' : '');
         const outBadge = swOut ? ` ${escHtml(t('swap_out_lbl', { from: swOut.from, to: swOut.to }))}` : '';
         chip.innerHTML = `#${i + 21} ${avatarHtml(p.avatar, 20)} ${escHtml(p.name)}${viewMode !== 'lobby' ? ` (${p.score || 0})` : ''}${outBadge}`;
@@ -3462,6 +3463,12 @@
     role = null; roomCode = ''; players = {}; gameState = null; myChoice = null; lastRevealSfxIdx = -1; prevLeaderId = null; lastEffectsKey = ''; lastCdNum = -1; isRevealing = false;
     Object.keys(seenStagePlayers).forEach(k => delete seenStagePlayers[k]);
     tvManualOverride = null;
+    localShowTextOverride = false;
+    prevTop20Ranks = {};
+    lastSwapKey = '';
+    swapInMap = {};
+    swapOutMap = {};
+    clearTimeout(tvAnsRevealTimer); tvAnsRevealTimer = null;
     updateTvMode(false);
   }
 
@@ -4135,6 +4142,7 @@
     clearAutoTimers();
     if (gameState.phase === 'lobby') {
       stopMusic();
+      localShowTextOverride = false;
       lastEffectsKey = '';
       lastRevealSfxIdx = -1;
       lastCdNum = -1;
