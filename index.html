@@ -1685,7 +1685,28 @@
     body.tv-mode.tv-fullscreen .tv-fs-exit-btn,
     body.tv-mode:fullscreen .tv-fs-exit-btn,
     body.tv-mode:-webkit-full-screen .tv-fs-exit-btn {
-      display: none !important;
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 220;
+      height: 30px;
+      width: auto;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: rgba(15, 12, 30, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #f5f3ff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
     }
 
     .version-footer {
@@ -1701,6 +1722,45 @@
     body.tv-mode:fullscreen .version-footer {
       display: none;
     }
+  
+    /* TV large icon-only side buttons */
+    body.tv-mode .tv-side-btn {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 180;
+      width: 66px;
+      height: 66px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.85rem;
+      line-height: 1;
+      background: rgba(15, 12, 30, 0.72);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      transition: transform .12s ease, background .15s ease, border-color .15s ease;
+    }
+    body.tv-mode .tv-side-btn:hover {
+      background: rgba(124, 92, 255, 0.45);
+      border-color: var(--cyan);
+      transform: translateY(-50%) scale(1.06);
+    }
+    body.tv-mode .tv-side-btn:active {
+      transform: translateY(-50%) scale(0.94);
+    }
+    body.tv-mode .tv-side-pause { left: 16px; }
+    body.tv-mode .tv-side-next  { right: 16px; }
+    body.tv-mode .tv-side-btn.is-paused {
+      background: rgba(245, 158, 11, 0.35);
+      border-color: #fbbf24;
+      color: #fde68a;
+    }
+    body:not(.tv-mode) .tv-side-btn { display: none !important; }
+
   </style>
 </head>
 <body>
@@ -2110,8 +2170,8 @@
     </div>
   </div>
 
-  <button type="button" class="tv-fs-exit-btn" id="btnTvExitFs">✕ Fuldskærm</button>
-  <footer class="version-footer" id="versionFooter">QuizLive v27</footer>
+  <button type="button" class="tv-fs-exit-btn" id="btnTvExitFs" title="Luk fuldskærm">✕ Fuldskærm</button>
+  <footer class="version-footer" id="versionFooter">QuizLive v29</footer>
   <div class="toast" id="toast"></div>
 
 <script>
@@ -5324,6 +5384,85 @@
   }
 
   init();
+
+  const tvExitBtn = document.getElementById('btnTvExitFs');
+  if (tvExitBtn) {
+    tvExitBtn.addEventListener('click', async () => {
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          await document.exitFullscreen();
+        }
+      } catch (_) {}
+      document.body.classList.remove('tv-fullscreen');
+      document.body.classList.remove('tv-fill');
+    });
+  }
+
+
+  (function initTvSideIcons() {
+    if (document.getElementById('tvSidePause')) return;
+    const pauseBtn = document.createElement('button');
+    pauseBtn.type = 'button';
+    pauseBtn.id = 'tvSidePause';
+    pauseBtn.className = 'tv-side-btn tv-side-pause';
+    pauseBtn.setAttribute('aria-label', 'Pause');
+    pauseBtn.textContent = '⏸';
+
+    const nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.id = 'tvSideNext';
+    nextBtn.className = 'tv-side-btn tv-side-next';
+    nextBtn.setAttribute('aria-label', 'Videre');
+    nextBtn.textContent = '⏭';
+
+    document.body.appendChild(pauseBtn);
+    document.body.appendChild(nextBtn);
+
+    const PAUSE_IDS = ['btnHostPause', 'btnWinPause', 'btnCdPause', 'btnLbPause', 'btnPodPause'];
+    const NEXT_IDS  = ['btnHostNext', 'btnWinNext', 'btnCdSkip', 'btnLbNext'];
+
+    function findVisible(ids) {
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (!el || el.disabled) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0 && getComputedStyle(el).display !== 'none') return el;
+      }
+      return null;
+    }
+
+    function sync() {
+      if (!document.body.classList.contains('tv-mode')) {
+        pauseBtn.style.display = 'none';
+        nextBtn.style.display = 'none';
+        return;
+      }
+      const p = findVisible(PAUSE_IDS);
+      const n = findVisible(NEXT_IDS);
+      pauseBtn.style.display = p ? 'inline-flex' : 'none';
+      nextBtn.style.display = n ? 'inline-flex' : 'none';
+      if (p) {
+        const txt = (p.textContent || '').toLowerCase();
+        const isPaused = txt.includes('genoptag') || txt.includes('fortsæt') || txt.includes('resume') || p.dataset.paused === '1';
+        pauseBtn.textContent = isPaused ? '▶' : '⏸';
+        pauseBtn.classList.toggle('is-paused', isPaused);
+      }
+    }
+
+    pauseBtn.addEventListener('click', () => {
+      const p = findVisible(PAUSE_IDS);
+      if (p) { p.click(); setTimeout(sync, 60); }
+    });
+    nextBtn.addEventListener('click', () => {
+      const n = findVisible(NEXT_IDS);
+      if (n) { n.click(); setTimeout(sync, 120); }
+    });
+
+    new MutationObserver(sync).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class', 'style', 'disabled'] });
+    setInterval(sync, 350);
+    sync();
+  })();
+
 })();
 </script>
 </body>
