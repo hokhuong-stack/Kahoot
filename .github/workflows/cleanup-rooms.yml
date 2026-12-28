@@ -1,0 +1,44 @@
+name: Cleanup QuizLive Rooms
+
+on:
+  schedule:
+    # Kører kl. 03:00 UTC (04:00 dansk vintertid / 05:00 sommertid)
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+    inputs:
+      max_age_hours:
+        description: 'Slet rum ældre end X timer'
+        required: false
+        default: '24'
+        type: string
+      dry_run:
+        description: 'Testkørsel uden at slette (true/false)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install firebase-admin
+        run: npm install --no-save firebase-admin
+
+      - name: Run cleanup script
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          FIREBASE_DATABASE_URL: ${{ secrets.FIREBASE_DATABASE_URL }}
+          MAX_AGE_HOURS: ${{ github.event.inputs.max_age_hours || '24' }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: node scripts/cleanup-quizlive-rooms.mjs
