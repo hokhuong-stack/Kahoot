@@ -1,4 +1,5 @@
-import admin from 'firebase-admin';
+import { getApps, initializeApp, cert } from 'firebase-admin/app';
+import { getDatabase } from 'firebase-admin/database';
 
 const serviceAccountRaw = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
 const databaseURL = process.env.FIREBASE_DATABASE_URL;
@@ -12,14 +13,14 @@ if (!serviceAccountRaw || !databaseURL) {
 
 const serviceAccount = JSON.parse(serviceAccountRaw);
 
-if (!admin.apps.length) {
-  admin.initializeApp({
-    credential: admin.credential.cert(serviceAccount),
-    databaseURL,
-  });
-}
+const app = getApps().length
+  ? getApps()[0]
+  : initializeApp({
+      credential: cert(serviceAccount),
+      databaseURL,
+    });
 
-const db = admin.database();
+const db = getDatabase(app);
 const roomsRef = db.ref('quizlive/rooms');
 const cutoffMs = Date.now() - maxAgeHours * 60 * 60 * 1000;
 
@@ -37,7 +38,6 @@ let markedForDelete = 0;
 for (const [roomCode, roomData] of Object.entries(rooms)) {
   inspected += 1;
 
-  // Gamle/ugyldige nøgler uden createdAt (f.eks. rester fra før validering)
   const createdAt = typeof roomData?.createdAt === 'number' ? roomData.createdAt : null;
   const isExpired = createdAt === null || createdAt < cutoffMs;
 
