@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>QuizLive — Multiplayer Quiz (vA-02)</title>
+  <title>QuizLive — Multiplayer Quiz (vA-05)</title>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -344,6 +344,40 @@
       background: rgba(255,255,255,0.1);
     }
     .pill-host { background: rgba(245,158,11,0.22); color: #fcd34d; }
+
+    /* Mobile lobby QR code */
+    .lobby-qr-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 6px; border-radius: 12px;
+      background: #ffffff;
+      border: 2px solid rgba(34, 211, 238, 0.65);
+      box-shadow: 0 4px 16px rgba(34, 211, 238, 0.25);
+      flex-shrink: 0;
+      transition: transform .12s, box-shadow .15s;
+    }
+    .lobby-qr-btn:active { transform: scale(0.95); }
+    .lobby-qr-box {
+      width: 78px; height: 78px;
+      display: grid; place-items: center;
+    }
+    .lobby-qr-box img, .lobby-qr-box canvas {
+      width: 100% !important; height: 100% !important; display: block;
+    }
+    .lobby-qr-cap {
+      margin-top: 3px; font-size: 0.62rem; font-weight: 800;
+      color: #0f172a; text-transform: uppercase; letter-spacing: 0.04em;
+      line-height: 1;
+    }
+    .qr-modal-box {
+      width: 240px; height: 240px; margin: 12px auto;
+      padding: 12px; border-radius: 16px;
+      background: #ffffff;
+      display: grid; place-items: center;
+      box-shadow: 0 8px 28px rgba(34, 211, 238, 0.28);
+    }
+    .qr-modal-box img, .qr-modal-box canvas {
+      width: 100% !important; height: 100% !important; display: block;
+    }
 
     /* ============================================================
        TOP 9 NEON STAGE (3x3 PORTRAIT PODIUM)
@@ -1831,7 +1865,7 @@
     <div class="brand" id="btnHome" title="Til forsiden">
       <div class="brand-badge">⚡</div>
       <span>QuizLive</span>
-      <span class="brand-ver" id="brandVer">vA-02</span>
+      <span class="brand-ver" id="brandVer">vA-05</span>
     </div>
     <div class="top-actions">
       <select id="langSelect" class="lang-select" aria-label="Sprog / Language">
@@ -1889,13 +1923,17 @@
     <!-- HOST LOBBY -->
     <section class="view" id="viewHostLobby">
       <div class="room-box">
-        <div>
-          <span class="label" style="color:#ddd6fe;margin-bottom:3px;">Rumkode</span>
-          <div class="room-code" id="hostCode">----</div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;">
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start;min-width:0;">
+          <div>
+            <span class="label" style="color:#ddd6fe;margin-bottom:3px;">Rumkode</span>
+            <div class="room-code" id="hostCode">----</div>
+          </div>
           <button class="btn btn-secondary btn-sm" id="btnCopyLink">🔗 Kopiér link</button>
         </div>
+        <button type="button" class="lobby-qr-btn" id="btnHostQr" title="Scan QR">
+          <div class="lobby-qr-box" id="hostQrBox"></div>
+          <span class="lobby-qr-cap" id="hostQrCap">Scan</span>
+        </button>
       </div>
 
       <div class="card mt-12">
@@ -2037,7 +2075,10 @@
         </div>
         <div class="banner banner-info mt-12" style="margin-bottom:12px;">⏳ Venter på at værten starter quizzen...</div>
         <div id="plLobbyList"></div>
-        <button class="btn btn-secondary btn-sm mt-16" id="btnLeavePlayer">Forlad rum</button>
+        <div class="row mt-16" style="justify-content:center;gap:8px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="btnPlayerQr" style="flex:0 1 auto;">📱 Vis QR</button>
+          <button class="btn btn-secondary btn-sm" id="btnLeavePlayer" style="flex:0 1 auto;">Forlad rum</button>
+        </div>
       </div>
     </section>
 
@@ -2183,6 +2224,20 @@
         <button class="btn btn-danger" id="btnFbClear">Nulstil til standard</button>
         <button class="btn btn-primary" id="btnFbSave">Gem & aktivér</button>
       </div>
+    </div>
+  </div>
+
+  <!-- QR MODAL -->
+  <div class="modal-bg" id="modalQr">
+    <div class="modal center" style="max-width:340px;">
+      <div class="modal-head">
+        <h2 style="margin:0;" id="modalQrTitle">Scan for at deltage</h2>
+        <button class="icon-btn" data-close="modalQr">✕</button>
+      </div>
+      <div class="qr-modal-box" id="modalQrBox"></div>
+      <div class="room-code" id="modalQrCode" style="font-size:1.8rem;margin:4px 0 6px;">----</div>
+      <div class="muted" id="modalQrUrl" style="font-size:0.74rem;word-break:break-all;margin-bottom:12px;"></div>
+      <button type="button" class="btn btn-primary btn-block" id="btnModalQrCopy">🔗 Kopiér link</button>
     </div>
   </div>
 
@@ -2666,7 +2721,9 @@
       'Vietnam': 'Vietnam',
       'Hovedstæder': 'Capitals',
       'Verdens Flag': 'World Flags',
-      'Hovedregning': 'Mental Math'
+      'Hovedregning': 'Mental Math',
+      'Året der gik i DK 2026': 'Year in Review: Denmark 2026',
+      'Året der gik i verden 2026': 'Year in Review: World 2026'
     },
     vi: {
       'Almen viden': 'Kiến thức chung',
@@ -2696,7 +2753,9 @@
       'Vietnam': 'Việt Nam',
       'Hovedstæder': 'Thủ đô',
       'Verdens Flag': 'Cờ các nước',
-      'Hovedregning': 'Tính nhẩm'
+      'Hovedregning': 'Tính nhẩm',
+      'Året der gik i DK 2026': 'Nhìn lại Đan Mạch 2026',
+      'Året der gik i verden 2026': 'Nhìn lại Thế giới 2026'
     }
   };
 
@@ -3875,6 +3934,7 @@
     gameState = { phase: 'lobby', hostId: myId };
 
     $('hostCode').textContent = roomCode;
+    updateLobbyQr();
     if (daLoadFailed && BUILTIN_QUESTIONS.length === 0) {
       $('hostErr').className = 'banner banner-info mt-12';
       $('hostErr').textContent = t('qda_missing_lobby');
@@ -4935,7 +4995,7 @@
     if (daLoaded) return Promise.resolve();
     if (daLoadPromise) return daLoadPromise;
     daLoadFailed = false;
-    daLoadPromise = fetch('./q-da.json')
+    daLoadPromise = fetch('./q-da.json?v=vA-05')
       .then(r => r.ok ? r.json() : null)
       .then(data => {
         if (Array.isArray(data)) {
@@ -4959,7 +5019,7 @@
 
   function loadTranslationFile(l) {
     if (l === 'da' || (qTranslations[l] && Object.keys(qTranslations[l]).length > 0)) return Promise.resolve();
-    return fetch(`./q-${l}.json`)
+    return fetch(`./q-${l}.json?v=vA-05`)
       .then(r => r.ok ? r.json() : null)
       .then(data => {
         if (data && typeof data === 'object') {
@@ -4967,6 +5027,47 @@
           if (gameState && (gameState.phase === 'question' || gameState.phase === 'reveal')) renderQuestionScreen();
         }
       }).catch(() => {});
+  }
+
+  function getJoinUrl() {
+    if (!roomCode) return `${location.origin}${location.pathname}`;
+    return `${location.origin}${location.pathname}?code=${encodeURIComponent(roomCode)}`;
+  }
+
+  function renderQrInto(el, text, size) {
+    if (!el || !text) return;
+    if (el.dataset.qrText === text && el.childNodes.length > 0) return;
+    el.dataset.qrText = text;
+    el.innerHTML = '';
+    try {
+      if (typeof QRCode === 'function') {
+        new QRCode(el, { text, width: size, height: size, colorDark: '#0f172a', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+        return;
+      }
+    } catch {}
+    el.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encodeURIComponent(text)}" alt="QR" />`;
+  }
+
+  function updateLobbyQr() {
+    if (!roomCode) return;
+    const url = getJoinUrl();
+    renderQrInto($('hostQrBox'), url, 160);
+    if ($('modalQr') && $('modalQr').classList.contains('open')) {
+      renderQrInto($('modalQrBox'), url, 240);
+      if ($('modalQrCode')) $('modalQrCode').textContent = roomCode;
+      if ($('modalQrUrl')) $('modalQrUrl').textContent = url;
+    }
+  }
+
+  function openQrModal() {
+    if (!roomCode) return;
+    const url = getJoinUrl();
+    if ($('modalQrTitle')) $('modalQrTitle').textContent = t('scan_to_join');
+    if ($('modalQrCode')) $('modalQrCode').textContent = roomCode;
+    if ($('modalQrUrl')) $('modalQrUrl').textContent = url;
+    if ($('btnModalQrCopy')) $('btnModalQrCopy').textContent = t('btn_copy_link');
+    renderQrInto($('modalQrBox'), url, 240);
+    if ($('modalQr')) $('modalQr').classList.add('open');
   }
 
   function applyTranslations() {
@@ -4993,6 +5094,9 @@
     if ($('btnResumeRoom') && resumeRoomCode) $('btnResumeRoom').textContent = t('btn_resume_room', { code: resumeRoomCode });
 
     $('btnCopyLink').textContent = t('btn_copy_link');
+    if ($('hostQrCap')) $('hostQrCap').textContent = 'QR';
+    if ($('modalQrTitle')) $('modalQrTitle').textContent = t('scan_to_join');
+    if ($('btnModalQrCopy')) $('btnModalQrCopy').textContent = t('btn_copy_link');
     if ($('stageTitle')) $('stageTitle').textContent = t('stage_title');
     $('btnCatAll').textContent = t('cat_all');
     $('btnCatIntl').textContent = t('cat_intl');
@@ -5114,6 +5218,7 @@
     hostAvatar = normAvatar(sess.hostAvatar);
 
     $('hostCode').textContent = roomCode;
+    updateLobbyQr();
     $('hostErr').style.display = 'none';
     $('chkHostPlay').checked = !!sess.hostPlay;
     $('hostPlaySetup').style.display = sess.hostPlay ? 'block' : 'none';
@@ -5341,6 +5446,12 @@
     $('btnJoin').onclick = joinRoom;
     $('joinCode').oninput = () => { $('joinCode').value = $('joinCode').value.toUpperCase(); };
 
+    if ($('btnHostQr')) $('btnHostQr').onclick = openQrModal;
+    if ($('btnPlayerQr')) $('btnPlayerQr').onclick = openQrModal;
+    if ($('btnModalQrCopy')) $('btnModalQrCopy').onclick = () => {
+      const url = getJoinUrl();
+      navigator.clipboard?.writeText(url).then(() => toast(t('link_copied'))).catch(() => toast(url));
+    };
     $('btnCopyLink').onclick = () => {
       const url = `${location.origin}${location.pathname}?code=${roomCode}`;
       navigator.clipboard?.writeText(url).then(() => toast(t('link_copied'))).catch(() => toast(url));
@@ -5633,6 +5744,6 @@
     </script>
 
 
-<script>window.QUIZLIVE_VERSION = "vA-02";</script>
+<script>window.QUIZLIVE_VERSION = "vA-05";</script>
 </body>
 </html>
